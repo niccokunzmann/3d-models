@@ -29,7 +29,7 @@ Setup is reproducible: `./install.sh` with pins in `setup/pins.sh`; docs in SETU
 Repeated tasks are Makefile targets; add a target instead of running steps by hand.
 - Repo: `make help` (lint, new model, install, check-all).
 - Model: `make -C models/<name> help`: `model` (STL), `renders`, `check` (Cura auto-support ON must add none),
-  `gcode` (+ settings .txt), `pictures`, `sd` (G-code only, to /mnt/vyper-sd/<name>/), `view`.
+  `gcode` (+ settings .txt), `pictures`, `sd` (G-code only, to the top of /mnt/vyper-sd/: the Vyper does not read folders; the file name says model, version and printer), `view`.
   Slicer settings live in the model's `print/<printer>.json` (tools/cura-settings-from-log.py captures them from Cura).
 - Long steps (renders, model builds) run in the background.
 - Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py.

@@ -27,7 +27,7 @@ help:
 	@echo "make check     slice with Cura's automatic support ON; fails if any support is generated"
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
 	@echo "make all       model, check, gcode, pictures"
-	@echo "make sd        copy only the G-code to $(SD)/$(MODEL)/"
+	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/ (the Vyper does not read folders)"
 	@echo "make view      open the pictures in Firefox and the STL in Cura"
 	@echo "version $(VERSION): $(NAME)"
 
@@ -59,11 +59,10 @@ pictures: $(GCODE)
 
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
-	mkdir -p $(SD)/$(MODEL)
-	cp $(GCODE) $(SD)/$(MODEL)/
+	cp $(GCODE) $(SD)/
 	sync
-	cmp $(GCODE) $(SD)/$(MODEL)/$(notdir $(GCODE))
-	ls -la $(SD)/$(MODEL)
+	cmp $(GCODE) $(SD)/$(notdir $(GCODE))
+	ls -la $(SD)/$(MODEL)-*
 
 view:
 	firefox renders/day.jpg renders/night.jpg renders/detail.jpg renders/bottom.jpg renders/views.jpg renders/overhangs.jpg renders/layers.jpg &

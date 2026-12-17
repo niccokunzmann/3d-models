@@ -73,7 +73,7 @@ make help          # all steps
 make model         # STL (about 1 min)
 make renders       # STL, .blend and renders (about 10 min)
 make check gcode   # support check with Cura, G-code + settings
-make sd            # copy the G-code to the SD card (/mnt/vyper-sd/ivy-log-lampshade/)
+make sd            # copy the G-code to the top of the SD card (the Vyper does not read folders)
 blender --background --python "$PWD/generate.py" -- --help    # all shape options
 ```
 

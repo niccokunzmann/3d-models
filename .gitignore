@@ -1,0 +1,17 @@
+# Third-party checkouts, binaries and environments (not ours to publish)
+/vendor/
+/apps/
+/.venv/
+/export/node_modules/
+/check/
+/install.sh.log
+# API keys
+/.secrets.env
+# Copy of someone else's post
+/3d.txt
+# Third-party add-on copy (MIT, ahujasid/blender-mcp); installed in Blender, not needed here
+/addons/blender_mcp_addon.py
+# Blender backups and caches
+*.blend1
+*.blend2
+__pycache__/

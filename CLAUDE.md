@@ -1,0 +1,37 @@
+# 3D workspace
+
+Blender + Claude pipeline (see 3d.txt for the source list).
+Setup is reproducible: `./install.sh` with pins in `setup/pins.sh`; docs in SETUP.md. When adding or updating a tool, update the pins and SETUP.md too.
+
+## Tools
+- **Blender 5.3** (flatpak): `flatpak run --user org.blender.Blender`
+  - Headless script: `flatpak run --user org.blender.Blender --background --python-exit-code 1 --python script.py`
+- **Blender MCP (Rust)** — `blender` MCP server, user scope: rust-blender-mcp 0.5.7
+  (binary + bridge in ~/.var/app/org.blender.Blender/data/rust-blender-mcp/bin; env XDG_DATA_HOME points there
+  because flatpak Blender writes its instance files under its sandboxed data dir).
+  Blender extension "Blender MCP (Rust)" starts with Blender. Check the chain with:
+  `XDG_DATA_HOME=~/.var/app/org.blender.Blender/data rust-blender-mcp doctor`
+  Typed tools (scene, object, modifier, material, uv, bake, render, look, batch, exec...). Exec policy: guarded.
+- Old Python Blender MCP (ahujasid) add-on may still be installed in Blender (port 9876); superseded, not set up by install.sh.
+- **Python venv** `.venv/`: build123d (CAD-style modeling), pymeshlab (mesh cleanup/repair), xatlas (UV unwrap).
+  Run with `.venv/bin/python`.
+- **glTF-Transform**: `export/node_modules/.bin/gltf-transform` (optimize/compress final .glb).
+
+## Also installed (from 3d.txt)
+- **Blender Agent Skills** (Claude Code plugin `blender-agent-skills`, 28 skills): start with `blender-core`.
+  Its headless runner uses `blender` (wrapper in ~/.local/bin -> flatpak).
+- **Blender add-ons** (enabled): Building Tools (`bpy.ops.btools.*`), RetopoFlow 3, Tripo 3D (needs a Tripo API key), MCP for Blender.
+- **Tripo SDK**: `tripo3d` in .venv (needs TRIPO_API_KEY; paid API).
+- **Apps** (commands in ~/.local/bin): `autoremesher`, `material-maker`, `armorpaint` (built from source in vendor/armorpaint/paint), `gltfpack` (meshoptimizer), `gltf-transform`.
+- Source checkouts of every repo are in `vendor/`; downloaded release files in `apps/dl/`.
+
+## Conventions (MUST follow)
+This folder is a git repo meant to be published, and it must stay **REUSE 3.3 compliant** (`tools/check-licenses.sh`, also a pre-commit hook).
+- **Every model gets its own folder**: `tools/new-model.sh <model-name>` -> `models/<model-name>/`
+  (.blend, sources/, export/, renders/, README.md with Credits, REUSE.toml). Save the .blend there; export .glb into its export/.
+- Own work: CC-BY-SA-4.0 (models, textures, renders, docs); GPL-3.0-or-later (code).
+- Third-party assets: only CC0 / CC-BY / CC-BY-SA (or other licenses that can be combined with CC-BY-SA-4.0). **Never NC or ND**: skip them in search results.
+- For each imported asset: keep the original in sources/, add a REUSE.toml block (author, SPDX license, source URL),
+  a credit line in the model README, and add its license to the combined expression of the .blend/export/renders.
+  New license -> `reuse download <SPDX-ID>`. Run `reuse lint` before finishing.
+- Full rules: models/README.md.

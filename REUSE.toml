@@ -1,0 +1,24 @@
+version = 1
+SPDX-PackageName = "3D models"
+SPDX-PackageSupplier = "Nicco Kunzmann"
+
+# Defaults. Each model folder has its own REUSE.toml listing third-party parts;
+# "closest" lets that file override these defaults.
+
+[[annotations]]
+path = "models/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["**/*.py", "**/*.sh", "tools/**", "addons/**", "setup/**", "export/package.json", "export/package-lock.json"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["*.md", ".gitignore", ".secrets.env.example", "REUSE.toml", "models/README.md", "models/_template/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

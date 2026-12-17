@@ -4,11 +4,12 @@
 
 MODELS := $(patsubst models/%/Makefile,%,$(wildcard models/*/Makefile))
 
-.PHONY: help lint new install check-all
+.PHONY: help lint new install check-all filament
 help:
 	@echo "make lint             REUSE check (licenses)"
 	@echo "make new NAME=<name>  new model folder from the template"
 	@echo "make install          set up the tools (./install.sh)"
+	@echo "make filament         filament used per print and model, left on each spool, costs"
 	@echo "make check-all        build every model and check it prints without support"
 	@echo "models: $(MODELS)  ->  make -C models/<name> help"
 
@@ -24,3 +25,6 @@ install:
 
 check-all:
 	for m in $(MODELS); do $(MAKE) -C models/$$m model check || exit 1; done
+
+filament:
+	python3 -I tools/filament.py report

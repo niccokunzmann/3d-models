@@ -58,7 +58,7 @@ the notches, the wall (two lines where the fissures are deepest) and the pieces 
 - `export/ivy-log-lampshade-v2-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
   wall line count 2 with 0.5 mm lines (Cura prints one line where the wall is 0.5 mm and two where
   it is 1.0 mm), 0 % infill, 0.8 mm top/bottom, skirt (no brim), no supports, vase mode off;
-  13 h 53 min, 19.0 m filament. All settings: `export/ivy-log-lampshade-v2-anycubic-vyper.txt`
+  13 h 53 min, 19.0 m (about 57 g) filament. All settings: `export/ivy-log-lampshade-v2-anycubic-vyper.txt`
   and `print/anycubic-vyper.json`
 - In the Cura window set the same: layer height 0.1 mm and wall line count 2
 - Wood PLA can clog a 0.4 mm nozzle: print it hot enough and don't let it sit in the hot nozzle

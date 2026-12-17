@@ -18,11 +18,13 @@ TXT      := export/$(NAME)-$(PRINTER).txt
 GLB      := export/$(NAME).glb
 TMF      := export/$(NAME).3mf
 COLOR    ?= \#937F5F
+SPOOL    ?= geeetech-wood-black-walnut-1
+NOTE     ?=
 SETTINGS := print/$(PRINTER).json
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 
-.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab
+.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab printed
 help:
 	@echo "make model     STL only (fast, ~1 min): $(STL)"
 	@echo "make renders   STL, .blend and renders/day,night,detail,bottom,preview.jpg (~10 min)"
@@ -32,6 +34,7 @@ help:
 	@echo "make all       model, check, gcode, pictures"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/ (the Vyper does not read folders)"
 	@echo "make view      open the pictures in Firefox and the STL in Cura"
+	@echo "make printed   log a print of $(GCODE) in filament/prints.csv (SPOOL=$(SPOOL), NOTE=...)"
 	@echo "make formats   all three file formats: STL, 3MF (printing), GLB (viewing)"
 	@echo "make glb       $(GLB): for viewing (Sketchfab, web, AR), wood colour"
 	@echo "make 3mf       $(TMF): for printing, with units"
@@ -95,3 +98,7 @@ release: $(STL) $(TMF) $(GLB) $(GCODE) $(TXT)
 
 sketchfab: $(GLB)
 	python3 -I $(TOOLS)/sketchfab-upload.py $(GLB) print/sketchfab.json $(VERSION) print/sketchfab-v$(VERSION).json
+
+printed: $(GCODE)
+	python3 -I $(TOOLS)/filament.py log $(MODEL) $(VERSION) $(GCODE) $(SPOOL) --note "$(NOTE)"
+	python3 -I $(TOOLS)/filament.py report

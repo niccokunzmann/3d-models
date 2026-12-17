@@ -68,12 +68,12 @@ def report():
     print("\nPer model (all versions, all prints)")
     tot = {}
     for p in prints:
-        t = tot.setdefault(p["model"], [0, 0.0, 0.0, None])
+        t = tot.setdefault(p["model"], [0, 0.0, 0.0, None, spools[p["spool"]]["currency"]])
         t[0] += 1; t[1] += float(p["metres"]); t[2] += float(p["grams"])
         c = cost(float(p["grams"]), spools[p["spool"]])
         t[3] = None if c is None or (t[0] > 1 and t[3] is None) else (t[3] or 0) + c
-    for k, (n, m, g, c) in tot.items():
-        print("  %-26s %d prints %8.2f m %8.1f g  %s" % (k, n, m, g, money(c, "") if c is not None else "cost ?"))
+    for k, (n, m, g, c, cur) in tot.items():
+        print("  %-26s %d prints %8.2f m %8.1f g  %s" % (k, n, m, g, money(c, cur) if c is not None else "cost ?"))
     print("\nSpools")
     for sid, s in spools.items():
         used = sum(float(p["grams"]) for p in prints if p["spool"] == sid)

@@ -10,6 +10,22 @@ one single printed line as the wall, no supports, open at the top.
 |---|---|---|---|
 | ![](renders/day.png) | ![](renders/night.png) | ![](renders/detail.png) | ![](renders/bottom.png) |
 
+### Print checks
+
+Shape from three sides (`renders/preview.png`):
+
+![Front, back and top view](renders/preview.png)
+
+Seen from below; faces steeper than 45° (which would need support) would show in red.
+Only 0.008 % of the surface is, in specks too small to show (`renders/overhangs.png`):
+
+![Overhang check from below](renders/overhangs.png)
+
+Toolpaths from the G-code at 0.3, 1.7, 12.1, 100.1 and 190.1 mm: the solid bottom plate,
+the notches, one single wall line, and the pieces of the broken top (`renders/layers.png`):
+
+![Sliced layers](renders/layers.png)
+
 ## Dimensions (checked by `generate.py`)
 
 - Log 178–199 mm high (broken top), leaves reach 210 mm; a bent, wavy log with knots; max width about 75 mm

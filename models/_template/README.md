@@ -2,6 +2,11 @@
 
 Description.
 
+<!-- Pictures: final renders from Blender go into renders/ (e.g. renders/main.png).
+     Quick views and an overhang check: blender --background --python tools/preview.py -- models/MODEL_NAME
+     For a print, draw the sliced layers: .venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.png 0.3,10.1 -->
+![MODEL_NAME](renders/preview.png)
+
 ## Credits
 
 Own work: © 2026 Nicco Kunzmann, CC-BY-SA-4.0.

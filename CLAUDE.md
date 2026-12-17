@@ -34,4 +34,6 @@ This folder is a git repo meant to be published, and it must stay **REUSE 3.3 co
 - For each imported asset: keep the original in sources/, add a REUSE.toml block (author, SPDX license, source URL),
   a credit line in the model README, and add its license to the combined expression of the .blend/export/renders.
   New license -> `reuse download <SPDX-ID>`. Run `reuse lint` before finishing.
+- **Pictures**: every model README shows images from its renders/ (renders, `tools/preview.py` views +
+  overhang check, `tools/gcode-layers.py` for prints), and the model is listed with a picture in the top-level README.md.
 - Full rules: models/README.md.

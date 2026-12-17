@@ -12,7 +12,19 @@ Layout:
       <model-name>.blend
       sources/       untouched third-party downloads (one entry each in REUSE.toml)
       export/        .glb / .fbx deliveries
-      renders/       preview images
+      renders/       preview images, shown in the README
+
+## Pictures
+
+Every model README shows pictures, saved in its `renders/` folder and committed:
+
+- `renders/preview.png` (front, back, top) and `renders/overhangs.png` (red = needs support when
+  printed): `blender --background --python tools/preview.py -- models/<model-name>`
+  (reads `export/*.stl`, else `export/*.glb`, else the .blend)
+- Final renders from Blender, e.g. `renders/main.png`
+- For printed models, the sliced layers:
+  `.venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.png 0.3,10.1,50.1`
+- Add the model with a picture to the table in the top-level README.md
 
 ## License rules (REUSE 3.3, checked with `reuse lint`)
 

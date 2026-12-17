@@ -1,9 +1,11 @@
 # Render preview pictures of a model for its README (Blender, headless).
 #   blender --background --python tools/preview.py -- models/<name> [--overhang 45]
 # Uses export/*.stl, else export/*.glb, else <name>.blend. Writes:
-#   renders/preview.png    three views (front, back three-quarter, top)
-#   renders/overhangs.png  same mesh from three angles; red = faces steeper than --overhang
+#   renders/views.jpg      three views (front, back three-quarter, top)
+#   renders/overhangs.jpg  same mesh from three angles; red = faces steeper than --overhang
 #                          degrees from vertical (would need support when 3D printed)
+#   renders/preview.jpg    small front view for the README gallery, only if there is none yet
+#                          (a nicer render can replace it)
 import bpy, glob, math, os, sys
 import numpy as np
 
@@ -80,6 +82,17 @@ def shot(az, el, path):
     bpy.data.images.remove(im); os.remove(path)
     return px
 
+def save_jpg(px, out, max_side=1000, quality=82):
+    h, w = px.shape[:2]
+    img = bpy.data.images.new("sheet", w, h, alpha=False)
+    img.pixels = px.ravel().tolist()
+    s = min(1.0, max_side / max(w, h))
+    img.scale(max(1, round(w * s)), max(1, round(h * s)))
+    img.file_format = "JPEG"
+    img.save(filepath=out, quality=quality)
+    bpy.data.images.remove(img)
+    print("WROTE", out)
+
 def sheet(views, out):
     tiles = [shot(az, el, out + ".%d.png" % i) for i, (az, el) in enumerate(views)]
     # crop empty columns left and right of each view (keep a margin)
@@ -88,16 +101,14 @@ def sheet(views, out):
         if len(used):
             m = R // 20
             tiles[i] = t[:, max(0, used[0] - m):min(R, used[-1] + 1 + m)]
-    W = np.concatenate(tiles, axis=1)
-    img = bpy.data.images.new("sheet", W.shape[1], W.shape[0], alpha=False)
-    img.pixels = W.ravel().tolist()
-    img.filepath_raw = out; img.file_format = "PNG"; img.save()
-    bpy.data.images.remove(img)
-    print("WROTE", out)
+    save_jpg(np.concatenate(tiles, axis=1), out)
+    return tiles
 
 os.makedirs(os.path.join(model, "renders"), exist_ok=True)
 me.polygons.foreach_set("material_index", [0] * n)
-sheet([(0, 10), (135, 20), (0, 89.9)], os.path.join(model, "renders", "preview.png"))
+views = sheet([(0, 10), (135, 20), (0, 89.9)], os.path.join(model, "renders", "views.jpg"))
+if not os.path.exists(os.path.join(model, "renders", "preview.jpg")):
+    save_jpg(views[0], os.path.join(model, "renders", "preview.jpg"), 480, 80)
 me.polygons.foreach_set("material_index", bad.astype(int).tolist())
-sheet([(0, -20), (120, -20), (240, -20)], os.path.join(model, "renders", "overhangs.png"))
+sheet([(0, -20), (120, -20), (240, -20)], os.path.join(model, "renders", "overhangs.jpg"))
 print("OVERHANG faces over %.0f deg: %d (%.3f %% of the area)" % (limit, int(bad.sum()), 100 * fa[bad].sum() / fa.sum()))

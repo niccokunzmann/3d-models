@@ -2,10 +2,10 @@
 
 Description.
 
-<!-- Pictures: final renders from Blender go into renders/ (e.g. renders/main.png).
+<!-- Pictures: final renders from Blender go into renders/ as small JPGs (e.g. renders/main.jpg, at most 800 px).
      Quick views and an overhang check: blender --background --python tools/preview.py -- models/MODEL_NAME
-     For a print, draw the sliced layers: .venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.png 0.3,10.1 -->
-![MODEL_NAME](renders/preview.png)
+     For a print, draw the sliced layers: .venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.jpg 0.3,10.1 -->
+![MODEL_NAME](renders/views.jpg)
 
 ## Credits
 

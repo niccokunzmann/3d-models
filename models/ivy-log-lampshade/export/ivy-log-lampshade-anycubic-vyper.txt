@@ -5,6 +5,7 @@ Model:     ivy-log-lampshade.stl (mm)
 Printer:   Anycubic Vyper, 0.4 mm nozzle
 Slicer:    UltiMaker Cura 5.14.1, profile "Ivy lampshade (wood PLA, 1 wall)"
 Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
+           https://www.aliexpress.com/item/1005005940139442.html
 Estimate:  2 h 49 min, 10.6 m filament, 210.5 mm tall, 1052 layers
 
 Temperature

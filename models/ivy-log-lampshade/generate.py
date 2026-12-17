@@ -674,19 +674,37 @@ w, h = (int(v) for v in a.res.split("x"))
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = a.samples
 sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = w, h
-sc.render.image_settings.file_format = "PNG"
+sc.render.image_settings.file_format = "PNG"   # rendered to a temp PNG, saved as small JPGs below
 sc.view_settings.view_transform = "AgX"
 try:
     sc.view_settings.look = "AgX - Punchy"
 except TypeError:
     pass
 os.makedirs(os.path.join(HERE, "renders"), exist_ok=True)
+
+
+def web_jpg(src, dst, max_side, quality=82):
+    """Save a render as a small JPG for the README (longest side max_side px)."""
+    im = bpy.data.images.load(src)
+    w0, h0 = im.size
+    s = min(1.0, max_side / max(w0, h0))
+    im.scale(max(1, round(w0 * s)), max(1, round(h0 * s)))
+    im.file_format = "JPEG"
+    im.save(filepath=dst, quality=quality)
+    bpy.data.images.remove(im)
+
+
 modes = [] if a.render == "none" else a.render.split(",")
 for mode in modes:
     setup(mode)
     t1 = time.time()
-    sc.render.filepath = os.path.join(HERE, "renders", f"{mode}.png")
+    tmp = os.path.join(HERE, "renders", f"{mode}.tmp.png")
+    sc.render.filepath = tmp
     bpy.ops.render.render(write_still=True)
+    web_jpg(tmp, os.path.join(HERE, "renders", f"{mode}.jpg"), 800)
+    if mode == "day":     # small picture for the README gallery
+        web_jpg(tmp, os.path.join(HERE, "renders", "preview.jpg"), 480, 80)
+    os.remove(tmp)
     report[f"render_{mode}_s"] = round(time.time() - t1)
 setup("day")
 if not a.no_save:

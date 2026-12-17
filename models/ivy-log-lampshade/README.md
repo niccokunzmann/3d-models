@@ -8,23 +8,23 @@ one single printed line as the wall, no supports, open at the top.
 
 | Day | Night | Detail | Bottom |
 |---|---|---|---|
-| ![](renders/day.png) | ![](renders/night.png) | ![](renders/detail.png) | ![](renders/bottom.png) |
+| ![](renders/day.jpg) | ![](renders/night.jpg) | ![](renders/detail.jpg) | ![](renders/bottom.jpg) |
 
 ### Print checks
 
-Shape from three sides (`renders/preview.png`):
+Shape from three sides (`renders/views.jpg`):
 
-![Front, back and top view](renders/preview.png)
+![Front, back and top view](renders/views.jpg)
 
 Seen from below; faces steeper than 45° (which would need support) would show in red.
-Only 0.008 % of the surface is, in specks too small to show (`renders/overhangs.png`):
+Only 0.008 % of the surface is, in specks too small to show (`renders/overhangs.jpg`):
 
-![Overhang check from below](renders/overhangs.png)
+![Overhang check from below](renders/overhangs.jpg)
 
 Toolpaths from the G-code at 0.3, 1.7, 12.1, 100.1 and 190.1 mm: the solid bottom plate,
-the notches, one single wall line, and the pieces of the broken top (`renders/layers.png`):
+the notches, one single wall line, and the pieces of the broken top (`renders/layers.jpg`):
 
-![Sliced layers](renders/layers.png)
+![Sliced layers](renders/layers.jpg)
 
 ## Dimensions (checked by `generate.py`)
 
@@ -43,7 +43,7 @@ the notches, one single wall line, and the pieces of the broken top (`renders/la
 
 ## Printing
 
-- Filament: **Geeetech Wood PLA, colour "Black Walnut"** (1.75 mm), nozzle 185–210 °C.
+- Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 185–210 °C.
   Hotter printing makes wood PLA darker; the renders use the spool colour (~#937F5F)
 - Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm); file `export/ivy-log-lampshade.stl` (mm)
 - **Not vase mode**: the broken top and the notches split some layers into several pieces,

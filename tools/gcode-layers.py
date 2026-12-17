@@ -1,5 +1,5 @@
 # Draw the toolpaths of chosen layers of a G-code file side by side (needs Pillow: .venv/bin/python).
-#   .venv/bin/python tools/gcode-layers.py file.gcode out.png 0.3,5.1,100.1
+#   .venv/bin/python tools/gcode-layers.py file.gcode renders/layers.jpg 0.3,5.1,100.1
 # Brown: outer wall, orange: solid skin, grey: skirt/brim, blue: support, red: anything else;
 # thin light-blue lines are travel moves.
 import re, sys
@@ -42,5 +42,7 @@ for w in want:
 W = Image.new("RGB", (600 * len(tiles), 630), "white")
 for i, t in enumerate(tiles):
     W.paste(t, (600 * i, 0))
-W.save(out)
+if W.width > 2000:
+    W = W.resize((2000, round(W.height * 2000 / W.width)), Image.LANCZOS)
+W.save(out, "JPEG", quality=85, optimize=True, progressive=True)
 print("WROTE", out)

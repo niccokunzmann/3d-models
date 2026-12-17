@@ -16,15 +16,18 @@ Layout:
 
 ## Pictures
 
-Every model README shows pictures, saved in its `renders/` folder and committed:
+Every model README shows pictures, saved in its `renders/` folder and committed.
+Pictures are **JPG, small** so the READMEs load fast (renders at most 800 px on the long side,
+quality about 82; no PNG):
 
-- `renders/preview.png` (front, back, top) and `renders/overhangs.png` (red = needs support when
+- `renders/preview.jpg`: one small picture (about 480 px) for the gallery in the top-level README
+- `renders/views.jpg` (front, back, top) and `renders/overhangs.jpg` (red = needs support when
   printed): `blender --background --python tools/preview.py -- models/<model-name>`
-  (reads `export/*.stl`, else `export/*.glb`, else the .blend)
-- Final renders from Blender, e.g. `renders/main.png`
+  (reads `export/*.stl`, else `export/*.glb`, else the .blend; writes `preview.jpg` only if there is none)
+- Final renders from Blender, e.g. `renders/main.jpg`
 - For printed models, the sliced layers:
-  `.venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.png 0.3,10.1,50.1`
-- Add the model with a picture to the table in the top-level README.md
+  `.venv/bin/python tools/gcode-layers.py export/<file>.gcode renders/layers.jpg 0.3,10.1,50.1`
+- Add the model with its `preview.jpg` to the table in the top-level README.md
 
 ## License rules (REUSE 3.3, checked with `reuse lint`)
 

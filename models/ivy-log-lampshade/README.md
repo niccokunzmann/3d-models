@@ -53,6 +53,8 @@ the notches, the wall (two lines where the fissures are deepest) and the pieces 
 
 - Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 200 °C, bed 60 °C
 - Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm)
+- Download the STL or 3MF (to print) and the GLB (to view, with the wood colour) from the
+  [GitHub release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v2)
 - `export/ivy-log-lampshade-v2-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
   wall line count 2 with 0.5 mm lines (Cura prints one line where the wall is 0.5 mm and two where
   it is 1.0 mm), 0 % infill, 0.8 mm top/bottom, skirt (no brim), no supports, vase mode off;
@@ -74,6 +76,9 @@ make model         # STL (about 1 min)
 make renders       # STL, .blend and renders (about 10 min)
 make check gcode   # support check with Cura, G-code + settings
 make sd            # copy the G-code to the top of the SD card (the Vyper does not read folders)
+make formats       # STL + 3MF (printing) and GLB (viewing, wood colour)
+make release       # attach STL, 3MF, GLB, G-code and settings to the GitHub release
+make sketchfab     # upload the GLB to Sketchfab as a draft (links to the release)
 blender --background --python "$PWD/generate.py" -- --help    # all shape options
 ```
 

@@ -1,0 +1,22 @@
+{
+ "name": "Ivy log lamp shade v{version} (3D print, wood PLA)",
+ "description": "A lamp shade for a standing lamp: a broken-off oak log with deep bark fissures and ivy climbing it. Made to be 3D printed in wood PLA with a one-line wall (two lines in the deepest fissures, so they show dark when the lamp is on), no supports, open at the top. Fits a UK B22 lampholder (29.5 mm hole).\n\nDownload the STL, 3MF and G-code (Anycubic Vyper) of version {version} from the GitHub release:\nhttps://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v{version}\nSources, print settings and all versions: https://github.com/niccokunzmann/3d-models/tree/main/models/ivy-log-lampshade\n\nCredits:\n- \"Ivy Leaf\" by JonathanCGI (https://sketchfab.com/3d-models/ivy-leaf-1d368a5519a3410c94d962c3e5028ce6), CC-BY-4.0; modified: outline extracted, scaled and embossed\n- \"Jolcham Oak Bark 01\" by Charlotte Baglioni, Poly Haven (https://polyhaven.com/a/jolcham_oak_bark_01), CC0\n\nLicense: CC-BY-SA-4.0 (with the CC-BY-4.0 and CC0 parts above). Designed with Blender and Claude.",
+ "tags": [
+  "lampshade",
+  "lamp",
+  "3dprint",
+  "3d-printing",
+  "ivy",
+  "oak",
+  "bark",
+  "log",
+  "wood",
+  "pla",
+  "printable"
+ ],
+ "categories": [
+  "furniture-home",
+  "nature-plants"
+ ],
+ "license": "by-sa"
+}

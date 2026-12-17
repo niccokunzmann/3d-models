@@ -8,6 +8,8 @@ not committed (see `/.gitignore`); every version's STL and G-code are attached t
 | File | What it is | In git? |
 |---|---|---|
 | `ivy-log-lampshade-v<N>.stl` | print model in mm, ~43 MB | no (release) |
+| `ivy-log-lampshade-v<N>.3mf` | print model with units (mm), for slicers | no (release) |
+| `ivy-log-lampshade-v<N>.glb` | for viewing (Sketchfab, web, AR), in the filament colour | no (release) |
 | `ivy-log-lampshade-v<N>-anycubic-vyper.gcode` | print job for the Anycubic Vyper (0.4 mm nozzle) | no (release) |
 | `ivy-log-lampshade-v<N>-anycubic-vyper.txt` | every slicer and printer setting used for that G-code | yes |
 

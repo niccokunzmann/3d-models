@@ -15,11 +15,14 @@ STL      := export/$(NAME).stl
 BLEND    := $(NAME).blend
 GCODE    := export/$(NAME)-$(PRINTER).gcode
 TXT      := export/$(NAME)-$(PRINTER).txt
+GLB      := export/$(NAME).glb
+TMF      := export/$(NAME).3mf
+COLOR    ?= \#937F5F
 SETTINGS := print/$(PRINTER).json
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 
-.PHONY: help all model renders pictures gcode check sd view lint
+.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab
 help:
 	@echo "make model     STL only (fast, ~1 min): $(STL)"
 	@echo "make renders   STL, .blend and renders/day,night,detail,bottom,preview.jpg (~10 min)"
@@ -29,6 +32,11 @@ help:
 	@echo "make all       model, check, gcode, pictures"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/ (the Vyper does not read folders)"
 	@echo "make view      open the pictures in Firefox and the STL in Cura"
+	@echo "make formats   all three file formats: STL, 3MF (printing), GLB (viewing)"
+	@echo "make glb       $(GLB): for viewing (Sketchfab, web, AR), wood colour"
+	@echo "make 3mf       $(TMF): for printing, with units"
+	@echo "make release   attach STL, 3MF, GLB, G-code, settings to the GitHub release $(NAME)"
+	@echo "make sketchfab upload the GLB to Sketchfab as a draft (links to the release)"
 	@echo "version $(VERSION): $(NAME)"
 
 all: model check gcode pictures
@@ -70,3 +78,20 @@ view:
 
 lint:
 	cd ../.. && reuse lint
+
+formats: $(STL) $(TMF) $(GLB)
+	@ls -la $^
+
+glb: $(GLB)
+$(GLB): $(BLEND) $(TOOLS)/export-glb.py
+	$(RUN) $(CURDIR)/$(TOOLS)/export-glb.py -- $(CURDIR)/$(BLEND) $(CURDIR)/$@ "Lampshade,Lampshade bottom" "$(COLOR)" 0.55
+
+3mf: $(TMF)
+$(TMF): $(STL) $(TOOLS)/stl-to-3mf.py
+	$(PY) $(TOOLS)/stl-to-3mf.py $(STL) $@ "Ivy log lamp shade v$(VERSION)"
+
+release: $(STL) $(TMF) $(GLB) $(GCODE) $(TXT)
+	gh release upload $(NAME) $^ --clobber -R niccokunzmann/3d-models
+
+sketchfab: $(GLB)
+	python3 -I $(TOOLS)/sketchfab-upload.py $(GLB) print/sketchfab.json $(VERSION) print/sketchfab-v$(VERSION).json

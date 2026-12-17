@@ -1,2 +1,2 @@
 id,material,colour,diameter_mm,density_g_cm3,net_weight_g,price,currency,bought,link,note
-geeetech-wood-black-walnut-1,Geeetech Wood PLA,Black Walnut,1.75,1.24,1000,,EUR,,https://www.aliexpress.com/item/1005005940139442.html,weight and density assumed (1 kg spool; PLA 1.24 g/cm3); fill in price
+geeetech-wood-black-walnut-1,Geeetech Wood PLA,Black Walnut,1.75,1.24,1000,12.00,GBP,,https://www.aliexpress.com/item/1005005940139442.html,1 kg spool; density assumed (PLA 1.24 g/cm3)

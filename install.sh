@@ -165,9 +165,9 @@ step_plugin() {
 }
 
 step_hooks() {
-  say "Git pre-commit hook (REUSE check)"
+  say "Git pre-commit hook (REUSE check, no API keys)"
   [ -d .git ] || { echo "not a git checkout; skipped"; return; }
-  printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/tools/check-licenses.sh" --quiet || { echo "REUSE check failed: run tools/check-licenses.sh" >&2; exit 1; }\n' > .git/hooks/pre-commit
+  printf '#!/bin/sh\ntop="$(git rev-parse --show-toplevel)"\n"$top/tools/check-secrets.sh" || exit 1\nexec "$top/tools/check-licenses.sh" --quiet || { echo "REUSE check failed: run tools/check-licenses.sh" >&2; exit 1; }\n' > .git/hooks/pre-commit
   chmod +x .git/hooks/pre-commit
 }
 

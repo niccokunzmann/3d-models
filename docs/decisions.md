@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Nicco Kunzmann -->
+
+# Decision log
+
+Decisions made while building this repository with Claude Code, newest first, with the reason.
+Agents add an entry for every decision that is not obvious from the code (a choice between options,
+an assumption, a rule from the user). The prompts that led to them: [prompts.md](prompts.md).
+
+## 2026-12-17
+
+- **Agent handover in the repo.** `docs/HANDOVER.md` (state and how to continue), this log,
+  `docs/prompts.md` (every prompt, written by a hook on each prompt, keys redacted) and
+  `docs/memory/` (copy of Claude Code's memory, `make memory`). Why: the user wants another agent
+  to be able to pick up the work.
+- **Claude commits automatically** on `main` after each finished change (user, 2026-12-17).
+  The pre-commit hook now also refuses API keys (`tools/check-secrets.sh`), since prompts and
+  logs are committed to a public repo.
+- **Electricity estimate**: Vyper average 100 W while printing PLA (no measured value found;
+  desktop FDM 50–150 W); price = UK Ofgem cap unit rate valid on the print date (26.32p/kWh
+  Oct–Dec 2026, 32.69p/kWh Jan–Mar 2027). Replace with a plug-meter value and the real tariff.
+- **Stopped prints are logged by layer share** (`PERCENT=`): the user says the printer's percent
+  is per layer. (Stock Marlin counts file bytes; for the lamp the two differ by about 5 %.)
+- **Filament log** in `filament/` (spools, prints, printers, electricity as CSV). Grams from the
+  G-code length × filament cross-section × density (1.24 g/cm³ assumed for wood PLA). Spool
+  Geeetech Black Walnut: 1 kg for 12 GBP. Lamp v1 and v2 logged as printed once.
+- **GLB for viewing, STL and 3MF for printing.** Sketchfab gets the GLB in the filament colour
+  (procedural shaders don't survive glTF); GitHub releases get STL, 3MF, GLB, G-code and settings.
+  Sketchfab uploads are drafts (the user publishes), CC BY-SA, description links to the release.
+  Only Sketchfab accepts uploads; Poly Pizza's API is download-only.
+- **G-code at the top level of the SD card**: the Vyper cannot read files inside folders (tried).
+  File names carry model, version and printer.
+- **Lamp v2 approved**: 90 mm at the bed to 110 mm from 50 mm up, 225 mm tall, oak bark
+  ("Jolcham Oak Bark 01", CC0), trunk shape along the grain (flutes, spiral twist, off-round, no
+  up-and-down waves), two lines in the deepest 7 % of the fissures (+7.5 % filament, dark when lit),
+  0.1 mm layers. The max circumference of 250 mm from v1 was dropped for the 110 mm width.
+- **35° slope limit** (was 40°): with variable wall thickness Cura's auto-support still found
+  overhangs at 40°; the support check (`make check`, auto-support ON must add nothing) is the
+  acceptance test.
+- **Variable wall thickness by own inner surface** (set back horizontally along the normal)
+  instead of Blender's Solidify with a vertex group, which made Cura add a lot of support.
+- **Shared tree code** in `tools/treelib.py` (trunk, bark, slope limit, wall thickness); every
+  repeated step is a make target (user rule); long renders run in the background.
+- **Versions**: outputs named `<model>-v<N>…`, annotated tag `<model>-v<N>`, README shows only the
+  latest version, `VERSIONS.md` has the history; STL/G-code/blend are not in git but on the
+  GitHub release of the version.
+- **Pictures**: JPG, at most 800 px (`preview.jpg` 480 px for the gallery), so READMEs load fast.
+- **Always work on main**, remote over ssh (user).
+- **Print settings** live in `models/<m>/print/<printer>.json`; slicing runs CuraEngine from the
+  Cura flatpak headless (`tools/cura-slice.py`); a settings .txt sits next to each G-code.
+- **G-code names end with the printer** (`-anycubic-vyper.gcode`); only G-code goes on the card.
+- **Lamp v1 design choices**: single 0.5 mm wall printed normally (not vase mode, because the
+  broken top and notches split layers), skirt not brim (a brim runs into the notches), UK B22
+  hole 29.5 mm, LED bulbs only (wood PLA softens at 55–60 °C).
+- **Never Chrome**: images and pages open in Firefox, 3D files in Blender/Cura (user).
+- **Speech recognition**: Speech Note (flatpak) was started but its download stalled and its
+  runtimes are end-of-life; whisper.cpp + xdotool was proposed instead. Not decided by the user.
+
+## 2026-12-16 / 17: setup
+
+- **Rust Blender MCP** (rust-blender-mcp 0.5.7) replaces the Python blender-mcp; flatpak Blender
+  needs `XDG_DATA_HOME` pointed at its sandbox data dir. Exec policy stays "guarded".
+- **Reproducible setup**: `install.sh` + `setup/pins.sh` (commits, URLs, SHA-256), `SETUP.md`;
+  `vendor/`, `apps/`, `.venv` are not in git.
+- **Licensing**: REUSE 3.3, own work CC-BY-SA-4.0, code GPL-3.0-or-later, third-party only CC0 /
+  CC-BY / CC-BY-SA (never NC or ND); one folder per model with `sources/` and `REUSE.toml`.
+- **API keys** (Poly Pizza, Sketchfab) live in the git-ignored `.secrets.env` and the MCP config.

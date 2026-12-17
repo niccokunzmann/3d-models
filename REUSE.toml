@@ -24,6 +24,11 @@ SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
+path = ["docs/**", ".claude/settings.json"]
+SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
 path = "filament/*.csv"
 SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
 SPDX-License-Identifier = "CC-BY-SA-4.0"

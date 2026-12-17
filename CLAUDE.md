@@ -34,6 +34,13 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
 - Long steps (renders, model builds) run in the background.
 - Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py.
 
+## Agents: handover, decisions, prompts, commits (MUST follow)
+- Start with docs/HANDOVER.md (state, machine, open items). Keep it current when the state changes.
+- Log every decision that isn't obvious from the code in docs/decisions.md (newest first, with the reason).
+- Prompts are logged automatically (hook in .claude/settings.json -> tools/prompts-log.py -> docs/prompts.md, keys redacted).
+- **Commit automatically** on main after each finished change: `make handover` (prompts + memory copy), `make lint`, commit.
+  The pre-commit hook refuses API keys (tools/check-secrets.sh) and REUSE errors.
+
 ## Conventions (MUST follow)
 This folder is a git repo meant to be published, and it must stay **REUSE 3.3 compliant** (`tools/check-licenses.sh`, also a pre-commit hook).
 - **Every model gets its own folder**: `tools/new-model.sh <model-name>` -> `models/<model-name>/`

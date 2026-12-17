@@ -25,6 +25,15 @@ Setup is reproducible: `./install.sh` with pins in `setup/pins.sh`; docs in SETU
 - **Apps** (commands in ~/.local/bin): `autoremesher`, `material-maker`, `armorpaint` (built from source in vendor/armorpaint/paint), `gltfpack` (meshoptimizer), `gltf-transform`.
 - Source checkouts of every repo are in `vendor/`; downloaded release files in `apps/dl/`.
 
+## Automation: use make
+Repeated tasks are Makefile targets; add a target instead of running steps by hand.
+- Repo: `make help` (lint, new model, install, check-all).
+- Model: `make -C models/<name> help`: `model` (STL), `renders`, `check` (Cura auto-support ON must add none),
+  `gcode` (+ settings .txt), `pictures`, `sd` (G-code only, to /mnt/vyper-sd/<name>/), `view`.
+  Slicer settings live in the model's `print/<printer>.json` (tools/cura-settings-from-log.py captures them from Cura).
+- Long steps (renders, model builds) run in the background.
+- Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py.
+
 ## Conventions (MUST follow)
 This folder is a git repo meant to be published, and it must stay **REUSE 3.3 compliant** (`tools/check-licenses.sh`, also a pre-commit hook).
 - **Every model gets its own folder**: `tools/new-model.sh <model-name>` -> `models/<model-name>/`

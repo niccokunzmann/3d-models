@@ -8,12 +8,13 @@ under `models/` with pictures, a README, the sources it uses and its licenses
 
 | | Model | |
 |---|---|---|
-| <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: a broken-off log with climbing ivy, printed in wood PLA with a single wall and no supports |
+| <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: a broken-off oak log with climbing ivy, 110 mm wide, printed in wood PLA with a one-line wall and no supports; the deepest bark fissures show dark when lit |
 
 ## Working here
 
 - Set up the tools on a new machine: [SETUP.md](SETUP.md)
 - Start a new model: `tools/new-model.sh <model-name>`; the rules are in [models/README.md](models/README.md)
+- Build, check and print: `make help` and `make -C models/<model-name> help`
 - Pictures for a model's README: `blender --background --python tools/preview.py -- models/<model-name>`
 
 ## License

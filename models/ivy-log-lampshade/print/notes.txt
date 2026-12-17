@@ -1,0 +1,12 @@
+Ivy log lamp shade - print settings
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json
+Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
+           https://www.aliexpress.com/item/1005005940139442.html
+
+Walls
+  One line, two lines in the deepest bark fissures (they show darker with the light on)
+
+Fitting and use
+  Mounting hole          29.5 mm, for a UK B22 bayonet lampholder (shade ring clamps the plate)
+  Bulb                   LED only, small G45 B22 <= 4 W; wood PLA softens at ~55-60 C

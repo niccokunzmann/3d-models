@@ -9,4 +9,5 @@ update the README, commit and tag `ivy-log-lampshade-v<N>`.
 
 | Version | Date | Files (git tag) | What changed |
 |---|---|---|---|
-| v1 | 2026-12-17 | [`ivy-log-lampshade-v1`](https://github.com/niccokunzmann/3d-models/tree/ivy-log-lampshade-v1/models/ivy-log-lampshade) | First version, printed on the Anycubic Vyper in Geeetech Black Walnut wood PLA |
+| v2 | 2026-12-17 | [`ivy-log-lampshade-v2`](https://github.com/niccokunzmann/3d-models/tree/ivy-log-lampshade-v2/models/ivy-log-lampshade), [release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v2) | Wide enough for a hand: 90 mm at the bed widening to 110 mm, 225 mm tall; oak bark; trunk shape along the grain; two lines in the deepest fissures (dark when lit); 0.1 mm layers; 35° slope limit, Cura adds no support |
+| v1 | 2026-12-17 | [`ivy-log-lampshade-v1`](https://github.com/niccokunzmann/3d-models/tree/ivy-log-lampshade-v1/models/ivy-log-lampshade) | First version, printed on the Anycubic Vyper in Geeetech Black Walnut wood PLA; [release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v1) |

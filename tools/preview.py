@@ -1,6 +1,6 @@
 # Render preview pictures of a model for its README (Blender, headless).
 #   blender --background --python tools/preview.py -- models/<name> [--overhang 45]
-# Uses export/*.stl, else export/*.glb, else <name>.blend. Writes:
+# Uses the newest export/*.stl, else export/*.glb, else <name>.blend. Writes:
 #   renders/views.jpg      three views (front, back three-quarter, top)
 #   renders/overhangs.jpg  same mesh from three angles; red = faces steeper than --overhang
 #                          degrees from vertical (would need support when 3D printed)
@@ -15,8 +15,9 @@ limit = float(argv[argv.index("--overhang") + 1]) if "--overhang" in argv else 4
 name = os.path.basename(model.rstrip("/"))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-stl = sorted(glob.glob(os.path.join(model, "export", "*.stl")))
-glb = sorted(glob.glob(os.path.join(model, "export", "*.glb")))
+newest = lambda fs: sorted(fs, key=os.path.getmtime, reverse=True)   # the latest version
+stl = newest(glob.glob(os.path.join(model, "export", "*.stl")))
+glb = newest(glob.glob(os.path.join(model, "export", "*.glb")))
 if stl:
     bpy.ops.wm.stl_import(filepath=stl[0])
 elif glb:

@@ -16,27 +16,33 @@ import bpy, bmesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-VERSION = 1   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
+VERSION = 2   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
 NAME = f"ivy-log-lampshade-v{VERSION}"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--height", type=float, default=200.0, help="mm")
-ap.add_argument("--max-circumference", type=float, default=250.0, help="mm, hard limit")
-ap.add_argument("--radius", type=float, default=33.0, help="base log radius (auto-reduced to fit the circumference), mm")
+ap.add_argument("--height", type=float, default=220.0, help="mm (v1: 200)")
+ap.add_argument("--width", type=float, default=110.0, help="mean outer diameter of the log above the foot, mm (v1: ~70)")
+ap.add_argument("--base-width", type=float, default=90.0, help="mean outer diameter at the bed, mm")
+ap.add_argument("--flare-height", type=float, default=50.0, help="the log widens from --base-width to --width up to about this height, mm")
+ap.add_argument("--max-circumference", type=float, default=0.0, help="mm, hard limit; 0 = off (v1: 250)")
+ap.add_argument("--radius", type=float, default=0.0, help="reference radius for sizes along the surface, mm; 0 = from the widths")
 ap.add_argument("--bend", type=float, default=2.2, help="how far the trunk curves, mm")
 ap.add_argument("--bulb-clearance", type=float, default=5.0, help="min gap wall to a G45 bulb, mm")
 ap.add_argument("--hole", type=float, default=29.5, help="mounting hole, mm: 29.5 = UK B22 bayonet lampholder shade ring (29 mm standard + print allowance); 42 = European E27")
 ap.add_argument("--bottom", type=float, default=1.6, help="bottom plate thickness, mm")
 ap.add_argument("--wall", type=float, default=0.5, help="wall thickness = one printed line (0.4 mm nozzle), mm")
+ap.add_argument("--wall-thick", type=float, default=1.0, help="wall in the deepest bark fissures = two printed lines, mm: they show darker with the light on (0 = one line everywhere, like v1)")
+ap.add_argument("--thick-area", type=float, default=7.0, help="share of the wall printed with two lines, percent (extra filament about the same)")
 ap.add_argument("--break-depth", type=float, default=24.0, help="how far the broken-off top reaches down, mm")
 ap.add_argument("--headroom", type=float, default=30.0, help="room above the log for leaves growing past the break, mm")
 ap.add_argument("--notches", type=int, default=9, help="broken-off notches in the bottom edge")
 ap.add_argument("--notch-depth", type=float, default=14.0, help="max height of a bottom notch, mm")
-ap.add_argument("--max-slope-deg", type=float, default=40.0, help="max overhang of the surface from vertical")
+ap.add_argument("--max-slope-deg", type=float, default=35.0, help="max overhang of the surface from vertical")
 ap.add_argument("--edge-slope-deg", type=float, default=33.0, help="max flank angle of the bottom notches from vertical")
 ap.add_argument("--n-theta", type=int, default=960)
 ap.add_argument("--n-z", type=int, default=667)
 ap.add_argument("--seed", type=int, default=11)
+ap.add_argument("--bark", default="jolcham_oak_bark_01_disp_2k.png", help="bark relief in sources/: oak (v2) or bark_brown_02_disp_2k.png (v1)")
 ap.add_argument("--decimate", type=float, default=0.35, help="fraction of triangles kept")
 ap.add_argument("--edge-smooth", type=int, default=8, help="smoothing passes along the outline")
 ap.add_argument("--render", default="day,night,detail", help="comma list or 'none'")
@@ -48,59 +54,26 @@ ap.add_argument("--leaf-debug", default="", help="write the leaf height map to t
 a = ap.parse_args(argv)
 t0 = time.time()
 rng = np.random.default_rng(a.seed)
-H, NT, NZ, R0 = a.height, a.n_theta, a.n_z, a.radius
+H, NT, NZ = a.height, a.n_theta, a.n_z
+R0 = a.radius or (a.width + a.base_width) / 4
 report = {"version": VERSION}
 
-# ---------------------------------------------------------------- helpers
-def wrap(x):
-    return (x + np.pi) % (2 * np.pi) - np.pi
+# ---------------------------------------------------------------- helpers (tools/treelib.py)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+import treelib
+from treelib import wrap, sstep, fft_blur, bilinear
 
-def sstep(x):
-    x = np.clip(x, 0, 1)
-    return x * x * (3 - 2 * x)
-
-def fft_blur(img, sigma_px):
-    ky = np.fft.fftfreq(img.shape[0])[:, None]
-    kx = np.fft.rfftfreq(img.shape[1])[None, :]
-    g = np.exp(-2 * (np.pi * sigma_px) ** 2 * (ky ** 2 + kx ** 2))
-    return np.fft.irfft2(np.fft.rfft2(img) * g, s=img.shape)
-
-def bilinear(img, x, y, wrap_x=False, wrap_y=False):
-    """Sample img[row=y, col=x] at float pixel coords; outside -> 0 unless wrapped."""
-    h, w = img.shape
-    x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int)
-    fx = x - x0; fy = y - y0
-    out = 0
-    for dy, wy in ((0, 1 - fy), (1, fy)):
-        for dx, wx in ((0, 1 - fx), (1, fx)):
-            xi = x0 + dx; yi = y0 + dy
-            ok = np.ones_like(x, bool)
-            if wrap_x: xi = xi % w
-            else: ok &= (xi >= 0) & (xi < w)
-            if wrap_y: yi = yi % h
-            else: ok &= (yi >= 0) & (yi < h)
-            v = img[np.clip(yi, 0, h - 1), np.clip(xi, 0, w - 1)]
-            out = out + np.where(ok, v, 0) * wx * wy
-    return out
-
-# ---------------------------------------------------------------- bark (Poly Haven CC0)
-img = bpy.data.images.load(os.path.join(HERE, "sources", "bark_brown_02_disp_2k.png"))
-bw, bh = img.size
-bark_tex = np.array(img.pixels[:], dtype=np.float32).reshape(bh, bw, img.channels)[..., 0].astype(np.float64)
-bpy.data.images.remove(img)
-bark_tex = bark_tex - fft_blur(bark_tex, 60)        # drop large light/dark patches, keep relief
-bark_tex = fft_blur(bark_tex, 1.5)
-lo, hi = np.percentile(bark_tex, [2, 99.7])
-bark_tex = np.clip((bark_tex - lo) / (hi - lo), 0, 1)
-
+# ---------------------------------------------------------------- bark (Poly Haven CC0): oak, deep fissures
+bark_tex, bark_depth = treelib.prepare_bark(treelib.load_gray_image(os.path.join(HERE, "sources", a.bark)),
+                                         "oak" if "oak" in a.bark else "scan")
+bh, bw = bark_tex.shape
 HG = H + a.headroom                                  # grid reaches above the log for the leaves
 NZ = int(round(a.n_z * HG / H))
 th = np.linspace(0, 2 * np.pi, NT, endpoint=False)
 z = np.linspace(0, HG, NZ + 1)
 TH, Z = np.meshgrid(th, z)
 dz = HG / NZ
-px_per_mm = bw / (2 * np.pi * R0)                    # whole texture width once around
-bark = 1.7 * bilinear(bark_tex, TH / (2 * np.pi) * bw, Z * px_per_mm + 300, wrap_x=True, wrap_y=True)
+bark = treelib.bark_relief(bark_tex, bark_depth, TH, Z, R0)    # texture width once around
 
 # ---------------------------------------------------------------- broken-off ends
 # top: a slanted main break with sharp splinters and torn fibres. Upward points never overhang.
@@ -139,26 +112,12 @@ report["bottom_notch_max_mm"] = round(float(notch_top.max()), 1)
 def at(arr, t):
     return float(np.interp(t % (2 * np.pi), th, arr, period=2 * np.pi))
 
-# log body: wavy, bent, non-round like a real trunk (relief is added on top)
-def log_body(Rb):
-    p = rng_body.uniform(0, 2 * np.pi, 8)
-    zz = Z / H
-    swell = (1.4 * np.sin(2 * np.pi * zz * 1.3 + p[0]) + 0.8 * np.sin(2 * np.pi * zz * 2.7 + p[1])
-             + 1.2 * np.exp(-((zz - 0.12) / 0.1) ** 2))                  # thicker foot
-    oval = (1.6 + 0.5 * np.sin(2 * np.pi * zz + p[2])) * np.cos(2 * (TH - p[3] - 1.1 * zz))
-    lobes = 0.8 * np.cos(3 * (TH - p[4] + 0.9 * zz)) + 0.45 * np.cos(5 * (TH - p[5] - 0.6 * zz))
-    bend_x = a.bend * np.sin(np.pi * zz * 0.9)                         # gentle curve of the trunk
-    bend_y = 0.6 * a.bend * np.sin(2 * np.pi * zz * 0.6 + p[6])
-    body = Rb + swell + oval + lobes + bend_x * np.cos(TH) + bend_y * np.sin(TH)
-    for kth, kz, ks in knots:                                          # knots: bulge + branch scar
-        du = wrap(TH - kth) * Rb; dzz = Z - kz
-        d = np.sqrt((du / (6 * ks)) ** 2 + (dzz / (8 * ks)) ** 2)
-        body = body + 2.4 * ks * np.exp(-1.3 * d ** 2) - 1.3 * ks * np.exp(-(d / 0.38) ** 2)
-    return body
+# log body: like a real trunk, the shape runs along the log (tools/treelib.py); relief goes on top
+knots = treelib.make_knots(a.seed, H)
 
-rng_body = np.random.default_rng(a.seed + 1)
-knots = [(rng_body.uniform(0, 2 * np.pi), rng_body.uniform(0.2, 0.85) * H, rng_body.uniform(0.8, 1.15))
-         for _ in range(3)]
+def log_body(Rb):
+    return treelib.trunk_radius(TH, Z, H, Rb, a.seed, knots, base_width=a.base_width, base_adj=base_adj,
+                                flare_height=a.flare_height, bend=a.bend)
 
 # ---------------------------------------------------------------- ivy leaf outline (CC-BY-4.0)
 def leaf_heightfield(N=480):
@@ -339,7 +298,19 @@ for k, (d, sig) in enumerate(vines):
     taper = np.clip((vend - Z) / 4, 0, 1)
     vine_mask |= np.abs(d) < sig * 1.15 * taper
 
-relief = np.maximum(bark, np.maximum(ivy, leaf_h))
+# ivy lies on top of the bark plates: lift vines and leaves by the extra bark depth
+lift = max(0.0, bark_depth - 1.7) + 0.6 * (bark_depth > 1.7)
+relief = np.maximum(bark, np.maximum(np.where(ivy > 0.05, ivy + lift, 0), np.where(leaf_h > 0.05, leaf_h + lift, 0)))
+
+# wall thickness: one line, two lines in the deepest bark fissures (darker with the light on)
+mm_per_col = 2 * np.pi * R0 / NT
+if a.wall_thick > a.wall:
+    tk_wanted = treelib.fissure_thickness(bark, a.wall, a.wall_thick, a.thick_area, mm_per_col, dz,
+                                          exclude=leaf_mask | vine_mask)
+    tk = tk_wanted
+else:
+    tk = np.full(Z.shape, a.wall)
+report["two_line_area_pct"] = round(float((tk > (a.wall + a.wall_thick) / 2).mean() * 100), 1)
 
 # ---------------------------------------------------------------- printability
 def slope_stats(r):
@@ -350,12 +321,7 @@ def slope_stats(r):
     return float(ang.max()), float((ang > a.max_slope_deg + 0.5).mean() * 100)
 
 def limit_slope(r, s, K):
-    out = r.copy()
-    for k in range(1, K + 1):
-        dd = s * k * dz
-        out[k:] = np.maximum(out[k:], r[:-k] - dd)
-        out[:-k] = np.maximum(out[:-k], r[k:] - dd)
-    return out
+    return treelib.limit_slope(r, s, K, dz)
 
 s = math.tan(math.radians(a.max_slope_deg))
 kth = np.fft.rfftfreq(NT)[None, :]
@@ -369,15 +335,26 @@ def build(Rb):
     per = np.hypot(np.diff(np.c_[X, X[:, :1]], axis=1), np.diff(np.c_[Y, Y[:, :1]], axis=1)).sum(1)
     return r_raw, r, per
 
-Rb = R0
-for _ in range(8):                         # shrink the log until every slice is short enough
+relief_mean = float(relief[Z <= H].mean())       # the bark relief adds to the widths: aim at the given widths
+base_adj = -2 * relief_mean
+Rb = a.width / 2
+for _ in range(8 if a.max_circumference > 0 else 0):                         # shrink the log until every slice is short enough
     r_raw, r, per = build(Rb)
     excess = per[z <= H].max() - (a.max_circumference - 1.0)
     if excess <= 0:
         break
     Rb -= excess / (2 * np.pi) + 0.05
 else:
-    raise SystemExit("could not fit the circumference limit")
+    if a.max_circumference > 0:
+        raise SystemExit("could not fit the circumference limit")
+if a.max_circumference <= 0:
+    r_raw, r, per = build(Rb)
+    # calibrate: the slope limit and smoothing take a little off; aim the mean width above the foot at --width
+    rows_w = (z > a.flare_height + 10) & (z < H - a.break_depth - 5)
+    for _ in range(2):
+        Rb += (a.width - 2 * float(r[rows_w].mean())) / 2
+        base_adj += (a.base_width - 2 * float(r[0].mean())) / 2
+        r_raw, r, per = build(Rb)
 report["log_radius_mm"] = round(float(Rb), 2)
 report["overhang_before_deg"], _ = slope_stats(r_raw)
 report["overhang_max_deg"], report["faces_over_limit_pct"] = slope_stats(r)
@@ -385,11 +362,20 @@ X = r * np.cos(TH); Y = r * np.sin(TH)
 report["max_circumference_mm"] = round(float(per[z <= H].max()), 1)      # wall path of the longest slice
 report["max_width_mm"] = round(float(max(np.ptp(X, axis=1).max(), np.ptp(Y, axis=1).max())), 1)
 report["max_radius_mm"] = round(float(r.max()), 2)
+mw = 2 * r.mean(1)
+report["mean_width_bed_mm"] = round(float(mw[0]), 1)
+report["mean_width_at_25_50_100_150_mm"] = [round(float(np.interp(h, z, mw)), 1) for h in (25, 50, 100, 150)]
 report["min_inner_radius_mm"] = round(float(r.min() - a.wall), 2)
 bulb_rows = (z > 40) & (z < 92)                                  # G45 bulb, radius 22.5 mm
 report["bulb_gap_mm"] = round(float((r[bulb_rows] - a.wall).min() - 22.5), 2)
 if report["bulb_gap_mm"] < a.bulb_clearance:
     raise SystemExit(f"bulb too close to the wall: {report['bulb_gap_mm']} mm")
+
+# thickness may grow upward only as far as the inner surface stays within the overhang limit:
+# inner radius r - tk must not shrink faster than tan(limit) per mm of height
+if a.wall_thick > a.wall:
+    tk = treelib.limit_thickness_growth(tk_wanted, r, dz, a.max_slope_deg - 2, a.wall)
+    report["two_line_area_pct"] = round(float((tk > (a.wall + a.wall_thick) / 2).mean() * 100), 1)
 
 # ---------------------------------------------------------------- wall outline (what gets printed)
 MM = 0.001
@@ -426,6 +412,18 @@ for i in range(NZ, 0, -1):
 report["support_fill_mm2"] = round(filled * arc * dz, 1)
 # one cell wider on each side so no strip is too thin to become quads (keeps the support relation)
 M = np.array([dil(row, 1) for row in M])
+# two-line wall only away from the broken edges: the edges stay one line wide (no wide ledges)
+if a.wall_thick > a.wall:
+    ke = int(math.ceil(2.5 / (2 * np.pi * R0 / NT))); kz_ = int(math.ceil(2.5 / dz))
+    inner_ok = M.copy()
+    for s_ in range(1, ke + 1):
+        inner_ok &= np.roll(M, s_, 1) & np.roll(M, -s_, 1)
+    for s_ in range(1, kz_ + 1):
+        inner_ok[s_:] &= M[:-s_]; inner_ok[:-s_] &= M[s_:]
+        inner_ok[:s_] &= True
+    inner_ok[-kz_:] = False
+    tk = np.where(inner_ok, tk, a.wall)
+    report["two_line_area_pct"] = round(float((tk > (a.wall + a.wall_thick) / 2)[M].mean() * 100), 1)
 report["edge_overhang_deg"] = round(math.degrees(math.atan(kk * arc / dz)), 1)
 
 # quads where all four corners are wall; boundary vertices slide onto the smooth outline
@@ -490,8 +488,50 @@ bm.to_mesh(shell.data); bm.free()
 shell.data.polygons.foreach_set("use_smooth", [True] * len(shell.data.polygons))
 dec = shell.modifiers.new("Reduce", "DECIMATE")       # keeps the STL a sensible size
 dec.ratio = a.decimate
-sol = shell.modifiers.new("Wall", "SOLIDIFY")
-sol.thickness = a.wall * MM; sol.offset = -1.0; sol.use_even_offset = False; sol.use_quality_normals = False
+# wall: the inner surface is set back horizontally by the wall thickness (what the slicer sees),
+# not along the normals: in deep fissures a normal offset folds and makes small overhangs
+dg0 = bpy.context.evaluated_depsgraph_get()
+me_d = bpy.data.meshes.new_from_object(shell.evaluated_get(dg0))
+shell.modifiers.clear()
+old_me = shell.data; shell.data = me_d; bpy.data.meshes.remove(old_me)
+bm = bmesh.new(); bm.from_mesh(me_d)
+bm.verts.ensure_lookup_table()
+outer = list(bm.verts)
+co = np.array([v.co[:] for v in outer]) / MM
+ang = np.arctan2(co[:, 1], co[:, 0]) % (2 * np.pi)
+tkv = bilinear(tk, ang / (2 * np.pi) * NT, np.clip(co[:, 2] / dz, 0, NZ), wrap_x=True)
+# direction: the vertex normal made horizontal and smoothed over the neighbours (a radial set-back
+# would run along the side walls of the fissures and leave them paper-thin and twisted)
+bm.normal_update()
+nrm = np.array([v.normal[:] for v in outer]); nrm[:, 2] = 0
+radial = co[:, :2] / np.maximum(np.hypot(co[:, 0], co[:, 1]), 1e-6)[:, None]
+nh = nrm[:, :2]
+nb = [[e.other_vert(v).index for e in v.link_edges] for v in outer]
+for _ in range(6):
+    nh = np.array([nh[i] + nh[js].sum(0) for i, js in enumerate(nb)])
+    nh /= np.maximum(np.linalg.norm(nh, axis=1), 1e-9)[:, None]
+weak = (nh * radial).sum(1) < 0.3                      # point the set-back inward, never sideways
+nh[weak] = radial[weak]
+inner = [bm.verts.new((v.co.x - d[0] * t * MM, v.co.y - d[1] * t * MM, v.co.z)) for v, d, t in zip(outer, nh, tkv)]
+iof = {v: w for v, w in zip(outer, inner)}
+outer_faces = list(bm.faces)
+bnd_edges = [e for e in bm.edges if e.is_boundary]
+for f in outer_faces:
+    bm.faces.new([iof[v] for v in reversed(f.verts)])
+for e in bnd_edges:
+    f = e.link_faces[0]
+    lv = list(f.verts); i = lv.index(e.verts[0])
+    a_, b_ = (e.verts[0], e.verts[1]) if lv[(i + 1) % len(lv)] is e.verts[1] else (e.verts[1], e.verts[0])
+    bm.faces.new([b_, a_, iof[a_], iof[b_]])
+bm.normal_update()
+bm.to_mesh(me_d); bm.free()
+me_d.polygons.foreach_set("use_smooth", [True] * len(me_d.polygons))
+# "thick" weights for the material: 0 = one line, 1 = two lines
+wv = np.clip((np.concatenate([tkv, tkv]) - a.wall) / max(a.wall_thick - a.wall, 1e-6), 0, 1)
+shell.vertex_groups.clear()
+vg = shell.vertex_groups.new(name="thick")
+for lvl in np.unique(np.round(wv, 2)):
+    vg.add(np.nonzero(np.round(wv, 2) == lvl)[0].tolist(), float(lvl), "REPLACE")
 jj = np.arange(NT)
 rh = a.hole / 2
 # plate edge follows the wall, dented in under the notches (smooth V, never closer than 3 mm to the hole)
@@ -604,6 +644,10 @@ def wood_pla():
     l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     tr = n.new("ShaderNodeBsdfTranslucent"); tr.inputs["Color"].default_value = (0.7, 0.45, 0.2, 1)
     ms = n.new("ShaderNodeMixShader"); ms.inputs["Fac"].default_value = 0.18
+    # two-line wall lets through less light: translucency from the "thick" vertex group
+    at_ = n.new("ShaderNodeAttribute"); at_.attribute_name = "thick"
+    mr = n.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.30; mr.inputs["To Max"].default_value = 0.06
+    l.new(at_.outputs["Fac"], mr.inputs["Value"]); l.new(mr.outputs["Result"], ms.inputs["Fac"])
     l.new(bsdf.outputs["BSDF"], ms.inputs[1]); l.new(tr.outputs["BSDF"], ms.inputs[2])
     l.new(ms.outputs["Shader"], out.inputs["Surface"])
     return m
@@ -665,8 +709,8 @@ def setup(mode):
         glass_bsdf.inputs["Emission Strength"].default_value = 0
     else:
         bg.inputs["Color"].default_value = (0.05, 0.055, 0.07, 1); bg.inputs["Strength"].default_value = 0.25
-        key.energy, rim.energy, fill.energy, pd.energy = 0, 4, 0, 2.5
-        sc.view_settings.exposure = 0.0
+        key.energy, rim.energy, fill.energy, pd.energy = 0, 1.2, 0, 5.0
+        sc.view_settings.exposure = 1.0
         glass_bsdf.inputs["Emission Strength"].default_value = 25
     if mode == "detail":
         place_cam(0.36, -70, 8, 120)

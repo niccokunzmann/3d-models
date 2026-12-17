@@ -1,12 +1,13 @@
 # Ivy log lamp shade
 
-**Version 1** (latest, 2026-12-17) · [version history](VERSIONS.md)
+**Version 2** (latest, 2026-12-17) · [version history](VERSIONS.md)
 
-A lamp shade for a standing lamp: a broken-off log with real bark relief and three ivy vines
-(51 leaves) climbing up a bent, knotty trunk. The top is splintered like snapped wood, with leaves
-growing past the break; the bottom edge has pieces broken out of it down to the lampholder, and the bottom plate is
-dented in under them so the log does not sit on a plain disc. Designed for **wood PLA**:
-one single printed line as the wall, no supports, open at the top.
+A lamp shade for a standing lamp: a broken-off oak log with deep bark fissures and three ivy vines
+(56 leaves) climbing it. The top is splintered like snapped wood, with leaves growing past the
+break; the bottom edge has pieces broken out of it down to the lampholder, and the bottom plate is
+dented in under them. Wide enough to get a hand inside to fix it to the lamp. Designed for
+**wood PLA**: a wall one printed line thin, two lines in the deepest fissures so they show dark
+when the lamp is on; no supports, open at the top.
 
 | Day | Night | Detail | Bottom |
 |---|---|---|---|
@@ -19,57 +20,64 @@ Shape from three sides (`renders/views.jpg`):
 ![Front, back and top view](renders/views.jpg)
 
 Seen from below; faces steeper than 45° (which would need support) would show in red.
-Only 0.008 % of the surface is, in specks too small to show (`renders/overhangs.jpg`):
+Only 0.005 % of the surface is, in specks too small to show (`renders/overhangs.jpg`).
+`make check` slices it with Cura's automatic support switched on: Cura generates none.
 
 ![Overhang check from below](renders/overhangs.jpg)
 
-Toolpaths from the G-code at 0.3, 1.7, 12.1, 100.1 and 190.1 mm: the solid bottom plate,
-the notches, one single wall line, and the pieces of the broken top (`renders/layers.jpg`):
+Toolpaths from the G-code at 0.3, 1.7, 12.1, 100.1 and 210.1 mm: the solid bottom plate,
+the notches, the wall (two lines where the fissures are deepest) and the pieces of the broken top
+(`renders/layers.jpg`):
 
 ![Sliced layers](renders/layers.jpg)
 
-## Dimensions (checked by `generate.py`)
+## Shape and dimensions (checked by `generate.py`)
 
-- Log 178–199 mm high (broken top), leaves reach 210 mm; a bent, wavy log with knots; max width about 75 mm
-- **Max circumference 238.6 mm** (limit 250 mm), measured along the wall of the longest slice
-- Overhangs at most **40°** from vertical on the surface and **41°** along the edges of the
-  broken parts (the bottom notches are separate pointed arches with sides at most 28°): prints
-  without supports. The wall is one connected piece; nothing starts in mid-air
-- Leaf veins start where the stalk joins the blade, like on a real ivy leaf
-- No leaf is cut off at the bottom; at the top, leaves and vine tips grow past the break
+- **90 mm wide at the bed**, widening unevenly (like a root flare, not round) to **110 mm** at
+  about 50 mm height, then about 110 mm up to the top; bumps and bark reach 116 mm
+- Log 198–219 mm high (broken top), leaves reach 225 mm
+- Shaped like a real trunk: the irregularity runs along the log (long grooves following the
+  grain, a slow spiral twist, an off-round cross-section, branch knots), nothing waves up and down
+- **Oak bark**: long, deep fissures between flatter plates
+- Wall 0.5 mm (one line); **1.0 mm (two lines) in the deepest 7 % of the fissures**: they let less
+  light through and show as dark streaks when the lamp is on (+7.5 % filament)
+- Every surface leans at most **35°** from vertical (40° in v1, stricter so that Cura adds no
+  support anywhere); the wall is one connected piece, nothing starts in mid-air
+- Leaf veins start where the stalk joins the blade; no leaf is cut off at the bottom
 - Bottom plate 1.6 mm with a **29.5 mm hole for a standard UK B22 (bayonet) lampholder**:
-  slide it over the lampholder skirt and screw the shade ring down on it.
-  (UK shades use a 29 mm hole; +0.5 mm because printed holes come out small.
-  For a European E27 lamp use `--hole 42`.)
-- At least 6.5 mm between the wall and a G45 bulb
+  slide it over the lampholder skirt and screw the shade ring down on it
+  (`--hole 42` for a European E27 lamp)
+- At least 24 mm between the wall and a G45 bulb
 
 ## Printing
 
-- Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 185–210 °C.
-  Hotter printing makes wood PLA darker; the renders use the spool colour (~#937F5F)
-- Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm); file `export/ivy-log-lampshade-v1.stl` (mm)
-- **Not vase mode**: the broken top and the notches split some layers into several pieces,
-  which spiral vase mode can't print. Print normally with the wall as one line:
-  - Wall Line Count **1**, Wall Line Width **0.5 mm** (the model wall is 0.5 mm), Print Thin Walls on
-  - Infill **0 %**, Top/Bottom Thickness **0.8 mm** (makes the 1.6 mm plate solid)
-  - Layer height 0.2 mm, outer wall 25–35 mm/s, no supports, **skirt, not brim**: the solid
-    plate holds the part down, and a brim would run into the notches
-- `export/ivy-log-lampshade-v1-anycubic-vyper.gcode` is sliced with Cura 5.14 for the Anycubic Vyper with these
-  settings (2 h 49 min, 10.6 m filament); Cura generates no support for it even with supports on
+- Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 200 °C, bed 60 °C
+- Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm)
+- `export/ivy-log-lampshade-v2-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
+  wall line count 2 with 0.5 mm lines (Cura prints one line where the wall is 0.5 mm and two where
+  it is 1.0 mm), 0 % infill, 0.8 mm top/bottom, skirt (no brim), no supports, vase mode off;
+  13 h 53 min, 19.0 m filament. All settings: `export/ivy-log-lampshade-v2-anycubic-vyper.txt`
+  and `print/anycubic-vyper.json`
+- In the Cura window set the same: layer height 0.1 mm and wall line count 2
 - Wood PLA can clog a 0.4 mm nozzle: print it hot enough and don't let it sit in the hot nozzle
 
 ## Safety
 
 Wood PLA softens at about 55–60 °C. Use **LED bulbs only**, small ones (e.g. G45 B22 LED,
-≤ 4 W), not an A60 pear bulb (too close to the wall). Check the shade temperature after
-an hour of use.
+≤ 4 W). Check the shade temperature after an hour of use.
 
 ## Rebuild / change it
 
 ```sh
-blender --background --python "$PWD/generate.py" -- --height 200 --hole 29.5
-blender --background --python "$PWD/generate.py" -- --help
+make help          # all steps
+make model         # STL (about 1 min)
+make renders       # STL, .blend and renders (about 10 min)
+make check gcode   # support check with Cura, G-code + settings
+make sd            # copy the G-code to the SD card (/mnt/vyper-sd/ivy-log-lampshade/)
+blender --background --python "$PWD/generate.py" -- --help    # all shape options
 ```
+
+The trunk, bark and wall-thickness code is shared in [`tools/treelib.py`](../../tools/treelib.py).
 
 ## Credits
 
@@ -77,10 +85,12 @@ Own work: © 2026 Nicco Kunzmann, CC-BY-SA-4.0 (model, renders); `generate.py` G
 
 Third-party parts:
 
-- "Bark Brown 02" by Rob Tuytel, Poly Haven (https://polyhaven.com/a/bark_brown_02),
-  CC0-1.0. Displacement map used as bark relief (high-pass filtered, scaled).
+- "Jolcham Oak Bark 01" by Charlotte Baglioni, Poly Haven (https://polyhaven.com/a/jolcham_oak_bark_01),
+  CC0-1.0. Displacement map used as the bark relief (smoothed along the grain, plates flattened, scaled).
 - "Ivy Leaf" by JonathanCGI (https://sketchfab.com/3d-models/ivy-leaf-1d368a5519a3410c94d962c3e5028ce6),
   licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: the leaf
   outline is extracted, shortened at the stalk, scaled and embossed into the shade.
+- "Bark Brown 02" by Rob Tuytel, Poly Haven (https://polyhaven.com/a/bark_brown_02), CC0-1.0:
+  the bark of v1, still in `sources/` (`--bark bark_brown_02_disp_2k.png`).
 
 Files that contain these parts are licensed `CC-BY-SA-4.0 AND CC0-1.0 AND CC-BY-4.0` (see REUSE.toml).

@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Nicco Kunzmann
+# Build, check and print the ivy log lamp shade.   make help
+# The version comes from VERSION in generate.py; files are named $(MODEL)-v<N>...
+
+MODEL    := ivy-log-lampshade
+PRINTER  ?= anycubic-vyper
+BLENDER  ?= blender
+PY       ?= ../../.venv/bin/python
+SD       ?= /mnt/vyper-sd
+TOOLS    := ../../tools
+VERSION  := $(shell sed -n 's/^VERSION = \([0-9]*\).*/\1/p' generate.py)
+NAME     := $(MODEL)-v$(VERSION)
+STL      := export/$(NAME).stl
+BLEND    := $(NAME).blend
+GCODE    := export/$(NAME)-$(PRINTER).gcode
+TXT      := export/$(NAME)-$(PRINTER).txt
+SETTINGS := print/$(PRINTER).json
+RUN      := $(BLENDER) --background --python-exit-code 1 --python
+LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
+
+.PHONY: help all model renders pictures gcode check sd view lint
+help:
+	@echo "make model     STL only (fast, ~1 min): $(STL)"
+	@echo "make renders   STL, .blend and renders/day,night,detail,bottom,preview.jpg (~10 min)"
+	@echo "make gcode     slice for the $(PRINTER) (supports off) + settings .txt"
+	@echo "make check     slice with Cura's automatic support ON; fails if any support is generated"
+	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
+	@echo "make all       model, check, gcode, pictures"
+	@echo "make sd        copy only the G-code to $(SD)/$(MODEL)/"
+	@echo "make view      open the pictures in Firefox and the STL in Cura"
+	@echo "version $(VERSION): $(NAME)"
+
+all: model check gcode pictures
+
+model: $(STL)
+$(STL): generate.py $(wildcard sources/*)
+	$(RUN) $(CURDIR)/generate.py -- --render none --no-save
+
+renders:
+	$(RUN) $(CURDIR)/generate.py
+	$(RUN) $(CURDIR)/render_bottom.py -- $(CURDIR)/$(BLEND) $(CURDIR)/renders/bottom.jpg
+
+gcode: $(GCODE) $(TXT)
+$(GCODE): $(STL) $(SETTINGS)
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) $@ support_enable=False
+	python3 -I $(TOOLS)/gcode-check.py $@
+$(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
+	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@
+
+check: $(STL)
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.support-check.gcode support_enable=True support_type=everywhere
+	python3 -I $(TOOLS)/gcode-check.py --no-support export/.support-check.gcode
+	rm -f export/.support-check.gcode
+
+pictures: $(GCODE)
+	$(RUN) $(CURDIR)/$(TOOLS)/preview.py -- $(CURDIR)
+	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
+
+sd: $(GCODE)
+	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
+	mkdir -p $(SD)/$(MODEL)
+	cp $(GCODE) $(SD)/$(MODEL)/
+	sync
+	cmp $(GCODE) $(SD)/$(MODEL)/$(notdir $(GCODE))
+	ls -la $(SD)/$(MODEL)
+
+view:
+	firefox renders/day.jpg renders/night.jpg renders/detail.jpg renders/bottom.jpg renders/views.jpg renders/overhangs.jpg renders/layers.jpg &
+	cura $(STL) &
+
+lint:
+	cd ../.. && reuse lint

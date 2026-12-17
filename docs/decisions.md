@@ -9,6 +9,14 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-17
 
+- **Sketchfab description with pictures**: Markdown images from the version's git tag on GitHub
+  (`raw.githubusercontent.com/.../<model>-v<N>/.../renders/*.jpg`), added by
+  `tools/sketchfab-upload.py` from `print/sketchfab.json` ("images"). Sketchfab allows only
+  1024 characters, so the text is short and 3 pictures fit (day, night, detail); the tool refuses
+  longer descriptions. `make sketchfab-update` changes an uploaded model's text (PATCH).
+- **Generative AI on Sketchfab**: the public API (v3 swagger) has no AI field, so every upload gets
+  Sketchfab's `createdwithai` tag and a line "Made with Blender and generative AI (Claude)". If the
+  Sketchfab editor has its own AI checkbox, the user ticks it by hand.
 - **Commit and push automatically** after each finished change (user: "yes", asked whether to
   auto-push).
 - **No prompt log**: `docs/prompts.md` and its hook were removed again (user: "prompts.md is not

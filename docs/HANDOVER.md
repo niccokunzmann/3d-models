@@ -42,8 +42,9 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 
 - **Ivy log lamp shade** (`models/ivy-log-lampshade`): v1 and v2 printed, tagged and released
   on GitHub (STL, 3MF, GLB, G-code, settings). v2 is the current version.
-  - Sketchfab: v2 uploaded as a **draft** (`print/sketchfab-v2.json`); the user still has to set a
-    thumbnail and lighting and publish it.
+  - Sketchfab: v2 uploaded (`print/sketchfab-v2.json`) and published by the user; description with
+    3 pictures from GitHub and the `createdwithai` tag (`make sketchfab-update` after text changes).
+    Sketchfab's own AI checkbox (if any) can't be set by the API: the user sets it in the editor.
   - Cura's GUI profile "Ivy lampshade" still has v1 settings (0.2 mm, 1 wall); `make gcode` uses
     `print/anycubic-vyper.json` (0.1 mm, 2 walls) instead.
 - **Filament log**: 88 g used of the Black Walnut roll (912 g left); costs £1.06 filament +

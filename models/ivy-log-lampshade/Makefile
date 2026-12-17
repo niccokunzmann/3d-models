@@ -25,7 +25,7 @@ SETTINGS := print/$(PRINTER).json
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 
-.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab printed
+.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab sketchfab-update printed
 help:
 	@echo "make model     STL only (fast, ~1 min): $(STL)"
 	@echo "make renders   STL, .blend and renders/day,night,detail,bottom,preview.jpg (~10 min)"
@@ -40,7 +40,8 @@ help:
 	@echo "make glb       $(GLB): for viewing (Sketchfab, web, AR), wood colour"
 	@echo "make 3mf       $(TMF): for printing, with units"
 	@echo "make release   attach STL, 3MF, GLB, G-code, settings to the GitHub release $(NAME)"
-	@echo "make sketchfab upload the GLB to Sketchfab as a draft (links to the release)"
+	@echo "make sketchfab upload the GLB to Sketchfab as a draft (links to the release, pictures from GitHub)"
+	@echo "make sketchfab-update  update title, description, pictures and tags of the uploaded v$(VERSION)"
 	@echo "version $(VERSION): $(NAME)"
 
 all: model check gcode pictures
@@ -103,3 +104,6 @@ sketchfab: $(GLB)
 printed: $(GCODE)
 	python3 -I $(TOOLS)/filament.py log $(MODEL) $(VERSION) $(GCODE) $(SPOOL) $(PRINTER) --percent $(PERCENT) --note "$(NOTE)"
 	python3 -I $(TOOLS)/filament.py report
+
+sketchfab-update: print/sketchfab-v$(VERSION).json
+	python3 -I $(TOOLS)/sketchfab-upload.py --update print/sketchfab-v$(VERSION).json print/sketchfab.json $(VERSION)

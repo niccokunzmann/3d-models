@@ -9,7 +9,7 @@ help:
 	@echo "make lint             REUSE check (licenses)"
 	@echo "make new NAME=<name>  new model folder from the template"
 	@echo "make install          set up the tools (./install.sh)"
-	@echo "make filament         filament used per print and model, left on each spool, costs"
+	@echo "make filament         filament, time and electricity per print and model, what is left per spool, costs"
 	@echo "make check-all        build every model and check it prints without support"
 	@echo "models: $(MODELS)  ->  make -C models/<name> help"
 

@@ -1,17 +1,23 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <!-- SPDX-FileCopyrightText: 2026 Nicco Kunzmann -->
 
-# Filament log
+# Print log: filament, electricity and costs
 
-What every print used and how much is left on each spool, for costs and for knowing when a roll
-runs out. Show it with `make filament` (in the repository root).
+What every print used (filament and electricity), what it cost, and how much is left on each
+spool. Show it with `make filament` (in the repository root).
 
-- `spools.csv`: one line per spool (roll): material, colour, diameter, density, net weight, price
-  (empty = not known yet), currency, link. A new roll gets a new id (`…-2`).
-- `prints.csv`: one line per print. Add one after printing with
-  `make -C models/<model> printed` (`SPOOL=<id>` for another roll, `NOTE="failed at 40 %"` for
-  notes). It reads the filament length from the G-code header (Cura) and turns it into grams with
-  the spool's diameter and density.
-- Cost of a print = grams × price ÷ net weight of its spool.
+- `prints.csv`: one line per print. Add one after printing with `make -C models/<model> printed`.
+  Options: `SPOOL=<id>` for another roll, `NOTE="..."`, and `PERCENT=40` for a print that was
+  stopped or failed at 40 % on the printer's screen. That percent is taken as a share of the
+  layers: the printer's percent runs ahead of the filament at first, so 50 % on the screen is
+  about 55–60 % of the filament.
+- `spools.csv`: one line per roll: material, colour, diameter, density, net weight, price,
+  currency, link. A new roll gets a new id (`…-2`).
+- `printers.csv`: average power while printing. The Vyper's 100 W is an estimate; a plug-in
+  energy meter gives the real value.
+- `electricity.csv`: price per kWh from a date on; a print uses the price valid on its date.
+  The values are the UK Ofgem price cap; replace them with your own tariff.
 
-Weights are computed from the slicer's length, so they are estimates (a few percent).
+Metres and hours come from the G-code (Cura), grams from the spool's diameter and density, kWh
+from the hours and the printer's power. All of them are estimates (filament a few percent,
+electricity maybe ±30 % until measured).

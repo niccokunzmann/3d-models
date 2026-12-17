@@ -1,0 +1,2 @@
+id,name,avg_watts,note
+anycubic-vyper,Anycubic Vyper,100,"estimate for PLA with a 60 C bed (desktop FDM printers use 50-150 W); measure with a plug-in energy meter and put the real value here"

@@ -58,6 +58,11 @@ EOF
   chmod +x "$BIN/blender"
 }
 
+step_cura() {
+  say "Ultimaker Cura (flatpak, slicer)"
+  flatpak --user install --noninteractive -y --or-update flathub "$CURA_FLATPAK_ID"
+}
+
 step_vendor() {
   say "Source checkouts (vendor/)"
   mkdir -p "$VENDOR"
@@ -105,6 +110,7 @@ step_apps() {
   launcher autoremesher   "exec \"$APPS/autoremesher/squashfs-root/AppRun\" \"\$@\""
   launcher armorpaint     "cd \"$VENDOR/armorpaint/paint/build/out\" && exec ./ArmorPaint \"\$@\""
   launcher gltf-transform "exec \"$REPO/export/node_modules/.bin/gltf-transform\" \"\$@\""
+  launcher cura          "XDG_DATA_HOME=\"\$HOME/.local/share\" exec flatpak run --user --filesystem=home $CURA_FLATPAK_ID \"\$@\""
   launcher rust-blender-mcp "XDG_DATA_HOME=\"$FLATPAK_DATA\" exec \"$RBM_HOME/rust-blender-mcp\" \"\$@\""
 }
 
@@ -173,6 +179,7 @@ step_check() {
   t "python tools"               ".venv/bin/python -c 'import build123d, pymeshlab, xatlas, tripo3d'"
   t "gltf-transform"             "'$BIN/gltf-transform' --version"
   t "gltfpack"                   "'$BIN/gltfpack' -v; true"
+  t "cura"                      "flatpak --user info $CURA_FLATPAK_ID"
   t "armorpaint binary"          "test -x '$VENDOR/armorpaint/paint/build/out/ArmorPaint'"
   t "material-maker"             "test -x '$APPS/material_maker_1_8_linux/material_maker.x86_64'"
   t "autoremesher"               "test -x '$APPS/autoremesher/squashfs-root/AppRun'"
@@ -183,7 +190,7 @@ step_check() {
   return $bad
 }
 
-ALL=(system blender vendor downloads apps python node armorpaint addons mcp plugin hooks check)
+ALL=(system blender cura vendor downloads apps python node armorpaint addons mcp plugin hooks check)
 steps=("$@"); [ ${#steps[@]} -eq 0 ] && steps=("${ALL[@]}")
 for s in "${steps[@]}"; do
   declare -F "step_$s" >/dev/null || { echo "unknown step: $s (steps: ${ALL[*]})" >&2; exit 2; }

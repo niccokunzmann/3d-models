@@ -1,0 +1,46 @@
+Ivy log lamp shade - print settings
+====================================
+G-code:    ivy-log-lampshade-anycubic-vyper.gcode
+Model:     ivy-log-lampshade.stl (mm)
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14.1, profile "Ivy lampshade (wood PLA, 1 wall)"
+Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
+Estimate:  2 h 49 min, 10.6 m filament, 210.5 mm tall, 1052 layers
+
+Temperature
+  Nozzle                 200 C (first layer 200 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.2 mm
+  First layer height     0.3 mm
+
+Walls (the shade is one printed line thick)
+  Wall line count        1
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF (the broken top and the notches split layers into pieces)
+
+Top / bottom / infill (bottom plate 1.6 mm, printed solid)
+  Top/bottom thickness   0.8 mm (4 top, 4 bottom layers)
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 6.5 mm at 25 mm/s, no Z hop
+
+Support and adhesion
+  Support                OFF (Cura generates none even when switched on)
+  Adhesion               skirt, 1 line, 3 mm gap (no brim: it would fill the notches)
+
+Fitting and use
+  Mounting hole          29.5 mm, for a UK B22 bayonet lampholder (shade ring clamps the plate)
+  Bulb                   LED only, small G45 B22 <= 4 W; wood PLA softens at ~55-60 C

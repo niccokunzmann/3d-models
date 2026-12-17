@@ -1,0 +1,22 @@
+version = 1
+
+# Everything built from own work + the third-party parts below
+[[annotations]]
+path = ["*.blend", "export/**", "renders/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Nicco Kunzmann", "Rob Tuytel / Poly Haven", "JonathanCGI"]
+SPDX-License-Identifier = "CC-BY-SA-4.0 AND CC0-1.0 AND CC-BY-4.0"
+
+# Bark Brown 02 displacement map, https://polyhaven.com/a/bark_brown_02
+[[annotations]]
+path = "sources/bark_brown_02_disp_2k.png"
+precedence = "override"
+SPDX-FileCopyrightText = "Rob Tuytel / Poly Haven"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Ivy Leaf, https://sketchfab.com/3d-models/ivy-leaf-1d368a5519a3410c94d962c3e5028ce6
+[[annotations]]
+path = "sources/ivy_leaf_jonathancgi.glb"
+precedence = "override"
+SPDX-FileCopyrightText = "JonathanCGI (https://sketchfab.com/jonathancgi)"
+SPDX-License-Identifier = "CC-BY-4.0"

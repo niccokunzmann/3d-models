@@ -6,6 +6,8 @@ BLENDER_VERSION=5.3
 # Flathub commit installed on 2026-12-16 (best effort: Flathub prunes old commits)
 BLENDER_FLATPAK_COMMIT=3e510e35073011eaf3266b8eb7f88363df9e7630807c6d442b4cdfa2bd7e779c
 
+CURA_FLATPAK_ID=com.ultimaker.cura
+
 PYTHON_VERSION=3.12
 
 # Source checkouts in vendor/: name  url  commit

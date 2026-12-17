@@ -7,12 +7,25 @@ One folder per model: `models/<model-name>/` (lowercase, hyphens). Create it wit
 Layout:
 
     models/<model-name>/
-      README.md      what it is + Credits (attribution for every third-party part)
+      README.md      the latest version: what it is + Credits (attribution for every third-party part)
+      VERSIONS.md    version history, one line per version with its git tag
       REUSE.toml     license + copyright of every file, incl. third-party parts
       <model-name>.blend
       sources/       untouched third-party downloads (one entry each in REUSE.toml)
       export/        .glb / .fbx deliveries
       renders/       preview images, shown in the README
+
+## Versions
+
+Models are versioned, and every version is kept:
+
+- Outputs carry the version in their name: `<model-name>-v<N>.stl`, `<model-name>-v<N>.blend`,
+  `<model-name>-v<N>-<printer>.gcode` (+ `.txt` with the settings). A new version gets new files;
+  old ones are not overwritten or deleted.
+- When a version is done (e.g. printed), commit it and tag it `<model-name>-v<N>`
+  (annotated tag) so its sources, renders and settings stay reachable.
+- The model README describes only the **latest** version and links to `VERSIONS.md`, the version
+  history: version, date, tag, what changed (newest first).
 
 ## Pictures
 

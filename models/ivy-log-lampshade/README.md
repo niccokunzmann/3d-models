@@ -1,5 +1,7 @@
 # Ivy log lamp shade
 
+**Version 1** (latest, 2026-12-17) · [version history](VERSIONS.md)
+
 A lamp shade for a standing lamp: a broken-off log with real bark relief and three ivy vines
 (51 leaves) climbing up a bent, knotty trunk. The top is splintered like snapped wood, with leaves
 growing past the break; the bottom edge has pieces broken out of it down to the lampholder, and the bottom plate is
@@ -45,14 +47,14 @@ the notches, one single wall line, and the pieces of the broken top (`renders/la
 
 - Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 185–210 °C.
   Hotter printing makes wood PLA darker; the renders use the spool colour (~#937F5F)
-- Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm); file `export/ivy-log-lampshade.stl` (mm)
+- Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm); file `export/ivy-log-lampshade-v1.stl` (mm)
 - **Not vase mode**: the broken top and the notches split some layers into several pieces,
   which spiral vase mode can't print. Print normally with the wall as one line:
   - Wall Line Count **1**, Wall Line Width **0.5 mm** (the model wall is 0.5 mm), Print Thin Walls on
   - Infill **0 %**, Top/Bottom Thickness **0.8 mm** (makes the 1.6 mm plate solid)
   - Layer height 0.2 mm, outer wall 25–35 mm/s, no supports, **skirt, not brim**: the solid
     plate holds the part down, and a brim would run into the notches
-- `export/ivy-log-lampshade-anycubic-vyper.gcode` is sliced with Cura 5.14 for the Anycubic Vyper with these
+- `export/ivy-log-lampshade-v1-anycubic-vyper.gcode` is sliced with Cura 5.14 for the Anycubic Vyper with these
   settings (2 h 49 min, 10.6 m filament); Cura generates no support for it even with supports on
 - Wood PLA can clog a 0.4 mm nozzle: print it hot enough and don't let it sit in the hot nozzle
 

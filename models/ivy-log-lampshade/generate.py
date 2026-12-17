@@ -16,6 +16,9 @@ import bpy, bmesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+VERSION = 1   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
+NAME = f"ivy-log-lampshade-v{VERSION}"
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--height", type=float, default=200.0, help="mm")
 ap.add_argument("--max-circumference", type=float, default=250.0, help="mm, hard limit")
@@ -46,7 +49,7 @@ a = ap.parse_args(argv)
 t0 = time.time()
 rng = np.random.default_rng(a.seed)
 H, NT, NZ, R0 = a.height, a.n_theta, a.n_z, a.radius
-report = {}
+report = {"version": VERSION}
 
 # ---------------------------------------------------------------- helpers
 def wrap(x):
@@ -549,7 +552,7 @@ report["mesh_overhang_area_over_60deg_pct"] = round(float(fa[down & (tilt > 60)]
 co0 = np.empty(len(shell.data.vertices) * 3); shell.data.vertices.foreach_get("co", co0); co0 = co0.reshape(-1, 3) / MM
 report["base_max_radius_mm"] = round(float(np.hypot(co0[:, 0], co0[:, 1]).max()), 2)
 os.makedirs(os.path.join(HERE, "export"), exist_ok=True)
-stl = os.path.join(HERE, "export", "ivy-log-lampshade.stl")
+stl = os.path.join(HERE, "export", NAME + ".stl")
 # export copy: modifiers applied, nothing below the bed (the thickened wall edge can dip a
 # fraction of a mm below z = 0, and the slicer would then lift the whole part off the bed)
 exp_me = bpy.data.meshes.new_from_object(shell.evaluated_get(dg))
@@ -708,6 +711,6 @@ for mode in modes:
     report[f"render_{mode}_s"] = round(time.time() - t1)
 setup("day")
 if not a.no_save:
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "ivy-log-lampshade.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, NAME + ".blend"), compress=True)
 report["total_s"] = round(time.time() - t0)
 print("REPORT " + json.dumps(report))

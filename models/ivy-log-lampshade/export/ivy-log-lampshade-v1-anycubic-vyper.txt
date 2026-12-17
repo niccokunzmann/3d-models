@@ -1,7 +1,7 @@
 Ivy log lamp shade - print settings
 ====================================
-G-code:    ivy-log-lampshade-anycubic-vyper.gcode
-Model:     ivy-log-lampshade.stl (mm)
+G-code:    ivy-log-lampshade-v1-anycubic-vyper.gcode
+Model:     ivy-log-lampshade-v1.stl (mm)
 Printer:   Anycubic Vyper, 0.4 mm nozzle
 Slicer:    UltiMaker Cura 5.14.1, profile "Ivy lampshade (wood PLA, 1 wall)"
 Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm

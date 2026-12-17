@@ -7,6 +7,6 @@ cd "$(dirname "$0")/.."
 dest="models/$name"
 [ -e "$dest" ] && { echo "$dest already exists" >&2; exit 1; }
 cp -r models/_template "$dest"
-sed -i "s/MODEL_NAME/$name/g" "$dest/README.md" "$dest/export/README.md"
+sed -i "s/MODEL_NAME/$name/g" "$dest/README.md" "$dest/VERSIONS.md" "$dest/export/README.md"
 for d in sources export renders; do touch "$dest/$d/.gitkeep"; done
 echo "created $dest"

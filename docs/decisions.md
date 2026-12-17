@@ -5,17 +5,20 @@
 
 Decisions made while building this repository with Claude Code, newest first, with the reason.
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
-an assumption, a rule from the user). The prompts that led to them: [prompts.md](prompts.md).
+an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
 ## 2026-12-17
 
-- **Agent handover in the repo.** `docs/HANDOVER.md` (state and how to continue), this log,
-  `docs/prompts.md` (every prompt, written by a hook on each prompt, keys redacted) and
+- **Commit and push automatically** after each finished change (user: "yes", asked whether to
+  auto-push).
+- **No prompt log**: `docs/prompts.md` and its hook were removed again (user: "prompts.md is not
+  needed after a restart"). It stays in the git history of commit e2b1bcd (keys redacted).
+- **Agent handover in the repo.** `docs/HANDOVER.md` (state and how to continue), this log and
   `docs/memory/` (copy of Claude Code's memory, `make memory`). Why: the user wants another agent
   to be able to pick up the work.
 - **Claude commits automatically** on `main` after each finished change (user, 2026-12-17).
-  The pre-commit hook now also refuses API keys (`tools/check-secrets.sh`), since prompts and
-  logs are committed to a public repo.
+  The pre-commit hook now also refuses API keys (`tools/check-secrets.sh`), since logs are committed
+  to a public repo.
 - **Electricity estimate**: Vyper average 100 W while printing PLA (no measured value found;
   desktop FDM 50–150 W); price = UK Ofgem cap unit rate valid on the print date (26.32p/kWh
   Oct–Dec 2026, 32.69p/kWh Jan–Mar 2027). Replace with a plug-meter value and the real tariff.

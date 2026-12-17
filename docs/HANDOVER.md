@@ -4,16 +4,15 @@
 # Handover for the next agent
 
 Read this, then [CLAUDE.md](../CLAUDE.md) (rules), [decisions.md](decisions.md) (why things are as
-they are), [prompts.md](prompts.md) (what the user asked, in their words) and [memory/](memory/)
-(Claude Code's memory, copied with `make memory`). Last updated 2026-12-17.
+they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory`). Last updated 2026-12-17.
 
 ## Working rules (from the user)
 
-- Commit automatically on `main` after each finished change (`make lint` passes; the pre-commit
-  hook checks REUSE and refuses API keys). No feature branches. Remote: ssh
+- Commit and push automatically on `main` after each finished change (`make handover lint`; the
+  pre-commit hook checks REUSE and refuses API keys). No feature branches. Remote: ssh
   `git@github.com:niccokunzmann/3d-models.git`.
-- Log every decision that isn't obvious in `docs/decisions.md`; prompts are logged by a hook
-  (`.claude/settings.json` → `tools/prompts-log.py`); refresh the memory copy with `make memory`.
+- Log every decision that isn't obvious in `docs/decisions.md`; refresh the memory copy with
+  `make memory` (part of `make handover`).
 - Repeated tasks are make targets (`make help`, `make -C models/<m> help`); long builds and
   renders run in the background.
 - Open images and pages with `firefox`, never `xdg-open` (Chrome is the default) or Chrome.
@@ -57,7 +56,6 @@ they are), [prompts.md](prompts.md) (what the user asked, in their words) and [m
 - Speech input: Speech Note download stalled (EOL runtimes); whisper.cpp + xdotool with the
   phrase "do it" to send was proposed, not done.
 - An STL viewer (f3d) was offered, not installed.
-- Whether Claude should also push automatically after committing (asked 2026-12-17).
 
 ## Gotchas learned
 

@@ -9,6 +9,12 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **Retraction tower** (models/retraction-tower): same shape as the temperature tower, geometry moved to the
+  shared `tools/test-tower.py` (the temperature tower's own generate.py stays as it was for its v1).
+  All at 195 °C; retraction 2–8 mm per level at 40 mm/s (the lamp had 6.5 mm at 25 mm/s, a slow retract
+  strings more). Lengths are rewritten in the G-code (`tools/gcode-retract.py`, absolute E: only the retract
+  line changes, the prime goes back to the same E), because Cura can't change retraction by height.
+- **Overhangs clean only at 195 °C** (user, from the tower photos): another reason for 195 °C.
 - **Strings are a retraction problem, not temperature or moisture**: the tower strings between the pins
   and the tube at every level from 220 down to 190 °C, and the user says the filament is dry. Digits are
   clean only at 190–195 °C, confirming 195 °C. Next: a retraction test (distance/speed) before tuning the lamp.

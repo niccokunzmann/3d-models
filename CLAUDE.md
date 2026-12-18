@@ -33,7 +33,8 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
   `gcode` (+ settings .txt), `pictures`, `formats` (STL, 3MF, GLB), `release` (assets to the GitHub release), `sketchfab` (draft upload; `sketchfab-update` for its text: max 1024 characters, pictures from GitHub, `createdwithai` tag), `printed` (log a print's filament, time and electricity in filament/prints.csv, PERCENT= for stopped prints; `make filament` in the root shows use, costs and what is left per spool), `sd` (G-code only, to the top of /mnt/vyper-sd/: the Vyper does not read folders; the file name says model, version and printer), `view`.
   Slicer settings live in the model's `print/<printer>.json` (tools/cura-settings-from-log.py captures them from Cura).
 - Long steps (renders, model builds) run in the background.
-- Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py.
+- Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py; test towers use tools/test-tower.py
+  (+ tools/gcode-temps.py / gcode-retract.py to change a setting per level).
 - **Plants: every leaf hangs on a stalk joined to a stem**, back to where the plant starts. Generators check it
   with `treelib.unattached_parts` and stop if a leaf is loose.
 - **Don't open windows unasked** (Firefox, F3D, Blender, Cura): in Qubes they catch the user's typing focus.

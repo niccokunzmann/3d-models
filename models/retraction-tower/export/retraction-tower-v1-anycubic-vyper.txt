@@ -1,0 +1,50 @@
+Retraction tower - print settings
+=================================
+G-code:    retraction-tower-v1-anycubic-vyper.gcode
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json (same as the lamp, 195 C)
+Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
+           https://www.aliexpress.com/item/1005005940139442.html
+Levels:    retraction 2 mm at the bottom, 1 mm more every 7 mm: 2 3 4 5 6 7 8 mm (number on the front),
+           all at 40 mm/s (the lamp used 6.5 mm at 25 mm/s)
+Estimate:  1 h 21 min, 2.5 m filament, 50.2 mm tall, 500 layers
+
+Temperature
+  Nozzle                 195 C (first layer 200 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 2 to 8 mm by level (see levels.json) mm at 40 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Strings      between the two pins at the back and the tube: fewer = better
+  Blobs        dots where the line starts again (too little retraction or too much prime)
+  Gaps         a thin or missing start after a travel: too much retraction (the filament needs time to come back)
+  Overhangs    right bump 35 deg, left bump 45 deg (as on the temperature tower)

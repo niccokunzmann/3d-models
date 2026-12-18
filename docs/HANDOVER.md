@@ -56,7 +56,9 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 - **Temperature tower** (`models/temperature-tower`): v1 printed; best layer strength at 195 °C,
   now the lamp's temperature (first layer 200 °C). Photos in its README: digits clean only at
   190–195 °C; strings at every level although the filament is dry, so retraction needs a test next
-  (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop).
+  (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop). Overhangs clean only at 195 °C.
+- **Retraction tower** (`models/retraction-tower`): v1 on the SD card, waiting for the user's print and photos;
+  2–8 mm at 40 mm/s, 195 °C. Then put the best length/speed into the lamp's `print/anycubic-vyper.json`.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items

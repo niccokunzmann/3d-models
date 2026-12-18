@@ -10,6 +10,7 @@ under `models/` with pictures, a README, the sources it uses and its licenses
 |---|---|---|---|
 | <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | <img src="models/ivy-log-lampshade/photos/v2-lit.jpg" width="110"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: a broken-off oak log with climbing ivy, 110 mm wide, printed in wood PLA with a one-line wall and no supports; the deepest bark fissures show dark when lit |
 | <img src="models/temperature-tower/renders/preview.jpg" width="180"> | | [Temperature tower](models/temperature-tower/) | Test print: finds the best nozzle temperature for thin single-line walls (220 to 190 °C in 5 °C steps), with stringing, blob and overhang tests |
+| <img src="models/retraction-tower/renders/preview.jpg" width="180"> | | [Retraction tower](models/retraction-tower/) | Test print: finds the retraction length that strings least on thin single-line walls (2 to 8 mm), at the best temperature from the temperature tower |
 
 ## Working here
 

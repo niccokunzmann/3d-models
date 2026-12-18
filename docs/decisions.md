@@ -9,6 +9,12 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **Temperature tower** (models/temperature-tower): a single-line tube with the lamp's print settings
+  instead of a classic solid tower, so it tests what the lamp needs (thin-wall bonding, blobs at
+  two-line spots, strings on travels, 35°/45° lean). Generated with numpy (no Blender needed);
+  digits are 7-segment shapes (no font license). Temperature steps are M104 without waiting
+  (no blob); tools/gcode-temps.py inserts them.
+- **v3 fissures**: keep the dark two-line fissures; the user accepts start/stop points on the inside.
 - **F3D** (Flathub `io.github.f3d_app.f3d`, user install, launcher `f3d`) is the 3D viewer;
   `make view` opens the STL in it (user asked for a flatpak 3D viewer).
 - **Photos of prints** go to `models/<m>/photos/v<N>-*.jpg` (≤800 px), shown in the model README

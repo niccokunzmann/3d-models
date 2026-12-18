@@ -1,0 +1,51 @@
+Temperature tower - print settings
+==================================
+G-code:    temperature-tower-v1-anycubic-vyper.gcode
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json (same as the lamp)
+Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
+           https://www.aliexpress.com/item/1005005940139442.html
+Levels:    220 C at the bottom, 5 C cooler every 7 mm: 220 215 210 205 200 195 190 (number on the front)
+Estimate:  1 h 48 min, 2.6 m filament, 50.2 mm tall, 500 layers
+
+Temperature
+  Nozzle                 220,215,210,205,200,195,190 by level C (first layer 220 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 6.5 mm at 25 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Strings      between the two pins at the back and the tube: fewer = better
+  Blobs        dots and zits at the two thick stripes (back) and on the digits (front)
+  Holes        bright pinholes when held against a lamp; layer gaps
+  Strength     squeeze each level gently: a level that cracks along the layers is too cold
+  Overhangs    right bump 35 deg (the lamp's limit), left bump 45 deg: droopy or curled edges?
+  Colour       hotter is darker with wood PLA

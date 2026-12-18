@@ -9,6 +9,15 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **Plant rule: leaves are attached.** Each leaf's petiole is drawn from its stem node until it
+  reaches the leaf blade (it was stopping short for 14 of 39 leaves in the v3 draft), and
+  treelib.unattached_parts checks every leaf connects through stalks and stems to the ground;
+  the build stops otherwise. Applies to all plant generators.
+- **Ivy winds up around the log again** (user liked v1/v2): stems prefer a lean of 0.7 rad
+  (`--spiral`, 0 = straight up) while still following the bark fissures.
+- **No windows opened unasked**: windows Claude opened caught the user's typing focus; xdotool
+  can't minimize in a Qubes VM (no window manager there). Firefox loads tabs from other programs in
+  the background (browser.tabs.loadDivertedInBackground in the profile's user.js).
 - **Temperature tower** (models/temperature-tower): a single-line tube with the lamp's print settings
   instead of a classic solid tower, so it tests what the lamp needs (thin-wall bonding, blobs at
   two-line spots, strings on travels, 35°/45° lean). Generated with numpy (no Blender needed);

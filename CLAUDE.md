@@ -34,6 +34,10 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
   Slicer settings live in the model's `print/<printer>.json` (tools/cura-settings-from-log.py captures them from Cura).
 - Long steps (renders, model builds) run in the background.
 - Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py.
+- **Plants: every leaf hangs on a stalk joined to a stem**, back to where the plant starts. Generators check it
+  with `treelib.unattached_parts` and stop if a leaf is loose.
+- **Don't open windows unasked** (Firefox, F3D, Blender, Cura): in Qubes they catch the user's typing focus.
+  Show pictures in the chat; open programs only when asked.
 
 ## Agents: handover, decisions, prompts, commits (MUST follow)
 - Start with docs/HANDOVER.md (state, machine, open items). Keep it current when the state changes.

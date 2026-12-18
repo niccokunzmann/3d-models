@@ -140,6 +140,44 @@ def trunk_radius(TH, Z, height, radius, seed, knots=(), base_width=None, base_ad
     return body
 
 
+# ---------------------------------------------------------------- plants
+def reached_from(mask, seeds, wrap_cols=True):
+    """Cells of a boolean (rows, cols) mask connected to any seed cell (row, col), 8-neighbourhood;
+    columns wrap around (an unrolled cylinder)."""
+    from collections import deque
+    R_, C_ = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    q = deque()
+    for r_, c_ in seeds:
+        r_, c_ = int(r_), int(c_) % C_
+        if 0 <= r_ < R_ and mask[r_, c_] and not seen[r_, c_]:
+            seen[r_, c_] = True; q.append((r_, c_))
+    while q:
+        r_, c_ = q.popleft()
+        for dr in (-1, 0, 1):
+            rr = r_ + dr
+            if rr < 0 or rr >= R_:
+                continue
+            for dc in (-1, 0, 1):
+                cc = c_ + dc
+                if wrap_cols:
+                    cc %= C_
+                elif cc < 0 or cc >= C_:
+                    continue
+                if mask[rr, cc] and not seen[rr, cc]:
+                    seen[rr, cc] = True; q.append((rr, cc))
+    return seen
+
+
+def unattached_parts(parts, plant_mask, seeds):
+    """Plant rule: every leaf (and branch) must be joined to the plant, through its stalk, back to
+    where the plant starts. parts: list of (row_selector, part_mask) with part_mask = mask[row_selector];
+    plant_mask: stems + stalks + leaves; seeds: (row, col) cells where the plant starts.
+    Returns the indices of parts that are not connected."""
+    reached = reached_from(plant_mask, seeds)
+    return [i for i, (rows, m) in enumerate(parts) if not (reached[rows] & m).any()]
+
+
 # ---------------------------------------------------------------- 3D printing
 def limit_slope(r, slope, K, dz):
     """Fill the radius field so no surface leans more than atan(slope) from vertical (no supports)."""

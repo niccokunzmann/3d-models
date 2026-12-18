@@ -16,7 +16,7 @@ import bpy, bmesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-VERSION = 2   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
+VERSION = 3   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
 NAME = f"ivy-log-lampshade-v{VERSION}"
 
 ap = argparse.ArgumentParser()
@@ -33,8 +33,13 @@ ap.add_argument("--bottom", type=float, default=1.6, help="bottom plate thicknes
 ap.add_argument("--wall", type=float, default=0.5, help="wall thickness = one printed line (0.4 mm nozzle), mm")
 ap.add_argument("--wall-thick", type=float, default=1.0, help="wall in the deepest bark fissures = two printed lines, mm: they show darker with the light on (0 = one line everywhere, like v1)")
 ap.add_argument("--thick-area", type=float, default=7.0, help="share of the wall printed with two lines, percent (extra filament about the same)")
-ap.add_argument("--break-depth", type=float, default=24.0, help="how far the broken-off top reaches down, mm")
-ap.add_argument("--headroom", type=float, default=30.0, help="room above the log for leaves growing past the break, mm")
+ap.add_argument("--top", choices=["straight", "broken"], default="straight", help="top edge: straight (v3) or broken off with splinters (v1, v2)")
+ap.add_argument("--break-depth", type=float, default=24.0, help="--top broken: how far the break reaches down, mm")
+ap.add_argument("--headroom", type=float, default=-1, help="room above the log for leaves growing past a broken top, mm (-1: 30 for broken, 1 for straight)")
+ap.add_argument("--ivy-scale", type=float, default=2.0, help="size of leaves and stems (v1, v2: 1)")
+ap.add_argument("--stems", type=int, default=3, help="ivy stems coming up from the ground")
+ap.add_argument("--spiral", type=float, default=0.7, help="ivy stems wind up around the log at this lean from vertical, radians (0 = straight up)")
+ap.add_argument("--edge-dark-margin", type=float, default=6.0, help="no two-line (dark) fissure within this distance of the top or a notch, mm: whole fissures are left out, none is cut")
 ap.add_argument("--notches", type=int, default=9, help="broken-off notches in the bottom edge")
 ap.add_argument("--notch-depth", type=float, default=14.0, help="max height of a bottom notch, mm")
 ap.add_argument("--max-slope-deg", type=float, default=35.0, help="max overhang of the surface from vertical")
@@ -51,6 +56,7 @@ ap.add_argument("--day-exposure", type=float, default=-0.1)
 ap.add_argument("--res", default="1000x1333")
 ap.add_argument("--no-save", action="store_true")
 ap.add_argument("--leaf-debug", default="", help="write the leaf height map to this PNG and stop")
+ap.add_argument("--ivy-debug", default="", help="write an unrolled map of bark, stems and leaves to this PNG and stop")
 a = ap.parse_args(argv)
 t0 = time.time()
 rng = np.random.default_rng(a.seed)
@@ -67,6 +73,9 @@ from treelib import wrap, sstep, fft_blur, bilinear
 bark_tex, bark_depth = treelib.prepare_bark(treelib.load_gray_image(os.path.join(HERE, "sources", a.bark)),
                                          "oak" if "oak" in a.bark else "scan")
 bh, bw = bark_tex.shape
+if a.headroom < 0:
+    a.headroom = 30.0 if a.top == "broken" else 1.0
+IS = a.ivy_scale
 HG = H + a.headroom                                  # grid reaches above the log for the leaves
 NZ = int(round(a.n_z * HG / H))
 th = np.linspace(0, 2 * np.pi, NT, endpoint=False)
@@ -86,6 +95,8 @@ for _ in range(26):
     spl = np.maximum(spl, hgt * np.clip(1 - np.abs(wrap(th - c)) / w, 0, 1) ** 1.6)
 fib = 0.7 * np.abs(np.sin(th * R0 / 0.9 + 3 * np.sin(th * 7)))
 ztop = np.clip(zbreak + spl + fib, H - a.break_depth, H)
+if a.top == "straight":
+    ztop = np.full(NT, H)
 # bottom: notches broken out of the edge, pointed at the top (an arch: each layer reaches a
 # little further over the gap, flanks at most MAX_SLOPE from vertical). They go down to the
 # bed, and the bottom plate is dented in under each one so the log doesn't sit on a disc.
@@ -241,62 +252,181 @@ if a.leaf_debug:
     print("REPORT", json.dumps(report)); raise SystemExit(0)
 LN = leaf_hf.shape[0]
 
-# ---------------------------------------------------------------- vines and leaves
-U = TH * R0
+# ---------------------------------------------------------------- ivy (Hedera helix), grown like on a trunk
+# Juvenile climbing shoots: a few stems come from the ground and climb, wandering into the bark's
+# fissures (ivy holds best in cracked bark) and turning back upward toward the light; now and then a
+# side branch. Stems are thickest at the base and taper to the growing tip, with short aerial rootlets
+# along the older parts. Leaves alternate along each stem on long petioles that hold them up and out,
+# placed so they cover each other little (leaf mosaic), and get smaller toward the growing tip.
+CIRC = 2 * np.pi * R0
+mmc = CIRC / NT                                      # mm per column
+NR = len(z)
 ivy = np.zeros_like(Z)
-vines, cand = [], []
-NV = 3
-for k in range(NV):
-    th0 = k * 2 * np.pi / NV + rng.uniform(-0.3, 0.3)
-    turns = rng.uniform(0.45, 0.7)
-    ph = rng.uniform(0, 2 * np.pi)
-    vt = lambda zz, th0=th0, turns=turns, ph=ph: th0 + 2 * np.pi * turns * zz / H + 0.22 * np.sin(zz / 26 + ph)
-    dvt = lambda zz, turns=turns, ph=ph: 2 * np.pi * turns / H + 0.22 / 26 * np.cos(zz / 26 + ph)
-    dudz = R0 * dvt(Z)
-    d = wrap(TH - vt(Z)) * R0 / np.sqrt(1 + dudz ** 2)
-    amp = 2.0 - 0.6 * np.minimum(Z, H) / H
-    sig = 1.5 - 0.4 * np.minimum(Z, H) / H
-    ivy = np.maximum(ivy, amp * np.exp(-(d / sig) ** 2))
-    vines.append((d, sig))
-    zl = 6.0 + rng.uniform(0, 8)
-    side = 1 if k % 2 == 0 else -1
-    while zl < H - 4:
-        du = R0 * dvt(zl)
-        up = math.atan2(1.0, du)                       # direction the vine grows in (u, z)
-        alpha = up - side * math.radians(rng.uniform(25, 60))   # stalk and blade point up and out
-        cand.append(dict(vine=k, th=vt(zl), z=zl, alpha=alpha, L=rng.uniform(20, 28),
-                         flip=rng.choice([-1, 1]), A=rng.uniform(2.2, 2.6)))
-        side = -side
-        zl += rng.uniform(8.5, 12.5)
+vine_mask = np.zeros(Z.shape, bool)
+rng_ivy = np.random.default_rng(a.seed + 5)
+z_stop = (lambda uu: H - 3.0) if a.top == "straight" else (lambda uu: at(ztop, uu / R0) - 3.0)
+
+def splat(u0, z0, amp, sig, core=None):
+    """raise a round bump at (u0, z0) mm on the ivy height field; core radius marks the stem"""
+    rw = int(math.ceil(2.5 * sig / dz)); cw = int(math.ceil(2.5 * sig / mmc))
+    i_ = int(round(z0 / dz)); j_ = int(round(u0 / mmc))
+    ii = np.arange(max(0, i_ - rw), min(NR, i_ + rw + 1))
+    if len(ii) == 0:
+        return
+    jj = np.arange(j_ - cw, j_ + cw + 1) % NT
+    du = wrap((jj * mmc - u0) / R0) * R0
+    d2 = du[None, :] ** 2 + (ii * dz - z0)[:, None] ** 2
+    blk = np.ix_(ii, jj)
+    ivy[blk] = np.maximum(ivy[blk], amp * np.exp(-d2 / sig ** 2))
+    if core:
+        vine_mask[blk] |= d2 < core ** 2
+
+def bark_at(uu, zz):
+    return bark[min(max(int(round(zz / dz)), 0), NR - 1), int(round(uu / mmc)) % NT]
+
+def grow(u, zz, ang, sig0, length, up=0.35, bias=0.0):
+    """one stem: points (u, z, direction from vertical, thickness) every 0.8 mm; bias = preferred lean
+    (a stem that winds up around the log)"""
+    pts, n, step = [], int(length / 0.8), 0.8
+    for k in range(n):
+        frac = k / max(n - 1, 1)
+        best, bv = ang, None
+        for da in (-0.3, 0.0, 0.3):                  # look 4 mm ahead: prefer the deeper fissure
+            a2 = ang + da
+            v = bark_at(u + 5 * math.sin(a2), zz + 5 * math.cos(a2)) + up * abs(a2 - bias) + rng_ivy.normal(0, 0.15)
+            if bv is None or v < bv:
+                best, bv = a2, v
+        ang = float(np.clip(0.85 * ang + 0.15 * best + rng_ivy.normal(0, 0.05), bias - 1.0, bias + 1.0))
+        ang = float(np.clip(ang, -1.3, 1.3))
+        u += step * math.sin(ang); zz += step * math.cos(ang)
+        if zz > z_stop(u) or zz < 0:
+            break
+        pts.append((u, zz, ang, sig0 * (1 - 0.6 * frac)))
+    return pts
+
+stems = []                                           # (points, is_main)
+for k in range(a.stems):
+    for _ in range(50):                               # start between the bottom notches
+        u0 = (k + rng_ivy.uniform(-0.3, 0.3)) * CIRC / a.stems
+        if at(notch_top, u0 / R0) < 0 and at(notch_top, (u0 - 8) / R0) < 0 and at(notch_top, (u0 + 8) / R0) < 0:
+            break
+    main = grow(u0, 0.3, a.spiral + rng_ivy.uniform(-0.5, 0.5), 1.5 * IS, 2 * H / max(math.cos(a.spiral), 0.3), bias=a.spiral)
+    stems.append((main, True))
+    s_ = rng_ivy.uniform(25, 45) * IS / 2            # side branches every 45-80 mm (x size)
+    while s_ < len(main) * 0.8 - 30:
+        p = main[int(s_ / 0.8)]
+        side = rng_ivy.choice([-1, 1])
+        br = grow(p[0], p[1], p[2] + side * rng_ivy.uniform(0.7, 1.0), p[3] * 0.75, rng_ivy.uniform(50, 120), up=0.15, bias=a.spiral)
+        if len(br) > 20:
+            stems.append((br, False))
+        s_ += rng_ivy.uniform(45, 80)
+report["ivy_stems"] = sum(1 for _, m in stems if m); report["ivy_branches"] = sum(1 for _, m in stems if not m)
+
+amp_k = 1 + 0.3 * (IS - 1)                           # relief a little deeper for bigger ivy: printable
+for pts, is_main in stems:
+    for k, (u, zz, ang, sg) in enumerate(pts):
+        splat(u, zz, min(2.6, 0.55 + 0.6 * sg) * amp_k / (1 + 0.3), sg, core=sg * 1.15)
+        frac = k / max(len(pts) - 1, 1)
+        if is_main and frac < 0.7 and k % 2 == 0:    # aerial rootlets on the older part of the stem
+            for sd in (-1, 1):
+                ra = ang + sd * rng_ivy.uniform(1.3, 1.9)
+                for t_ in (0.4, 1.0, 1.6):
+                    r_ = sg * 0.9 + t_ * 1.2
+                    splat(u + r_ * math.sin(ra), zz + r_ * math.cos(ra), 0.45, 0.45)
 
 leaf_h = np.zeros_like(Z)
 leaf_mask = np.zeros(Z.shape, bool)
 leaves, skipped = [], 0
-for lf in cand:
-    if lf["z"] > at(ztop, lf["th"]) - 3:              # stalk must sit on the wood
-        skipped += 1; continue
+leaf_parts = []                                      # (rows, mask) per leaf, for the attachment check
+
+def place_leaf(lf):
+    """height map and outline of a leaf; None if it would be cut at an edge"""
     rows = np.abs(z - lf["z"]) < lf["L"] * 1.1
     du = wrap(TH[rows] - lf["th"]) * R0
     dzz = Z[rows] - lf["z"]
     ca, sa = math.cos(lf["alpha"]), math.sin(lf["alpha"])
-    span = 1 - leaf_start                              # L = visible length (short petiole + blade)
+    span = 1 - leaf_start                            # L = visible length (short petiole + blade)
     lx = leaf_start + (du * ca + dzz * sa) / lf["L"] * span
     ly = (-du * sa + dzz * ca) / lf["L"] * span * lf["flip"]
     h = lf["A"] * bilinear(leaf_hf, (lx + 0.05) / 1.1 * LN - 0.5, (ly + 0.55) / 1.1 * LN - 0.5)
     m = h > 0.3
-    if (m & (Z[rows] < notch_top[None, :] + 2.0)).any():   # never cut a leaf at the bottom
-        skipped += 1; continue
-    leaf_h[rows] = np.maximum(leaf_h[rows], h)
-    leaf_mask[rows] |= m
-    leaves.append(lf)
-report["leaves"] = len(leaves); report["leaves_skipped"] = skipped
+    if not m.any() or (m & (Z[rows] < notch_top[None, :] + 2.0)).any():   # never cut a leaf at the bottom
+        return None
+    if a.top == "straight" and (m & (Z[rows] > H - 2.0)).any():          # nor at a straight top
+        return None
+    if a.top == "broken" and (m & (Z[rows] > HG - 1.0)).any():
+        return None
+    return rows, h, m
 
-vine_mask = np.zeros(Z.shape, bool)                  # vines end a little above their last leaf
-for k, (d, sig) in enumerate(vines):
-    zs = [lf["z"] for lf in leaves if lf["vine"] == k]
-    vend = (max(zs) if zs else H - a.break_depth) + 5
-    taper = np.clip((vend - Z) / 4, 0, 1)
-    vine_mask |= np.abs(d) < sig * 1.15 * taper
+for pts, is_main in stems:
+    n = len(pts)
+    s_, side = rng_ivy.uniform(6, 10) * IS, rng_ivy.choice([-1, 1])
+    while s_ < n * 0.8:
+        k = int(s_ / 0.8); u, zz, ang, sg = pts[k]
+        grow_frac = k / max(n - 1, 1)
+        size = 0.55 + 0.45 * (1 - grow_frac) ** 0.7  # young leaves near the tip are smaller
+        best = None
+        for _try in range(6):                         # leaf mosaic: find a petiole that keeps it free
+            pet = float(np.clip(ang + side * rng_ivy.uniform(0.55, 1.15), -1.35, 1.35))
+            L = rng_ivy.uniform(20, 28) * IS * size
+            P = rng_ivy.uniform(0.25, 0.6) * L * (1 + 0.15 * _try)
+            bu, bz = u + P * math.sin(pet), zz + P * math.cos(pet)
+            bl = pet * rng_ivy.uniform(0.35, 0.75)   # the blade turns up toward the light
+            lf = dict(th=bu / R0, z=bz, alpha=math.atan2(math.cos(bl), math.sin(bl)), L=L,
+                      flip=rng_ivy.choice([-1, 1]), A=rng_ivy.uniform(2.2, 2.6) * amp_k, node=(u, zz), pet=pet, P=P)
+            got = place_leaf(lf)
+            if got is None:
+                continue
+            rows, h, m = got
+            ov = float((m & leaf_mask[rows]).sum()) / m.sum()
+            if best is None or ov < best[0]:
+                best = (ov, lf, rows, h, m)
+            if ov < 0.12:
+                break
+        if best is not None and best[0] < 0.25:
+            ov, lf, rows, h, m = best
+            leaf_h[rows] = np.maximum(leaf_h[rows], h)
+            leaf_mask[rows] |= m
+            leaves.append(lf)
+            leaf_parts.append((rows, m))
+            rsel = np.nonzero(rows)[0]
+            def in_blade(uu, zz_):                    # is this point on the leaf's own outline?
+                i_ = int(round(zz_ / dz)) - rsel[0]
+                return 0 <= i_ < len(rsel) and bool(m[i_, int(round(uu / mmc)) % NT])
+            t_, t_end = 0.0, 1.0 + 8.0 / lf["P"]      # petiole from the stem until it reaches the blade
+            while t_ <= t_end:
+                pu, pz = u + t_ * lf["P"] * math.sin(lf["pet"]), zz + t_ * lf["P"] * math.cos(lf["pet"])
+                splat(pu, pz, 1.1 * amp_k, 0.55 * math.sqrt(IS), core=0.6 * math.sqrt(IS))
+                if t_ >= 1.0 and in_blade(pu, pz):
+                    break
+                if t_ >= 1.0 and t_ - 0.4 / max(lf["P"], 1) < 1.0:
+                    report["petioles_lengthened"] = report.get("petioles_lengthened", 0) + 1   # was not joined before (v3 draft)
+                t_ += 0.4 / max(lf["P"], 1)
+        else:
+            skipped += 1
+        side = -side                                  # leaves alternate along the stem
+        s_ += rng_ivy.uniform(8.5, 12.5) * IS
+report["leaves"] = len(leaves); report["leaves_skipped"] = skipped
+# plant rule (tools/treelib.py): every leaf hangs on a stalk that joins a stem, back to the ground
+seeds = [(int(round(p_[0][1] / dz)), int(round(p_[0][0] / mmc))) for p_, is_m in stems if is_m and p_]
+loose = treelib.unattached_parts(leaf_parts, vine_mask | leaf_mask, seeds)
+report["leaves_unattached"] = len(loose)
+if a.ivy_debug:                                      # unrolled: x = around, y = up
+    rgb = np.zeros(Z.shape + (4,), np.float32)
+    b_ = (bark - bark.min()) / (np.ptp(bark) + 1e-9)
+    rgb[..., 0] = rgb[..., 1] = rgb[..., 2] = 0.25 + 0.5 * b_
+    st_ = np.clip(ivy / 2.5, 0, 1)
+    rgb[..., 0] = np.where(st_ > 0.2, 0.6 * st_, rgb[..., 0]); rgb[..., 1] = np.where(st_ > 0.2, 0.3 * st_, rgb[..., 1]); rgb[..., 2] = np.where(st_ > 0.2, 0.1, rgb[..., 2])
+    rgb[leaf_mask, 0] = 0.1; rgb[leaf_mask, 1] = 0.3 + 0.2 * np.clip(leaf_h[leaf_mask] / 3, 0, 1); rgb[leaf_mask, 2] = 0.1
+    for i_ in loose:                                 # loose leaves in red
+        rows_, m_ = leaf_parts[i_]; sub = rgb[rows_]; sub[m_] = (0.9, 0.1, 0.1, 1); rgb[rows_] = sub
+    rgb[..., 3] = 1
+    im = bpy.data.images.new("ivy", NT, len(z)); im.pixels[:] = rgb.ravel()
+    im.filepath_raw = a.ivy_debug; im.file_format = "PNG"; im.save()
+    print("REPORT", json.dumps(report)); raise SystemExit(0)
+
+if loose:
+    raise SystemExit("leaves not attached to a stem: %s (see --ivy-debug)" % loose)
 
 # ivy lies on top of the bark plates: lift vines and leaves by the extra bark depth
 lift = max(0.0, bark_depth - 1.7) + 0.6 * (bark_depth > 1.7)
@@ -423,6 +553,27 @@ if a.wall_thick > a.wall:
         inner_ok[:s_] &= True
     inner_ok[-kz_:] = False
     tk = np.where(inner_ok, tk, a.wall)
+    # whole fissures only: a two-line area that reaches within --edge-dark-margin of the top or a
+    # notch is left out completely (grown from the edge band through connected thick cells)
+    thick = tk > (a.wall + a.wall_thick) / 2
+    me = int(math.ceil(a.edge_dark_margin / (2 * np.pi * R0 / NT))); mz = int(math.ceil(a.edge_dark_margin / dz))
+    near = ~M.copy()
+    for s_ in range(1, me + 1):
+        near |= ~np.roll(M, s_, 1) | ~np.roll(M, -s_, 1)
+    nz_ = ~M
+    for s_ in range(1, mz + 1):
+        near[s_:] |= nz_[:-s_]; near[:-s_] |= nz_[s_:]
+    if a.top == "straight":
+        near |= (Z > H - a.edge_dark_margin)
+    drop = thick & near
+    for _ in range(2000):
+        grow = drop | (thick & (np.roll(drop, 1, 1) | np.roll(drop, -1, 1)))
+        grow[1:] |= thick[1:] & drop[:-1]; grow[:-1] |= thick[:-1] & drop[1:]
+        if (grow == drop).all():
+            break
+        drop = grow
+    tk = np.where(drop, a.wall, tk)
+    report["dark_fissures_dropped_at_edges_pct"] = round(float(drop[M].mean() * 100), 2)
     report["two_line_area_pct"] = round(float((tk > (a.wall + a.wall_thick) / 2)[M].mean() * 100), 1)
 report["edge_overhang_deg"] = round(math.degrees(math.atan(kk * arc / dz)), 1)
 

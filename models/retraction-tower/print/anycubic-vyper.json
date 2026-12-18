@@ -487,7 +487,7 @@
   "meshfix_fluid_motion_angle": "15",
   "speed_wall_0": "40",
   "gradual_infill_step_height": "1.5",
-  "machine_end_gcode": "M104 S0 ; turn off extruder\nM140 S0 ; turn off bed\nM84 ; disable motors\nM107\nG91 ;relative positioning\nG1 E-1 F300 ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nG1 Z+0.5 E-5 ;X-20 Y-20 F{speed_travel} ;move Z up a bit and retract filament even more\nG28 X0 ;Y0 ;move X/Y to min endstops, so the head is out of the way\nG1 Y180 F2000\nM84 ;steppers off\nG90\nM300 S1318 P266",
+  "machine_end_gcode": "M104 S0 ; turn off extruder\nM140 S0 ; turn off bed\nM84 ; disable motors\nM107\nG91 ;relative positioning\nG1 E-1 F300 ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nG1 Z+0.5 E-5 ;X-20 Y-20 F{speed_travel} ;move Z up a bit and retract filament even more\nG28 X0 ;Y0 ;move X/Y to min endstops, so the head is out of the way\nG90 ;absolute again before Y180 (in relative mode it ran past the Y end)\nG1 Y180 F2000\nM84 ;steppers off\nM300 S1318 P266",
   "support_bottom_line_width": "0.4",
   "support_roof_height": "1",
   "acceleration_travel": "5000",

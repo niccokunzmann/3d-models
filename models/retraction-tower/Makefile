@@ -22,13 +22,14 @@ FIRST    := $(shell sed -n 's/^VALUES = "\([0-9]*\).*/\1/p' generate.py)
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,5.1,12.1,33.1,47.1
 
-.PHONY: help all model gcode check pictures sd view printed
+.PHONY: help all model gcode check pictures sd view printed gcode-lint
 help:
 	@echo "make model     STL: $(STL) (retraction mm per level: see VALUES in generate.py)"
 	@echo "make gcode     slice (supports off), set the retraction per level at $(SPEED) mm/s, settings .txt"
 	@echo "make check     slice with Cura's automatic support ON; fails if any support is generated"
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/"
+	@echo "make gcode-lint check the G-code against a model of the printer (tools/gcode-lint.py)"
 	@echo "make view      pictures in Firefox, STL in F3D"
 	@echo "make printed   log a print (SPOOL=$(SPOOL), PERCENT=, NOTE=)"
 
@@ -46,6 +47,7 @@ $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-retract.py
 	python3 -I $(TOOLS)/gcode-retract.py export/.flat.gcode $@ export/levels.json --speed $(SPEED)
 	rm -f export/.flat.gcode
 	python3 -I $(TOOLS)/gcode-check.py $@
+	python3 -I $(TOOLS)/gcode-lint.py $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@ \
 	  retraction_amount="2 to 8 mm by level (see levels.json)" retraction_speed=$(SPEED)
@@ -59,8 +61,12 @@ pictures: $(GCODE)
 	$(RUN) $(CURDIR)/$(TOOLS)/preview.py -- $(CURDIR)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
+gcode-lint: $(GCODE)
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

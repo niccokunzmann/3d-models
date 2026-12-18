@@ -25,7 +25,7 @@ SETTINGS := print/$(PRINTER).json
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 
-.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab sketchfab-update printed
+.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab sketchfab-update printed gcode-lint
 help:
 	@echo "make model     STL only (fast, ~1 min): $(STL)"
 	@echo "make renders   STL, .blend and renders/day,night,detail,bottom,preview.jpg (~10 min)"
@@ -34,6 +34,7 @@ help:
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
 	@echo "make all       model, check, gcode, pictures"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/ (the Vyper does not read folders)"
+	@echo "make gcode-lint check the G-code against a model of the printer (tools/gcode-lint.py)"
 	@echo "make view      open the pictures in Firefox and the STL in the F3D viewer"
 	@echo "make printed   log a print of $(GCODE): filament, time, electricity (SPOOL=$(SPOOL), PERCENT=<shown when stopped>, NOTE=...)"
 	@echo "make formats   all three file formats: STL, 3MF (printing), GLB (viewing)"
@@ -58,6 +59,7 @@ gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS)
 	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) $@ support_enable=False
 	python3 -I $(TOOLS)/gcode-check.py $@
+	python3 -I $(TOOLS)/gcode-lint.py $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@
 
@@ -70,8 +72,12 @@ pictures: $(GCODE)
 	$(RUN) $(CURDIR)/$(TOOLS)/preview.py -- $(CURDIR)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
+gcode-lint: $(GCODE)
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

@@ -23,13 +23,14 @@ FIRST    := $(firstword $(subst $(comma), ,$(TEMPS)))
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,5.1,12.1,33.1,47.1
 
-.PHONY: help all model gcode check pictures sd view printed
+.PHONY: help all model gcode check pictures sd view printed gcode-lint
 help:
 	@echo "make model     STL: $(STL) (levels $(TEMPS) C)"
 	@echo "make gcode     slice (supports off), insert the temperature steps, settings .txt"
 	@echo "make check     slice with Cura's automatic support ON; fails if any support is generated"
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/"
+	@echo "make gcode-lint check the G-code against a model of the printer (tools/gcode-lint.py)"
 	@echo "make view      pictures in Firefox, STL in F3D"
 	@echo "make printed   log a print (SPOOL=$(SPOOL), PERCENT=, NOTE=)"
 
@@ -46,6 +47,7 @@ $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-temps.py
 	python3 -I $(TOOLS)/gcode-temps.py export/.flat.gcode $@ export/levels.json
 	rm -f export/.flat.gcode
 	python3 -I $(TOOLS)/gcode-check.py $@
+	python3 -I $(TOOLS)/gcode-lint.py $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@ \
 	  material_print_temperature="$(TEMPS) by level" material_print_temperature_layer_0=$(FIRST)
@@ -59,8 +61,12 @@ pictures: $(GCODE)
 	$(RUN) $(CURDIR)/$(TOOLS)/preview.py -- $(CURDIR)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
+gcode-lint: $(GCODE)
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
+	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

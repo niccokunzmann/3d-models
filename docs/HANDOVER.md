@@ -57,7 +57,11 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   now the lamp's temperature (first layer 200 °C). Photos in its README: digits clean only at
   190–195 °C; strings at every level although the filament is dry, so retraction needs a test next
   (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop). Overhangs clean only at 195 °C.
-- **Retraction tower** (`models/retraction-tower`): v1 on the SD card, waiting for the user's print and photos;
+- **G-code lint**: `make gcode-lint` (each model's current G-code), `make test` (16 self-test cases). Runs
+  automatically after slicing and in `make sd`. Warnings that are expected: the fat purge line and `G5` in
+  Cura's Vyper start code.
+- **Retraction tower** (`models/retraction-tower`): v1 on the SD card (copy there has the old end code; the
+  card was detached when re-sliced; `make -C models/retraction-tower sd` when it is attached again), waiting for the user's print and photos;
   2–8 mm at 40 mm/s, 195 °C. Then put the best length/speed into the lamp's `print/anycubic-vyper.json`.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 

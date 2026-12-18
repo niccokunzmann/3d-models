@@ -4,7 +4,7 @@
 
 MODELS := $(patsubst models/%/Makefile,%,$(wildcard models/*/Makefile))
 
-.PHONY: help lint new install check-all filament memory handover
+.PHONY: help lint new install check-all filament memory handover gcode-lint test
 help:
 	@echo "make lint             REUSE check (licenses)"
 	@echo "make new NAME=<name>  new model folder from the template"
@@ -13,6 +13,8 @@ help:
 	@echo "make memory           copy Claude Code's memory to docs/memory/"
 	@echo "make handover         memory copy, for another agent (see docs/HANDOVER.md)"
 	@echo "make check-all        build every model and check it prints without support"
+	@echo "make gcode-lint       check each model's current G-code against a model of the printer (tools/gcode-lint.py)"
+	@echo "make test             self-tests of the tools (G-code lint)"
 	@echo "models: $(MODELS)  ->  make -C models/<name> help"
 
 lint:
@@ -27,6 +29,12 @@ install:
 
 check-all:
 	for m in $(MODELS); do $(MAKE) -C models/$$m model check || exit 1; done
+
+gcode-lint:
+	for m in $(MODELS); do $(MAKE) -s -C models/$$m gcode-lint || exit 1; done
+
+test:
+	python3 -I tools/gcode-lint-test.py
 
 filament:
 	python3 -I tools/filament.py report

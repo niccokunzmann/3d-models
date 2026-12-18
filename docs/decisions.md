@@ -9,6 +9,16 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **G-code lint** (`tools/gcode-lint.py`, `make gcode-lint`, self-test `make test`): found no existing tool that
+  replays Marlin G-code against a printer model (pyGCodeDecode simulates, bambu-rs has a cold-extrusion guard;
+  neither checks bounds, collisions, temperatures and printer-changing commands together), so wrote our own.
+  It runs after every slice and before `make sd` copies anything. Temperature model: slow heating (1.5 °C/s)
+  and fast cooling (3 °C/s), so "is the nozzle hot enough" is judged strictly.
+- **Fixed Cura's Vyper end G-code**: it switched to relative moves (G91) and then sent `G1 Y180`, i.e. 180 mm
+  further than the bed can go (the firmware's software endstops stopped it, so prints were fine). Now `G90`
+  comes before `G1 Y180` in every model's `print/anycubic-vyper.json`. The already printed lamp v1/v2 G-codes
+  keep the old end code (released files are not changed); the retraction tower on the SD card too, until it is
+  copied again.
 - **Retraction tower** (models/retraction-tower): same shape as the temperature tower, geometry moved to the
   shared `tools/test-tower.py` (the temperature tower's own generate.py stays as it was for its v1).
   All at 195 °C; retraction 2–8 mm per level at 40 mm/s (the lamp had 6.5 mm at 25 mm/s, a slow retract

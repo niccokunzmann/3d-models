@@ -59,8 +59,9 @@ EOF
 }
 
 step_cura() {
-  say "Ultimaker Cura (flatpak, slicer)"
+  say "Ultimaker Cura (flatpak, slicer) and F3D (flatpak, 3D viewer)"
   flatpak --user install --noninteractive -y --or-update flathub "$CURA_FLATPAK_ID"
+  flatpak --user install --noninteractive -y --or-update flathub "$F3D_FLATPAK_ID"
 }
 
 step_vendor() {
@@ -111,6 +112,7 @@ step_apps() {
   launcher armorpaint     "cd \"$VENDOR/armorpaint/paint/build/out\" && exec ./ArmorPaint \"\$@\""
   launcher gltf-transform "exec \"$REPO/export/node_modules/.bin/gltf-transform\" \"\$@\""
   launcher cura          "XDG_DATA_HOME=\"\$HOME/.local/share\" exec flatpak run --user --filesystem=home $CURA_FLATPAK_ID \"\$@\""
+  launcher f3d           "exec flatpak run --user --filesystem=home $F3D_FLATPAK_ID \"\$@\""
   launcher rust-blender-mcp "XDG_DATA_HOME=\"$FLATPAK_DATA\" exec \"$RBM_HOME/rust-blender-mcp\" \"\$@\""
 }
 
@@ -180,6 +182,7 @@ step_check() {
   t "gltf-transform"             "'$BIN/gltf-transform' --version"
   t "gltfpack"                   "'$BIN/gltfpack' -v; true"
   t "cura"                      "flatpak --user info $CURA_FLATPAK_ID"
+  t "f3d"                       "flatpak --user info $F3D_FLATPAK_ID"
   t "armorpaint binary"          "test -x '$VENDOR/armorpaint/paint/build/out/ArmorPaint'"
   t "material-maker"             "test -x '$APPS/material_maker_1_8_linux/material_maker.x86_64'"
   t "autoremesher"               "test -x '$APPS/autoremesher/squashfs-root/AppRun'"

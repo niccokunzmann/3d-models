@@ -13,6 +13,12 @@ when the lamp is on; no supports, open at the top.
 |---|---|---|---|
 | ![](renders/day.jpg) | ![](renders/night.jpg) | ![](renders/detail.jpg) | ![](renders/bottom.jpg) |
 
+### Printed (v2, Geeetech Black Walnut wood PLA, lit)
+
+| Lit | Dark fissures | Leaves |
+|---|---|---|
+| ![](photos/v2-lit.jpg) | ![](photos/v2-lit-fissures.jpg) | ![](photos/v2-lit-leaves.jpg) |
+
 ### Print checks
 
 Shape from three sides (`renders/views.jpg`):

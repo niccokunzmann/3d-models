@@ -7,6 +7,7 @@ the Claude Code MCP server and plugin) is rebuilt by **`./install.sh`** from pin
 |---|---|---|
 | Blender 5.3 | Flathub `org.blender.Blender` (user install) | commit in `setup/pins.sh` (best effort) |
 | Ultimaker Cura (slicer) | Flathub `com.ultimaker.cura` (user install) | latest |
+| F3D (3D viewer: STL, 3MF, GLB) | Flathub `io.github.f3d_app.f3d` (user install) | latest |
 | Source checkouts in `vendor/` | GitHub | git commit per repo in `setup/pins.sh` |
 | Release files in `apps/dl/` | GitHub releases | SHA-256 per file in `setup/pins.sh` |
 | Python tools in `.venv/` (build123d, PyMeshLab, xatlas, tripo3d) | PyPI | `setup/requirements.txt` (full freeze) |
@@ -37,7 +38,7 @@ Single steps: `./install.sh system blender vendor downloads apps python node arm
 
 ## Commands installed in `~/.local/bin`
 
-`blender` and `cura` (flatpak wrappers), `rust-blender-mcp`, `armorpaint`, `material-maker`, `autoremesher`, `gltfpack`, `gltf-transform`.
+`blender`, `cura` and `f3d` (flatpak wrappers), `rust-blender-mcp`, `armorpaint`, `material-maker`, `autoremesher`, `gltfpack`, `gltf-transform`.
 `reuse` is installed with `uv tool`.
 
 ## Notes

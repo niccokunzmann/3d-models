@@ -6,9 +6,9 @@ under `models/` with pictures, a README, the sources it uses and its licenses
 
 ## Models
 
-| | Model | |
-|---|---|---|
-| <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: a broken-off oak log with climbing ivy, 110 mm wide, printed in wood PLA with a one-line wall and no supports; the deepest bark fissures show dark when lit |
+| | Printed | Model | |
+|---|---|---|---|
+| <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | <img src="models/ivy-log-lampshade/photos/v2-lit.jpg" width="110"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: a broken-off oak log with climbing ivy, 110 mm wide, printed in wood PLA with a one-line wall and no supports; the deepest bark fissures show dark when lit |
 
 ## Working here
 

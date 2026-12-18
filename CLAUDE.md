@@ -15,6 +15,7 @@ Setup is reproducible: `./install.sh` with pins in `setup/pins.sh`; docs in SETU
 - Old Python Blender MCP (ahujasid) add-on may still be installed in Blender (port 9876); superseded, not set up by install.sh.
 - **Python venv** `.venv/`: build123d (CAD-style modeling), pymeshlab (mesh cleanup/repair), xatlas (UV unwrap).
   Run with `.venv/bin/python`.
+- **F3D** (flatpak 3D viewer): `f3d <file.stl|.3mf|.glb>`; use it to show models (`make view`).
 - **glTF-Transform**: `export/node_modules/.bin/gltf-transform` (optimize/compress final .glb).
 
 ## Also installed (from 3d.txt)

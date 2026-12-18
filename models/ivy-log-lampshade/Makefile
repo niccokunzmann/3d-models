@@ -34,7 +34,7 @@ help:
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
 	@echo "make all       model, check, gcode, pictures"
 	@echo "make sd        copy only the G-code to the top of the SD card $(SD)/ (the Vyper does not read folders)"
-	@echo "make view      open the pictures in Firefox and the STL in Cura"
+	@echo "make view      open the pictures in Firefox and the STL in the F3D viewer"
 	@echo "make printed   log a print of $(GCODE): filament, time, electricity (SPOOL=$(SPOOL), PERCENT=<shown when stopped>, NOTE=...)"
 	@echo "make formats   all three file formats: STL, 3MF (printing), GLB (viewing)"
 	@echo "make glb       $(GLB): for viewing (Sketchfab, web, AR), wood colour"
@@ -79,7 +79,7 @@ sd: $(GCODE)
 
 view:
 	firefox renders/day.jpg renders/night.jpg renders/detail.jpg renders/bottom.jpg renders/views.jpg renders/overhangs.jpg renders/layers.jpg &
-	cura $(STL) &
+	f3d $(STL) &
 
 lint:
 	cd ../.. && reuse lint

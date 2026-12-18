@@ -7,6 +7,18 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-18
+
+- **F3D** (Flathub `io.github.f3d_app.f3d`, user install, launcher `f3d`) is the 3D viewer;
+  `make view` opens the STL in it (user asked for a flatpak 3D viewer).
+- **Photos of prints** go to `models/<m>/photos/v<N>-*.jpg` (≤800 px), shown in the model README
+  ("Printed") and next to the render in the top-level gallery.
+- **Blobs, strings and pinholes on the v2 print come from the variable wall thickness.** Test
+  slices: a wall of one thickness gives 1 path per layer and ~0.1 retractions per layer; any
+  thickness change (the two-line dark fissures) makes Cura's Arachne walls split each layer into
+  7-18 paths with 5-15 retractions (start/stop blobs, travel strings, under-extrusion after each
+  retraction). Wider single lines (wall count 1) don't help.
+
 ## 2026-12-17
 
 - **Sketchfab description with pictures**: Markdown images from the version's git tag on GitHub

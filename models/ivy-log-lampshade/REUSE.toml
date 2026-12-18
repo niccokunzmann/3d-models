@@ -27,3 +27,8 @@ path = "sources/ivy_leaf_jonathancgi.glb"
 precedence = "override"
 SPDX-FileCopyrightText = "JonathanCGI (https://sketchfab.com/jonathancgi)"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "photos/**"
+SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
+SPDX-License-Identifier = "CC-BY-SA-4.0 AND CC0-1.0 AND CC-BY-4.0"

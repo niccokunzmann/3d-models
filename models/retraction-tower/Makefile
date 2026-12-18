@@ -18,6 +18,9 @@ NOTE     ?=
 PERCENT  ?= 100
 SPEED    ?= 40
 SETTINGS := print/$(PRINTER).json
+# slicer overrides; the G-code lint checks the file against SETTINGS + SET
+SET       = support_enable=False retraction_amount=$(FIRST) retraction_extrusion_window=$(FIRST) retraction_speed=$(SPEED) retraction_retract_speed=$(SPEED) retraction_prime_speed=$(SPEED)
+LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
 FIRST    := $(shell sed -n 's/^VALUES = "\([0-9]*\).*/\1/p' generate.py)
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,5.1,12.1,33.1,47.1
@@ -41,13 +44,11 @@ $(STL) export/levels.json: generate.py $(TOOLS)/test-tower.py
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-retract.py
-	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.flat.gcode support_enable=False \
-	  retraction_amount=$(FIRST) retraction_extrusion_window=$(FIRST) retraction_speed=$(SPEED) \
-	  retraction_retract_speed=$(SPEED) retraction_prime_speed=$(SPEED)
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.flat.gcode $(SET)
 	python3 -I $(TOOLS)/gcode-retract.py export/.flat.gcode $@ export/levels.json --speed $(SPEED)
 	rm -f export/.flat.gcode
 	python3 -I $(TOOLS)/gcode-check.py $@
-	python3 -I $(TOOLS)/gcode-lint.py $@
+	$(LINT) $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@ \
 	  retraction_amount="2 to 8 mm by level (see levels.json)" retraction_speed=$(SPEED)
@@ -62,11 +63,11 @@ pictures: $(GCODE)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
 gcode-lint: $(GCODE)
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

@@ -9,6 +9,22 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **G-code lint checks the print itself, not only the machine** (the user: "This is more about the prints that
+  are generated"): first layer on the bed, layers strictly rising without gaps or repeats, typical line width
+  (catches a wrong filament diameter or flow), filament over nothing (floating pieces; walls over air = error,
+  so a shifted layer is caught; bridges/solid surfaces over a hollow = warning up to 25 mm from the anchor),
+  header vs. real extrusion and layer count (a post-processing script or a cut-off file), and with
+  `--settings` the agreed slicer settings (layer heights, temperatures, retraction, line width, filament
+  diameter). Model Makefiles keep the slicer overrides in `SET` so slicing and lint use the same values.
+- **Mutation tests instead of random G-code** (the user asked whether random codes would help): random files are
+  rejected at once and show little; instead `make test` injects 22 realistic mistakes into a good print and
+  requires each to be caught, and fuzzes 150 damaged files only to prove the lint never crashes. The first run
+  found 4 mistakes the lint missed and a crash; all fixed.
+- **Moves outside the bed after the print are a warning, not an error** (the user: "the printer fixes this issue
+  through hardware switches"). Cura's Vyper end code (`G91` … `G1 Y180`) is upstream issue
+  https://github.com/Ultimaker/Cura/issues/16621 (closed 2026-09 without a fix; the 4MAX, i3 Mega, i3 Mega S and
+  Vyper definitions have it). No upstream patch for now; our own settings keep the `G90` fix.
+
 - **G-code lint** (`tools/gcode-lint.py`, `make gcode-lint`, self-test `make test`): found no existing tool that
   replays Marlin G-code against a printer model (pyGCodeDecode simulates, bambu-rs has a cold-extrusion guard;
   neither checks bounds, collisions, temperatures and printer-changing commands together), so wrote our own.

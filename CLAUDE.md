@@ -33,8 +33,11 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
   `gcode` (+ settings .txt), `pictures`, `formats` (STL, 3MF, GLB), `release` (assets to the GitHub release), `sketchfab` (draft upload; `sketchfab-update` for its text: max 1024 characters, pictures from GitHub, `createdwithai` tag), `printed` (log a print's filament, time and electricity in filament/prints.csv, PERCENT= for stopped prints; `make filament` in the root shows use, costs and what is left per spool), `sd` (G-code only, to the top of /mnt/vyper-sd/: the Vyper does not read folders; the file name says model, version and printer), `view`.
   Slicer settings live in the model's `print/<printer>.json` (tools/cura-settings-from-log.py captures them from Cura).
 - **Every G-code is checked** with `tools/gcode-lint.py` (printer model: homing, build volume, no Z going down into the
-  print, temperature caps, no extrusion with a cold nozzle, no printer-changing commands). `make gcode` and `make sd`
-  run it; a model Makefile needs a `gcode-lint` target. Self-test: `make test`.
+  print, temperature caps, no extrusion with a cold nozzle, no printer-changing commands; the print: first layer,
+  rising layers without gaps, line width, filament over nothing, header vs. extrusion, cut-off files; and the agreed
+  settings via `--settings print/<printer>.json` + the Makefile's `SET` overrides). `make gcode` and `make sd`
+  run it; a model Makefile needs `SET`, `LINT` and a `gcode-lint` target. Self-test `make test` (hand cases,
+  mutations of a realistic print, fuzzing): when you add a check, add a mutation that it must catch.
 - Long steps (renders, model builds) run in the background.
 - Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py; test towers use tools/test-tower.py
   (+ tools/gcode-temps.py / gcode-retract.py to change a setting per level).

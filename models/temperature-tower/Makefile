@@ -18,6 +18,9 @@ NOTE     ?=
 PERCENT  ?= 100
 TEMPS    ?= 220,215,210,205,200,195,190
 SETTINGS := print/$(PRINTER).json
+# slicer overrides; the G-code lint checks the file against SETTINGS + SET
+SET       = support_enable=False material_print_temperature=$(FIRST) material_print_temperature_layer_0=$(FIRST)
+LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
 comma    := ,
 FIRST    := $(firstword $(subst $(comma), ,$(TEMPS)))
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
@@ -42,12 +45,11 @@ $(STL) export/levels.json: generate.py
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-temps.py
-	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.flat.gcode support_enable=False \
-	  material_print_temperature=$(FIRST) material_print_temperature_layer_0=$(FIRST)
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.flat.gcode $(SET)
 	python3 -I $(TOOLS)/gcode-temps.py export/.flat.gcode $@ export/levels.json
 	rm -f export/.flat.gcode
 	python3 -I $(TOOLS)/gcode-check.py $@
-	python3 -I $(TOOLS)/gcode-lint.py $@
+	$(LINT) $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@ \
 	  material_print_temperature="$(TEMPS) by level" material_print_temperature_layer_0=$(FIRST)
@@ -62,11 +64,11 @@ pictures: $(GCODE)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
 gcode-lint: $(GCODE)
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

@@ -14,7 +14,7 @@ help:
 	@echo "make handover         memory copy, for another agent (see docs/HANDOVER.md)"
 	@echo "make check-all        build every model and check it prints without support"
 	@echo "make gcode-lint       check each model's current G-code against a model of the printer (tools/gcode-lint.py)"
-	@echo "make test             self-tests of the tools (G-code lint)"
+	@echo "make test             self-tests of the G-code lint: hand cases, mutations of a realistic print, fuzzing"
 	@echo "models: $(MODELS)  ->  make -C models/<name> help"
 
 lint:

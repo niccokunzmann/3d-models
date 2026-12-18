@@ -57,15 +57,22 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   now the lamp's temperature (first layer 200 °C). Photos in its README: digits clean only at
   190–195 °C; strings at every level although the filament is dry, so retraction needs a test next
   (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop). Overhangs clean only at 195 °C.
-- **G-code lint**: `make gcode-lint` (each model's current G-code), `make test` (16 self-test cases). Runs
-  automatically after slicing and in `make sd`. Warnings that are expected: the fat purge line and `G5` in
-  Cura's Vyper start code.
+- **G-code lint**: `make gcode-lint` (each model's current G-code, checked against the model's
+  `print/<printer>.json` + the Makefile's `SET` overrides), `make test` (16 hand-written cases, 22 mutations of a
+  realistic print, 150 fuzzed files). Runs automatically after slicing and in `make sd`. Warnings that are
+  expected: the fat purge line and `G5` in Cura's Vyper start code, and "bridge": the lamp's bottom ring and the
+  towers' bases are hollow (0 % infill), so their solid top is a bridge over the hollow (13.5 / 18.5 mm from
+  where it is held). Moves outside the bed after the print are only a warning (the user: the printer's end
+  switches handle it; known upstream as Cura issue #16621, closed without a fix).
 - **Retraction tower** (`models/retraction-tower`): v1 on the SD card (copy there has the old end code; the
   card was detached when re-sliced; `make -C models/retraction-tower sd` when it is attached again), waiting for the user's print and photos;
   2–8 mm at 40 mm/s, 195 °C. Then put the best length/speed into the lamp's `print/anycubic-vyper.json`.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items
+
+- Asked the user: should the lamp's bottom ring be printed solid or with some infill instead of hollow
+  (lint "bridge" warning)? It adds filament (a solid ring roughly +10 %).
 
 - Measure the Vyper's power with a plug meter and put it in `filament/printers.csv`; the user may
   give their electricity tariff (`filament/electricity.csv`).

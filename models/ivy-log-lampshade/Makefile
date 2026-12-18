@@ -22,6 +22,9 @@ SPOOL    ?= geeetech-wood-black-walnut-1
 NOTE     ?=
 PERCENT  ?= 100
 SETTINGS := print/$(PRINTER).json
+# slicer overrides; the G-code lint checks the file against SETTINGS + SET
+SET       = support_enable=False
+LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 
@@ -57,9 +60,9 @@ renders:
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS)
-	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) $@ support_enable=False
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) $@ $(SET)
 	python3 -I $(TOOLS)/gcode-check.py $@
-	python3 -I $(TOOLS)/gcode-lint.py $@
+	$(LINT) $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@
 
@@ -73,11 +76,11 @@ pictures: $(GCODE)
 	$(PY) $(TOOLS)/gcode-layers.py $(GCODE) renders/layers.jpg $(LAYERS)
 
 gcode-lint: $(GCODE)
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 
 sd: $(GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
-	python3 -I $(TOOLS)/gcode-lint.py $(GCODE)
+	$(LINT) $(GCODE)
 	cp $(GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))

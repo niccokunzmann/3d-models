@@ -9,6 +9,9 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **Strings are a retraction problem, not temperature or moisture**: the tower strings between the pins
+  and the tube at every level from 220 down to 190 °C, and the user says the filament is dry. Digits are
+  clean only at 190–195 °C, confirming 195 °C. Next: a retraction test (distance/speed) before tuning the lamp.
 - **Lamp prints at 195 °C (first layer 200 °C)**: the temperature tower showed the most solid layers at 195 °C
   (user's judgement). The first layer stays at 200 °C for bed adhesion of the plate. Set in the lamp's
   `print/anycubic-vyper.json`; v3 G-code re-sliced with it. Cooler also tends to string less.

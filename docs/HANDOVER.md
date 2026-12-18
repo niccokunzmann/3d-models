@@ -54,7 +54,9 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   - v2 print showed blobs/strings where the two-line fissures start and stop (about 8-10 paths per
     layer). Ideas not done yet: retraction/wipe/seam tuning, fan about 70 %, "pleats".
 - **Temperature tower** (`models/temperature-tower`): v1 printed; best layer strength at 195 °C,
-  now the lamp's temperature (first layer 200 °C).
+  now the lamp's temperature (first layer 200 °C). Photos in its README: digits clean only at
+  190–195 °C; strings at every level although the filament is dry, so retraction needs a test next
+  (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop).
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items

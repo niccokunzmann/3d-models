@@ -27,8 +27,18 @@ Each level has the same tests:
 Printed once (v1, 2026-12-18, Geeetech Wood PLA "Black Walnut"):
 
 - **Best: 195 °C**, judged by solidity (layers holding together).
+- **Digits (front):** 190 and 195 °C are clean; from 200 °C up the digits get blobs and short strings,
+  worst at 205–220 °C. Cooler is cleaner.
+- **Overhang bumps (sides):** both the 35° and the 45° bumps printed cleanly at every temperature.
+- **Strings (back):** many strings and blobs between the pins and the tube at **every** level,
+  only a little fewer at the top. The filament was dry, so this is a retraction/travel setting,
+  not temperature or moisture: the next test is retraction.
 - The lamp now prints at 195 °C, with 200 °C for the first layer so the plate sticks to the bed
   (the lamp's `print/anycubic-vyper.json`).
+
+| Front (digits) | Back (pins, strings) | Side | Side |
+|---|---|---|---|
+| ![](photos/v1-front.jpg) | ![](photos/v1-back.jpg) | ![](photos/v1-side-a.jpg) | ![](photos/v1-side-b.jpg) |
 
 ## Printing
 

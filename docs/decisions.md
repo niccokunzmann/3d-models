@@ -9,6 +9,9 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-18
 
+- **Lamp prints at 195 °C (first layer 200 °C)**: the temperature tower showed the most solid layers at 195 °C
+  (user's judgement). The first layer stays at 200 °C for bed adhesion of the plate. Set in the lamp's
+  `print/anycubic-vyper.json`; v3 G-code re-sliced with it. Cooler also tends to string less.
 - **Plant rule: leaves are attached.** Each leaf's petiole is drawn from its stem node until it
   reaches the leaf blade (it was stopping short for 14 of 39 leaves in the v3 draft), and
   treelib.unattached_parts checks every leaf connects through stalks and stems to the ground;

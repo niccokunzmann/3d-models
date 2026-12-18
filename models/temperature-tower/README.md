@@ -24,8 +24,11 @@ Each level has the same tests:
 
 ## Results
 
-Not printed yet. Results go here, and the best temperature goes into the lamp's
-`print/anycubic-vyper.json`.
+Printed once (v1, 2026-12-18, Geeetech Wood PLA "Black Walnut"):
+
+- **Best: 195 °C**, judged by solidity (layers holding together).
+- The lamp now prints at 195 °C, with 200 °C for the first layer so the plate sticks to the bed
+  (the lamp's `print/anycubic-vyper.json`).
 
 ## Printing
 

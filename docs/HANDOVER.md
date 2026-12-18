@@ -35,7 +35,7 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 - Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm). SD card "VYPER-3D" is attached to
   the qube as a block device and automounts at `/mnt/vyper-sd`
   (`/rw/config/rc.local.d/vyper-sd.rc`); sync and unmount before the user detaches it.
-- Filament: Geeetech Wood PLA "Black Walnut" 1.75 mm, 200 °C nozzle, 60 °C bed.
+- Filament: Geeetech Wood PLA "Black Walnut" 1.75 mm, 195 °C nozzle (first layer 200 °C; from the temperature tower), 60 °C bed.
 - Keys: `.secrets.env` (git-ignored): Poly Pizza and Sketchfab; also in the MCP server config.
 
 ## State
@@ -46,9 +46,16 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
     3 pictures from GitHub and the `createdwithai` tag (`make sketchfab-update` after text changes).
     Sketchfab's own AI checkbox (if any) can't be set by the API: the user sets it in the editor.
   - Cura's GUI profile "Ivy lampshade" still has v1 settings (0.2 mm, 1 wall); `make gcode` uses
-    `print/anycubic-vyper.json` (0.1 mm, 2 walls) instead.
-- **Filament log**: 88 g used of the Black Walnut roll (912 g left); costs £1.06 filament +
-  £0.44 electricity (estimated).
+    `print/anycubic-vyper.json` (0.1 mm, 2 walls, 195 °C) instead.
+  - **v3 draft, waiting for the user's approval**: ivy twice as big and winding up (`--spiral`),
+    every leaf joined to a stem, straight top; renders in renders/ and the G-code are built but
+    NOT committed (they would replace the v2 pictures). On approval: README + VERSIONS, commit,
+    tag ivy-log-lampshade-v3, `make formats release`, Sketchfab draft; SD card only if asked.
+  - v2 print showed blobs/strings where the two-line fissures start and stop (about 8-10 paths per
+    layer). Ideas not done yet: retraction/wipe/seam tuning, fan about 70 %, "pleats".
+- **Temperature tower** (`models/temperature-tower`): v1 printed; best layer strength at 195 °C,
+  now the lamp's temperature (first layer 200 °C).
+- **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items
 
@@ -56,7 +63,6 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   give their electricity tariff (`filament/electricity.csv`).
 - Speech input: Speech Note download stalled (EOL runtimes); whisper.cpp + xdotool with the
   phrase "do it" to send was proposed, not done.
-- An STL viewer (f3d) was offered, not installed.
 
 ## Gotchas learned
 

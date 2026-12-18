@@ -8,3 +8,4 @@
 - [Log filament per print](log-filament-per-print.md) — every print goes into filament/prints.csv (make printed); make filament shows use, cost, what is left per spool
 - [Auto-commit and logs](auto-commit-and-logs.md) — commit on main automatically; keep docs/decisions.md, prompts.md, memory/ and HANDOVER.md current (make handover)
 - [Use Makefiles](use-makefiles.md) — repeated tasks are make targets (make help); renders/builds run in the background
+- [Pling when ready](pling-when-ready.md) — play a sound when a print is on the SD card and it can be detached

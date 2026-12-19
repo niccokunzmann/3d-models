@@ -1,0 +1,7 @@
+Overhang test
+Printer: Anycubic Vyper (0.4 mm nozzle)
+Slicer: Cura 5 (CuraEngine), headless; calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml + the test's own settings
+
+How to read it
+  Look at each fin from the side: the steepest one whose underside is still smooth is the limit.
+  Write the result into calibration/results/<printer>/<filament>.yaml.

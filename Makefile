@@ -35,6 +35,7 @@ gcode-lint:
 
 test:
 	python3 -I tools/gcode-lint-test.py
+	python3 -I tools/gcode-keepout-test.py
 
 filament:
 	python3 -I tools/filament.py report

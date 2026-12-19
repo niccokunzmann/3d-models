@@ -1,0 +1,44 @@
+Overhang test
+=============
+G-code:    overhang-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+Printer: Anycubic Vyper (0.4 mm nozzle)
+Slicer: Cura 5 (CuraEngine), headless; calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml + the test's own settings
+Estimate:  0 h 36 min, 0.8 m filament, 9.5 mm tall, 93 layers
+
+Temperature
+  Nozzle                 195 C (first layer 200 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 6.5 mm at 25 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Look at each fin from the side: the steepest one whose underside is still smooth is the limit.
+  Write the result into calibration/results/<printer>/<filament>.yaml.

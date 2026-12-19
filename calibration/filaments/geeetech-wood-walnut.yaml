@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-FileCopyrightText: 2026 Nicco Kunzmann
+# A filament: what it is, which spools of it are logged, and the slicer settings that suit it.
+# The calibration prints slice with calibration/printers/<printer>.json + the "cura" settings below
+# (+ each test's own settings). Update "cura" from what the calibration results show.
+name: Geeetech Wood PLA, Black Walnut
+material: PLA
+diameter_mm: 1.75
+density_g_cm3: 1.24          # PLA; assumed
+spool: geeetech-wood-black-walnut-1   # default spool in filament/spools.csv for make printed
+link: https://www.aliexpress.com/item/1005005940139442.html
+cura:
+  material_diameter: 1.75
+  material_print_temperature: 195      # temperature tower v1: best layer strength, clean overhangs
+  material_print_temperature_layer_0: 200
+  cool_min_temperature: 195           # Cura heats short layers toward this; the profile had 200
+  material_bed_temperature: 60
+  material_bed_temperature_layer_0: 60
+  retraction_amount: 6.5               # still strings; retraction tower v2/v3 (8 to 14 mm) pending
+  retraction_speed: 25
+  retraction_retract_speed: 25
+  retraction_prime_speed: 25
+  cool_fan_speed: 100

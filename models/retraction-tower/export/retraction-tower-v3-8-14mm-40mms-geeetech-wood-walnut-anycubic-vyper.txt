@@ -1,0 +1,47 @@
+Retraction tower - print settings
+=================================
+G-code:    retraction-tower-v3-8-14mm-40mms-geeetech-wood-walnut-anycubic-vyper.gcode
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode): calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml
+Levels:    retraction 8 to 14 mm, 1 mm more every 6 mm (number on the front), all at 40 mm/s
+Estimate:  0 h 39 min, 1.0 m filament, 43.2 mm tall, 430 layers
+
+Temperature
+  Nozzle                 195 C (first layer 200 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 8 to 14 mm by level (see levels.json) mm at 40 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Strings      between the pin at the back and the tube: fewer = better
+  Blobs        dots where the line starts again (too little retraction or too much prime)
+  Gaps         a thin or missing start after a travel: too much retraction (the filament needs time to come back)
+  Clicks       the extruder skips or the nozzle clogs: too much retraction, stop and note the level

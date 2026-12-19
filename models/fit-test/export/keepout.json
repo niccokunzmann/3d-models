@@ -1,0 +1,26 @@
+{
+ "note": "slot of the fit test, shrunk by 0.3 mm: no travel may cross it above the floor",
+ "z_min": 1.5,
+ "polygon": [
+  [
+   0.3,
+   4.6850000000000005
+  ],
+  [
+   30.7,
+   3.165
+  ],
+  [
+   30.7,
+   -3.165
+  ],
+  [
+   0.3,
+   -4.6850000000000005
+  ]
+ ],
+ "stl_min_xy": [
+  -0.0,
+  -10.0
+ ]
+}

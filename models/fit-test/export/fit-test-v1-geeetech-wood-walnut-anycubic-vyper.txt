@@ -1,0 +1,44 @@
+Fit test
+========
+G-code:    fit-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+Printer: Anycubic Vyper (0.4 mm nozzle)
+Slicer: Cura 5 (CuraEngine), headless; calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml + the test's own settings
+Estimate:  0 h 29 min, 1.1 m filament, 6.5 mm tall, 63 layers
+
+Temperature
+  Nozzle                 195 C (first layer 200 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        3
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 30 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 6.5 mm at 25 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Push the wedge into the slot by hand until it is firm; read the scale at its back face.
+  Write the result into calibration/results/<printer>/<filament>.yaml.

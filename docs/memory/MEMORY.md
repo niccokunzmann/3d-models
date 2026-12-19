@@ -9,4 +9,5 @@
 - [Auto-commit and logs](auto-commit-and-logs.md) — commit on main automatically; keep docs/decisions.md, prompts.md, memory/ and HANDOVER.md current (make handover)
 - [Use Makefiles](use-makefiles.md) — repeated tasks are make targets (make help); renders/builds run in the background
 - [Pling when ready](pling-when-ready.md) — play a sound when a print is on the SD card and it can be detached
+- [Calibration per printer and filament](calibration-per-printer-filament.md) — test prints per printer+filament, measured results as YAML in calibration/results/
 - [Parameters in file names](parameters-in-file-names.md) — test towers/parametrized prints: range in the name, e.g. retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode

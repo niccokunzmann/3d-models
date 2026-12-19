@@ -1,0 +1,46 @@
+Temperature tower - print settings
+==================================
+G-code:    temperature-tower-v2-220-190C-geeetech-wood-walnut-anycubic-vyper.gcode
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode): calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml
+Levels:    220 C at the bottom, 5 C cooler every 6 mm: 220 215 210 205 200 195 190 C (number on the front)
+Estimate:  0 h 45 min, 1.1 m filament, 43.2 mm tall, 430 layers
+
+Temperature
+  Nozzle                 220,215,210,205,200,195,190 C by level (see levels.json) C (first layer 220 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 6.5 mm at 25 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+How to read it
+  Strength     try to break the tube a little at each level: layers that split easily are too cold
+  Strings      between the pin at the back and the tube: fewer = better
+  Surface      blobs and a rough or shiny surface: too hot; dull and weak: too cold

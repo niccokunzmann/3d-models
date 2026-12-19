@@ -269,7 +269,7 @@ def lint(path, a):
                     if in_body and not end_phase: layer_moves_e = True
                     if noz < a.cold:
                         err("cold", n, "extruder moves %.2f mm with the nozzle at about %.0f C (target %g)" % (de, noz, noz_t))
-                    if de < 0 and -de > a.max_retract:
+                    if de < 0 and -de > a.max_retract + 1e-3:
                         err("retract", n, "retracts %.1f mm (more than %g)" % (-de, a.max_retract))
                     if de < 0 and xy < 1e-6 and in_body and not end_phase:
                         r = round(-de, 2); retracts[r] += 1

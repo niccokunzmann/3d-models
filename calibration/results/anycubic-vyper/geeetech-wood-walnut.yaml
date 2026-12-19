@@ -1,0 +1,93 @@
+# Calibration results: printer anycubic-vyper, filament geeetech-wood-walnut (calibration/README.md).
+# Fill in what you measured; null = not measured yet. Lengths in mm, angles in degrees from
+# vertical, temperatures in C. Then: make -C calibration report PRINTER=anycubic-vyper FILAMENT=geeetech-wood-walnut
+printer: anycubic-vyper
+filament: geeetech-wood-walnut
+created: 2026-12-19
+
+temperature_tower:
+  gcode: temperature-tower-v2-220-190C-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null            # date
+  # per level: ok, strings, blobs, rough, weak (layers split), failed, or a few words
+  levels:
+    220: null
+    215: null
+    210: null
+    205: null
+    200: null
+    195: null
+    190: null
+  best_C: null
+  notes: null
+
+retraction_tower:
+  gcode: retraction-tower-v3-8-14mm-40mms-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null
+  speed_mm_s: 40
+  # per level: ok, strings, blobs, thin (line came back late), clicks (extruder), failed
+  levels:
+    8: null
+    9: null
+    10: null
+    11: null
+    12: null
+    13: null
+    14: null
+  best_mm: null
+  notes: null
+
+overhang_test:
+  gcode: overhang-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null
+  # per angle: ok, rough (underside rough), droops (lines hang down), failed
+  one_line:
+    30: null
+    35: null
+    40: null
+    45: null
+    50: null
+    55: null
+    60: null
+    65: null
+    70: null
+  four_lines:
+    30: null
+    35: null
+    40: null
+    45: null
+    50: null
+    55: null
+    60: null
+    65: null
+    70: null
+  notes: null
+
+wall_test:
+  gcode: wall-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null
+  # thickness at half height: x_leg = the leg that runs along X (measured across it), y_leg = along Y
+  walls:
+    - {lines: 1, model_mm: 0.5, x_leg_mm: null, y_leg_mm: null}
+    - {lines: 2, model_mm: 1, x_leg_mm: null, y_leg_mm: null}
+    - {lines: 3, model_mm: 1.4, x_leg_mm: null, y_leg_mm: null}
+    - {lines: 4, model_mm: 1.8, x_leg_mm: null, y_leg_mm: null}
+  notes: null
+
+size_test:
+  gcode: size-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null
+  # each step: its width in X (arrow) and in Y, and the height of its top above the bed
+  steps:
+    - {model_width_mm: 20, x_mm: null, y_mm: null, model_top_mm: 5, top_mm: null}
+    - {model_width_mm: 15, x_mm: null, y_mm: null, model_top_mm: 10, top_mm: null}
+    - {model_width_mm: 10, x_mm: null, y_mm: null, model_top_mm: 15, top_mm: null}
+    - {model_width_mm: 5, x_mm: null, y_mm: null, model_top_mm: 20, top_mm: null}
+  notes: null
+
+fit_test:
+  gcode: fit-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode
+  printed: null
+  reading_mm: null          # wedge pushed in firmly by hand: its scale at the block's front edge
+  wedge_back_mm: null       # optional: width of the wedge at its back end, at the top (model 11.2)
+  slot_entry_mm: null       # optional: width of the slot at its entry, at the top (model 10)
+  notes: null

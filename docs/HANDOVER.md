@@ -64,10 +64,12 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   towers' bases are hollow (0 % infill), so their solid top is a bridge over the hollow (13.5 / 18.5 mm from
   where it is held). Moves outside the bed after the print are only a warning (the user: the printer's end
   switches handle it; known upstream as Cura issue #16621, closed without a fix).
-- **Retraction tower** (`models/retraction-tower`): v1 (2–8 mm) printed 2026-12-19, residue still at 8 mm.
-  v2 (8–14 mm, 40 mm/s, 195 °C) is on the SD card under its old name
-  `retraction-tower-v2-anycubic-vyper.gcode` (same print; now built as `retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode`), waiting for the user's print and photos. Next variable if length
-  doesn't help: speed (Vyper firmware E limit 80 mm/s; try 30–60). Then put the best values into the lamp's print json and re-slice v3.
+- **Calibration** (`calibration/`, 2026-12-19): six test prints per printer + filament (temperature tower v2, retraction
+  tower v3, overhang, wall, size, fit test), all sliced for anycubic-vyper + geeetech-wood-walnut and lint-clean; results file
+  `calibration/results/anycubic-vyper/geeetech-wood-walnut.yaml` is empty, waiting for prints and measurements. Not on the SD card
+  yet (`make -C calibration sd`). The card still has retraction tower v2 (8–14 mm, big tube) under the old name
+  `retraction-tower-v2-anycubic-vyper.gcode`. Retraction v1 (2–8 mm) printed: residue still at 8 mm. When results come in:
+  `make -C calibration report`, put temperature/retraction into `calibration/filaments/geeetech-wood-walnut.yaml` and the lamp's print json, re-slice lamp v3.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items

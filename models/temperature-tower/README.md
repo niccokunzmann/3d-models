@@ -1,30 +1,23 @@
 # Temperature tower
 
-**Version 1** (latest, 2026-12-18) · [version history](VERSIONS.md)
+**Version 2** (latest, 2026-12-19) · [version history](VERSIONS.md)
 
 A test print that finds the best nozzle temperature for **thin single-line walls**, the way the
-[ivy log lamp shade](../ivy-log-lampshade/) prints. A thin tube (one 0.5 mm line) stands on a solid
-plate; every 7 mm the printer goes 5 °C cooler: **220, 215, 210, 205, 200, 195, 190 °C** (the number
-is on the front of each level). Same print settings as the lamp (0.1 mm layers).
+[ivy log lamp shade](../ivy-log-lampshade/) prints. Every 6 mm the printer goes 5 °C cooler:
+**220, 215, 210, 205, 200, 195, 190 °C** (the number is on the front of each level).
+
+Version 2 is the minimal tower (`tools/test-tower.py`, the same as the retraction tower):
+
+- **Tube:** 20 mm across, one 0.5 mm line; the digits are two lines thick (blobs and zits at their edges).
+- **Pin:** 6 mm across, solid, 12 mm behind the tube; strings across the gap.
+- Squeeze each level gently: a level that cracks along the layers is too cold. Wood PLA gets darker the hotter it prints.
+- Overhangs are no longer on the tower: print the [overhang test](../overhang-test/) at the chosen temperature.
 
 ![Temperature tower: front, back, top](renders/views.jpg)
 
-Each level has the same tests:
-
-| Where | Test | What to look for |
-|---|---|---|
-| Front | the temperature in raised digits (two lines thick) | blobs and zits at the digit edges |
-| Back | two short stripes two lines thick (like the lamp's dark fissures) | blobs where the extra line starts and stops |
-| Back | two free pins; the nozzle travels across the gap every layer | strings between pins and tube |
-| Right | a bump leaning out at 35° (the lamp's limit) | droopy or curled lower edge |
-| Left | a bump leaning out at 45° | if this is clean, the lamp could lean more |
-| Whole tube | held against a lamp | bright pinholes, gaps between layers |
-| Whole tube | squeeze each level gently | a level that cracks along the layers is too cold |
-| Whole tube | colour | wood PLA gets darker the hotter it prints |
-
 ## Results
 
-Printed once (v1, 2026-12-18, Geeetech Wood PLA "Black Walnut"):
+Version 1 (the big tube with overhang bumps), printed 2026-12-18, Geeetech Wood PLA "Black Walnut"):
 
 - **Best: 195 °C**, judged by solidity (layers holding together).
 - **Digits (front):** 190 and 195 °C are clean; from 200 °C up the digits get blobs and short strings,
@@ -42,15 +35,14 @@ Printed once (v1, 2026-12-18, Geeetech Wood PLA "Black Walnut"):
 
 ## Printing
 
-- G-code: `export/temperature-tower-v1-220-190C-anycubic-vyper.gcode` (`make gcode`); settings in
-  `export/temperature-tower-v1-220-190C-anycubic-vyper.txt`. About 1 h 48 min, 2.6 m (about 8 g) of filament, 50 mm tall.
-- No supports (`make check`: Cura's automatic support adds none).
-- The temperature steps are `M104` commands at the start of each level (`tools/gcode-temps.py`);
-  the printer's screen shows "Tower 215 C" and so on. Other levels: `make gcode TEMPS=230,225,220`.
+- `make gcode PRINTER=anycubic-vyper FILAMENT=geeetech-wood-walnut` slices it with `calibration/printers/<printer>.json`
+  + `calibration/filaments/<filament>.yaml` and sets the temperature per level (`tools/gcode-temps.py`); the
+  printer's screen shows "Tower 215 C" and so on. Other levels: `VALUES` in `generate.py`.
+- G-code: `export/temperature-tower-v2-220-190C-geeetech-wood-walnut-anycubic-vyper.gcode`, about 45 min, 1.1 m (about 3 g) of filament,
+  43 mm tall; no supports (`make check`).
+- Results go into `calibration/results/<printer>/<filament>.yaml` ([calibration](../../calibration/README.md)).
 
 ![Sliced layers](renders/layers.jpg)
-
-![Overhang check: faces steeper than 45° in red (only the 45° bump, on purpose)](renders/overhangs.jpg)
 
 ## Credits
 

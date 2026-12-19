@@ -41,6 +41,11 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
 - Long steps (renders, model builds) run in the background.
 - Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py; test towers use tools/test-tower.py
   (+ tools/gcode-temps.py / gcode-retract.py to change a setting per level).
+- **Calibration** (calibration/README.md): six test prints (temperature/retraction tower, overhang, wall, size, fit test) for
+  each printer and filament: `calibration/printers/<printer>.json` + `calibration/filaments/<filament>.yaml` (+ the test's
+  own settings) via the shared `tools/calibration.mk`; G-code `<test>-v<N>[-<params>]-<filament>-<printer>.gcode`.
+  Results go into `calibration/results/<printer>/<filament>.yaml` (`make -C calibration new` / `report`). Flat test parts
+  are built with build123d (tools/calib_parts.py). The fit test's G-code must pass tools/gcode-keepout.py (no travel over the slot).
 - **Plants: every leaf hangs on a stalk joined to a stem**, back to where the plant starts. Generators check it
   with `treelib.unattached_parts` and stop if a leaf is loose.
 - **Don't open windows unasked** (Firefox, F3D, Blender, Cura): in Qubes they catch the user's typing focus.

@@ -1,0 +1,7 @@
+Fit test
+Printer: Anycubic Vyper (0.4 mm nozzle)
+Slicer: Cura 5 (CuraEngine), headless; calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml + the test's own settings
+
+How to read it
+  Push the wedge into the slot by hand until it is firm; read the scale at its back face.
+  Write the result into calibration/results/<printer>/<filament>.yaml.

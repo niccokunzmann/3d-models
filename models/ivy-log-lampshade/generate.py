@@ -40,7 +40,7 @@ ap.add_argument("--ivy-scale", type=float, default=2.0, help="size of leaves and
 ap.add_argument("--stems", type=int, default=3, help="ivy stems coming up from the ground")
 ap.add_argument("--spiral", type=float, default=0.7, help="ivy stems wind up around the log at this lean from vertical, radians (0 = straight up)")
 ap.add_argument("--edge-dark-margin", type=float, default=6.0, help="no two-line (dark) fissure within this distance of the top or a notch, mm: whole fissures are left out, none is cut")
-ap.add_argument("--notches", type=int, default=9, help="broken-off notches in the bottom edge")
+ap.add_argument("--notches", type=int, default=0, help="broken-off notches in the bottom edge (v3: none, the bottom edge is closed)")
 ap.add_argument("--notch-depth", type=float, default=14.0, help="max height of a bottom notch, mm")
 ap.add_argument("--max-slope-deg", type=float, default=35.0, help="max overhang of the surface from vertical")
 ap.add_argument("--edge-slope-deg", type=float, default=33.0, help="max flank angle of the bottom notches from vertical")

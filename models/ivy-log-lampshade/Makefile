@@ -24,7 +24,7 @@ PERCENT  ?= 100
 SETTINGS := print/$(PRINTER).json
 # slicer overrides; the G-code lint checks the file against SETTINGS + SET
 SET       = support_enable=False
-LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
+LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) --max-retract 8 $(SET)
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.7,12.1,100.1,210.1
 

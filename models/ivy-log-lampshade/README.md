@@ -1,11 +1,10 @@
 # Ivy log lamp shade
 
-**Version 2** (latest, 2026-12-17) · [version history](VERSIONS.md)
+**Version 3** (latest, 2026-12-19) · [version history](VERSIONS.md)
 
-A lamp shade for a standing lamp: a broken-off oak log with deep bark fissures and three ivy vines
-(56 leaves) climbing it. The top is splintered like snapped wood, with leaves growing past the
-break; the bottom edge has pieces broken out of it down to the lampholder, and the bottom plate is
-dented in under them. Wide enough to get a hand inside to fix it to the lamp. Designed for
+A lamp shade for a standing lamp: an oak log with deep bark fissures and ivy winding up around it
+(39 big leaves, twice the size of v2, each on a stalk joined to a vine). The top is cut straight and
+no leaf or fissure is cut off there; the bottom edge is closed all round. Wide enough to get a hand inside to fix it to the lamp. Designed for
 **wood PLA**: a wall one printed line thin, two lines in the deepest fissures so they show dark
 when the lamp is on; no supports, open at the top.
 
@@ -31,8 +30,8 @@ Only 0.005 % of the surface is, in specks too small to show (`renders/overhangs.
 
 ![Overhang check from below](renders/overhangs.jpg)
 
-Toolpaths from the G-code at 0.3, 1.7, 12.1, 100.1 and 210.1 mm: the solid bottom plate,
-the notches, the wall (two lines where the fissures are deepest) and the pieces of the broken top
+Toolpaths from the G-code at several heights: the solid bottom plate, the closed bottom edge,
+the wall (two lines where the fissures are deepest) and the straight top
 (`renders/layers.jpg`):
 
 ![Sliced layers](renders/layers.jpg)
@@ -41,7 +40,7 @@ the notches, the wall (two lines where the fissures are deepest) and the pieces 
 
 - **90 mm wide at the bed**, widening unevenly (like a root flare, not round) to **110 mm** at
   about 50 mm height, then about 110 mm up to the top; bumps and bark reach 116 mm
-- Log 198–219 mm high (broken top), leaves reach 225 mm
+- **220 mm high with a straight top**; leaves and dark fissures end below it, none is cut off
 - Shaped like a real trunk: the irregularity runs along the log (long grooves following the
   grain, a slow spiral twist, an off-round cross-section, branch knots), nothing waves up and down
 - **Oak bark**: long, deep fissures between flatter plates
@@ -57,14 +56,15 @@ the notches, the wall (two lines where the fissures are deepest) and the pieces 
 
 ## Printing
 
-- Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle 200 °C, bed 60 °C
+- Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle **195 °C** (first layer 200 °C; the best level of the [temperature tower](../temperature-tower/)), bed 60 °C
 - Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm)
 - Download the STL or 3MF (to print) and the GLB (to view, with the wood colour) from the
-  [GitHub release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v2)
-- `export/ivy-log-lampshade-v2-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
+  [GitHub release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v3)
+- `export/ivy-log-lampshade-v3-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
   wall line count 2 with 0.5 mm lines (Cura prints one line where the wall is 0.5 mm and two where
   it is 1.0 mm), 0 % infill, 0.8 mm top/bottom, skirt (no brim), no supports, vase mode off;
-  13 h 53 min, 19.0 m (about 57 g) filament. All settings: `export/ivy-log-lampshade-v2-anycubic-vyper.txt`
+  retraction 8 mm at 40 mm/s (the [retraction tower](../retraction-tower/)'s maximum without holes);
+  11 h 15 min, 19.5 m (about 58 g) filament. All settings: `export/ivy-log-lampshade-v3-anycubic-vyper.txt`
   and `print/anycubic-vyper.json`
 - In the Cura window set the same: layer height 0.1 mm and wall line count 2
 - Wood PLA can clog a 0.4 mm nozzle: print it hot enough and don't let it sit in the hot nozzle

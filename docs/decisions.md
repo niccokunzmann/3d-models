@@ -9,6 +9,10 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-19
 
+- **Wizard website with Hugo, like child-time-keeper**: same structure (prepare_site.py + Hugo 0.172.2 + flatpakref/flatpakrepo output formats), so both projects can later share one Flatpak repository and one way of publishing. The printers page reads the app's own printer profiles, so the site can never list a printer the app does not have.
+- **Ten Marlin printers listed as "supported, not tested"**: they use their makers' usual start/end G-code and limits; tested printers come first and "tested" is only set after real prints.
+- **Measuring pictures follow the model**: render.py measures the test print instead of assuming sizes, so shrinking a test does not break the pictures again.
+
 - **Wizard: desktop first** (user): the Flatpak is the product; the Docker/web version stays but gets no new
   work. USB printing only in the desktop app.
 - **Wizard: smaller test prints** (user: printing time is the real cost): overhang, bridge, shrinkage and

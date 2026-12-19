@@ -74,6 +74,7 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 
 ## Open items
 - **Filament calibration wizard** (~/filament-calibration-wizard, GitHub niccokunzmann/filament-calibration-wizard,
+- **Wizard website** (2026-12-19): Hugo site in `~/filament-calibration-wizard/website/` (front page for beginners, Download, Printers from `src/fcwizard/printers/*.yaml`, Changes, About); deployed by the release workflow (tag `v*`) to filament-calibration-wizard.quelltext.eu (Pages custom domain set; DNS A/AAAA records point to GitHub). Nothing is live until the first tag. The desktop app has an MCP server (`fcw-mcp`, off by default), job cancel, a dialout guide, an About page with licenses, and 10 untested Marlin printers. Test prints for the main steps take 4 h 20 min / 32 g on the Vyper.
   public, pushed 2026-12-19). Desktop app (Flatpak) is the main product; Docker/web version secondary.
   Done: step guides (3D preview, rendered measuring pictures with numbered places, `make guides`), "what this
   finds" per step, estimated time/grams per test (`make estimates`), printer on USB (only audited prints and

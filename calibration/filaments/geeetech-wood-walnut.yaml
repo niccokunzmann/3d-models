@@ -9,6 +9,7 @@ diameter_mm: 1.75
 density_g_cm3: 1.24          # PLA; assumed
 spool: geeetech-wood-black-walnut-1   # default spool in filament/spools.csv for make printed
 link: https://www.aliexpress.com/item/1005005940139442.html
+max_retraction_mm: 8           # retraction tower v2: 9 mm and more leave holes (gcode-lint --max-retract)
 cura:
   material_diameter: 1.75
   material_print_temperature: 195      # temperature tower v1: best layer strength, clean overhangs
@@ -16,8 +17,8 @@ cura:
   cool_min_temperature: 195           # Cura heats short layers toward this; the profile had 200
   material_bed_temperature: 60
   material_bed_temperature_layer_0: 60
-  retraction_amount: 6.5               # still strings; retraction tower v2/v3 (8 to 14 mm) pending
-  retraction_speed: 25
-  retraction_retract_speed: 25
-  retraction_prime_speed: 25
+  retraction_amount: 8                 # retraction towers: 8 mm strings least; 9 mm and more leave holes
+  retraction_speed: 40
+  retraction_retract_speed: 40
+  retraction_prime_speed: 40
   cool_fan_speed: 100

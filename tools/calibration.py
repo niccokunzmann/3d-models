@@ -122,6 +122,9 @@ def report(printer, fid):
     if rt.get("best_mm"):
         out.append("  retraction: best %s mm at %s mm/s" % (rt["best_mm"], rt.get("speed_mm_s", "?")))
         sug["retraction_amount"] = rt["best_mm"]
+    if rt.get("max_mm"):
+        out.append("  retraction: at most %s mm (more leaves holes)" % rt["max_mm"])
+        sug["max_retraction_mm"] = rt["max_mm"]
     ov = r.get("overhang_test") or {}
     for key in [k for k in ov if k.endswith("line") or k.endswith("lines") or k.startswith("lines_")]:
         ok = [int(a) for a, v in (ov[key] or {}).items() if v and str(v).strip().lower() == "ok"]

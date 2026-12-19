@@ -7,7 +7,7 @@ created: 2026-12-19
 
 temperature_tower:
   gcode: temperature-tower-v2-220-190C-geeetech-wood-walnut-anycubic-vyper.gcode
-  printed: null            # date
+  printed: 2026-12-18       # printed as v1 (220 to 190 C, same levels)
   # per level: ok, strings, blobs, rough, weak (layers split), failed, or a few words
   levels:
     220: null
@@ -17,24 +17,25 @@ temperature_tower:
     200: null
     195: null
     190: null
-  best_C: null
-  notes: null
+  best_C: 195
+  notes: v1 - 195 C strongest layers and the only clean overhangs; 200 C and up blobs and strings on the digits.
 
 retraction_tower:
   gcode: retraction-tower-v3-8-14mm-40mms-geeetech-wood-walnut-anycubic-vyper.gcode
-  printed: null
+  printed: 2026-12-19       # printed as v2 (same levels and speed): retraction-tower-v2-anycubic-vyper.gcode
   speed_mm_s: 40
-  # per level: ok, strings, blobs, thin (line came back late), clicks (extruder), failed
+  # per level: ok, strings, blobs, thin (line came back late), clicks (extruder), holes, failed
   levels:
-    8: null
-    9: null
-    10: null
-    11: null
-    12: null
-    13: null
-    14: null
-  best_mm: null
-  notes: null
+    8: some strings          # the least of all levels so far; v1 (2 to 8 mm) strung everywhere
+    9: holes
+    10: holes
+    11: holes
+    12: holes
+    13: holes
+    14: holes
+  best_mm: 8
+  max_mm: 8                  # 9 mm and more leave holes in the wall: never retract more than this
+  notes: from 9 mm on the wall has holes (too little filament after each retraction). 8 mm is the maximum.
 
 overhang_test:
   gcode: overhang-test-v1-geeetech-wood-walnut-anycubic-vyper.gcode

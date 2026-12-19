@@ -1,5 +1,5 @@
 {
- "stl": "export/temperature-tower-v1.stl",
+ "stl": "export/temperature-tower-v1-220-190C.stl",
  "height_mm": 50.2,
  "triangles": 605904,
  "max_lean_out_deg": 45.0,

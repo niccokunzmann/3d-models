@@ -10,9 +10,10 @@ SD       ?= /mnt/vyper-sd
 TOOLS    := ../../tools
 VERSION  := $(shell sed -n 's/^VERSION = \([0-9]*\).*/\1/p' generate.py)
 NAME     := $(MODEL)-v$(VERSION)
-STL      := export/$(NAME).stl
-GCODE    := export/$(NAME)-$(PRINTER).gcode
-TXT      := export/$(NAME)-$(PRINTER).txt
+# parameters in the file names: range of the levels (in the STL) and speed (G-code)
+STL       = export/$(NAME)-$(FIRST)-$(LAST)mm.stl
+GCODE     = export/$(NAME)-$(FIRST)-$(LAST)mm-$(SPEED)mms-$(PRINTER).gcode
+TXT       = $(GCODE:.gcode=.txt)
 SPOOL    ?= geeetech-wood-black-walnut-1
 NOTE     ?=
 PERCENT  ?= 100
@@ -41,7 +42,7 @@ all: model check gcode pictures
 
 model: $(STL)
 $(STL) export/levels.json: generate.py $(TOOLS)/test-tower.py
-	$(PY) generate.py
+	$(PY) generate.py --out $(STL)
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-retract.py

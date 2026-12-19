@@ -10,9 +10,10 @@ SD       ?= /mnt/vyper-sd
 TOOLS    := ../../tools
 VERSION  := $(shell sed -n 's/^VERSION = \([0-9]*\).*/\1/p' generate.py)
 NAME     := $(MODEL)-v$(VERSION)
-STL      := export/$(NAME).stl
-GCODE    := export/$(NAME)-$(PRINTER).gcode
-TXT      := export/$(NAME)-$(PRINTER).txt
+# parameters in the file names: nozzle temperatures of the levels, bottom to top
+STL       = export/$(NAME)-$(FIRST)-$(LAST)C.stl
+GCODE     = export/$(NAME)-$(FIRST)-$(LAST)C-$(PRINTER).gcode
+TXT       = $(GCODE:.gcode=.txt)
 SPOOL    ?= geeetech-wood-black-walnut-1
 NOTE     ?=
 PERCENT  ?= 100
@@ -23,6 +24,7 @@ SET       = support_enable=False material_print_temperature=$(FIRST) material_pr
 LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
 comma    := ,
 FIRST    := $(firstword $(subst $(comma), ,$(TEMPS)))
+LAST     := $(lastword $(subst $(comma), ,$(TEMPS)))
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,5.1,12.1,33.1,47.1
 
@@ -41,7 +43,7 @@ all: model check gcode pictures
 
 model: $(STL)
 $(STL) export/levels.json: generate.py
-	$(PY) generate.py --temps $(TEMPS)
+	$(PY) generate.py --temps $(TEMPS) --out $(STL)
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-temps.py

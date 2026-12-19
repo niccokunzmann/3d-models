@@ -9,6 +9,8 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-19
 
+- **Parameters in file names.** The user asked that test towers and other parametrized prints carry their range or parameters in the file name, so the SD card shows what a file tests: `<model>-v<N>-<parameters>-<printer>.gcode` (e.g. `retraction-tower-v2-8-14mm-40mms-…`, `temperature-tower-v1-220-190C-…`). The Makefiles build the names from VALUES/TEMPS/SPEED; the STL carries the range (the digits are in the model), the G-code also the speed. Only the current versions were renamed (retraction v2, temperature v1); retraction v1 and the print log keep the names they were printed under.
+
 - **Retraction tower v2: 8 to 14 mm.** The user's v1 print (2 to 8 mm at 40 mm/s) still left residue at 8 mm; they asked for 8 to 14 (8 repeated to compare). The lint's 10 mm retraction limit is raised only for this model (`--max-retract $(LAST)`, the tower's top value); every other print keeps 10 mm. Risk noted in the README: long retractions on the Vyper's Bowden setup can clog the hot end. Firmware E limit is 80 mm/s (Marlin example config for the Vyper), so speed is the next variable if length doesn't fix it.
 
 ## 2026-12-18

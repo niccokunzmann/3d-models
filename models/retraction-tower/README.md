@@ -33,8 +33,8 @@ The best length (and speed) goes into the lamp's The best length (and speed) goe
 
 ## Printing
 
-- G-code: `export/retraction-tower-v2-anycubic-vyper.gcode` (`make gcode`); settings in
-  `export/retraction-tower-v2-anycubic-vyper.txt`. About 1 h 36 min, 2.5 m (about 8 g) of filament, 50 mm tall.
+- G-code: `export/retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode` (`make gcode`); settings in
+  `export/retraction-tower-v2-8-14mm-40mms-anycubic-vyper.txt`. About 1 h 36 min, 2.5 m (about 8 g) of filament, 50 mm tall.
 - 195 °C (first layer 200 °C), 60 °C bed, 0.1 mm layers, no supports (`make check`: Cura's automatic
   support adds none).
 - The retraction steps are rewritten into the G-code per level (`tools/gcode-retract.py`); the printer's

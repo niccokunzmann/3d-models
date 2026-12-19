@@ -65,7 +65,8 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
   where it is held). Moves outside the bed after the print are only a warning (the user: the printer's end
   switches handle it; known upstream as Cura issue #16621, closed without a fix).
 - **Retraction tower** (`models/retraction-tower`): v1 (2–8 mm) printed 2026-12-19, residue still at 8 mm.
-  v2 (8–14 mm, 40 mm/s, 195 °C) is on the SD card, waiting for the user's print and photos. Next variable if length
+  v2 (8–14 mm, 40 mm/s, 195 °C) is on the SD card under its old name
+  `retraction-tower-v2-anycubic-vyper.gcode` (same print; now built as `retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode`), waiting for the user's print and photos. Next variable if length
   doesn't help: speed (Vyper firmware E limit 80 mm/s; try 30–60). Then put the best values into the lamp's print json and re-slice v3.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 

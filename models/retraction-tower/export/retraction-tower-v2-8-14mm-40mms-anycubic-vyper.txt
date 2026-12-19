@@ -1,15 +1,16 @@
-Temperature tower - print settings
-==================================
-G-code:    temperature-tower-v1-anycubic-vyper.gcode
+Retraction tower - print settings
+=================================
+G-code:    retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode
 Printer:   Anycubic Vyper, 0.4 mm nozzle
-Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json (same as the lamp)
+Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json (same as the lamp, 195 C)
 Filament:  Geeetech Wood PLA "Black Walnut", 1.75 mm
            https://www.aliexpress.com/item/1005005940139442.html
-Levels:    220 C at the bottom, 5 C cooler every 7 mm: 220 215 210 205 200 195 190 (number on the front)
-Estimate:  1 h 48 min, 2.6 m filament, 50.2 mm tall, 500 layers
+Levels:    retraction 2 mm at the bottom, 1 mm more every 7 mm: 2 3 4 5 6 7 8 mm (number on the front),
+           all at 40 mm/s (the lamp used 6.5 mm at 25 mm/s)
+Estimate:  1 h 35 min, 2.5 m filament, 50.2 mm tall, 500 layers
 
 Temperature
-  Nozzle                 220,215,210,205,200,195,190 by level C (first layer 220 C)
+  Nozzle                 195 C (first layer 200 C)
   Bed                    60 C
   Fan                    100 %
 
@@ -36,7 +37,7 @@ Speed
   Travel                 120 mm/s
 
 Retraction
-  Enabled                yes, 6.5 mm at 25 mm/s, Z hop off
+  Enabled                yes, 8 to 14 mm by level (see levels.json) mm at 40 mm/s, Z hop off
 
 Support and adhesion
   Support                OFF (make check: Cura generates none even with support switched on)
@@ -44,8 +45,6 @@ Support and adhesion
 
 How to read it
   Strings      between the two pins at the back and the tube: fewer = better
-  Blobs        dots and zits at the two thick stripes (back) and on the digits (front)
-  Holes        bright pinholes when held against a lamp; layer gaps
-  Strength     squeeze each level gently: a level that cracks along the layers is too cold
-  Overhangs    right bump 35 deg (the lamp's limit), left bump 45 deg: droopy or curled edges?
-  Colour       hotter is darker with wood PLA
+  Blobs        dots where the line starts again (too little retraction or too much prime)
+  Gaps         a thin or missing start after a travel: too much retraction (the filament needs time to come back)
+  Overhangs    right bump 35 deg, left bump 45 deg (as on the temperature tower)

@@ -42,8 +42,8 @@ Printed once (v1, 2026-12-18, Geeetech Wood PLA "Black Walnut"):
 
 ## Printing
 
-- G-code: `export/temperature-tower-v1-anycubic-vyper.gcode` (`make gcode`); settings in
-  `export/temperature-tower-v1-anycubic-vyper.txt`. About 1 h 48 min, 2.6 m (about 8 g) of filament, 50 mm tall.
+- G-code: `export/temperature-tower-v1-220-190C-anycubic-vyper.gcode` (`make gcode`); settings in
+  `export/temperature-tower-v1-220-190C-anycubic-vyper.txt`. About 1 h 48 min, 2.6 m (about 8 g) of filament, 50 mm tall.
 - No supports (`make check`: Cura's automatic support adds none).
 - The temperature steps are `M104` commands at the start of each level (`tools/gcode-temps.py`);
   the printer's screen shows "Tower 215 C" and so on. Other levels: `make gcode TEMPS=230,225,220`.

@@ -24,6 +24,7 @@ ap.add_argument("--radius", type=float, default=18.0, help="tube outer radius, m
 ap.add_argument("--wall", type=float, default=0.5, help="single line wall, mm")
 ap.add_argument("--thick", type=float, default=1.0, help="two-line wall of the stripes and digits, mm")
 ap.add_argument("--plate", type=float, default=1.2, help="base plate thickness, mm")
+ap.add_argument("--out", help="STL path (default export/temperature-tower-v<N>.stl)")
 a = ap.parse_args()
 temps = [int(t) for t in a.temps.split(",")]
 R, W, PL, LV = a.radius, a.wall, a.plate, a.level
@@ -121,7 +122,7 @@ for sgn in (-1, 1):
 Vt = np.concatenate(V_all); Ft = np.concatenate(F_all)
 
 os.makedirs(os.path.join(HERE, "export"), exist_ok=True)
-out = os.path.join(HERE, "export", "temperature-tower-v%d.stl" % VERSION)
+out = os.path.abspath(a.out) if a.out else os.path.join(HERE, "export", "temperature-tower-v%d.stl" % VERSION)
 tri = Vt[Ft].astype(np.float32)
 nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-12
 rec = np.zeros(len(Ft), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])

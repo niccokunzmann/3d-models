@@ -22,6 +22,11 @@ Models are versioned, and every version is kept:
 - Outputs carry the version in their name: `<model-name>-v<N>.stl`, `<model-name>-v<N>.blend`,
   `<model-name>-v<N>-<printer>.gcode` (+ `.txt` with the settings). A new version gets new files;
   old ones are not overwritten or deleted.
+- A model whose point is a parameter (test towers, or a print with a slicer override) puts it into the
+  name after the version: `<model-name>-v<N>-<parameters>.stl` and `<model-name>-v<N>-<parameters>-<printer>.gcode`,
+  e.g. `retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode` (8 to 14 mm at 40 mm/s) or
+  `temperature-tower-v1-220-190C-anycubic-vyper.gcode` (220 down to 190 °C). Units in the name (mm, mms, C).
+  The Makefile builds the name from its variables, so changing a parameter gives a new file.
 - When a version is done (e.g. printed), commit it and tag it `<model-name>-v<N>`
   (annotated tag) so its sources, renders and settings stay reachable.
 - The model README describes only the **latest** version and links to `VERSIONS.md`, the version

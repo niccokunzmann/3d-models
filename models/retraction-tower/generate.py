@@ -10,8 +10,8 @@ Each level is labelled with its retraction length in mm; make gcode sets it (too
 """
 import os, subprocess, sys
 
-VERSION = 1
-VALUES = "2,3,4,5,6,7,8"            # retraction length per level, mm, bottom first
+VERSION = 2
+VALUES = "8,9,10,11,12,13,14"            # retraction length per level, mm, bottom first
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "..", "..", "tools", "test-tower.py")
 name = "retraction-tower-v%d" % VERSION

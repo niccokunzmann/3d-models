@@ -7,6 +7,10 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-19
+
+- **Retraction tower v2: 8 to 14 mm.** The user's v1 print (2 to 8 mm at 40 mm/s) still left residue at 8 mm; they asked for 8 to 14 (8 repeated to compare). The lint's 10 mm retraction limit is raised only for this model (`--max-retract $(LAST)`, the tower's top value); every other print keeps 10 mm. Risk noted in the README: long retractions on the Vyper's Bowden setup can clog the hot end. Firmware E limit is 80 mm/s (Marlin example config for the Vyper), so speed is the next variable if length doesn't fix it.
+
 ## 2026-12-18
 
 - **G-code lint checks the print itself, not only the machine** (the user: "This is more about the prints that

@@ -1,43 +1,43 @@
 {
- "stl": "retraction-tower-v1.stl",
+ "stl": "retraction-tower-v2.stl",
  "height_mm": 50.2,
  "triangles": 605904,
  "max_lean_out_deg": 45.0,
  "max_inner_lean_deg": 45.0,
- "two_line_area_pct": 5.0,
+ "two_line_area_pct": 5.4,
  "levels": [
   {
-   "retraction_mm": 2,
+   "retraction_mm": 8,
    "z_from_mm": 1.2,
    "z_to_mm": 8.2
   },
   {
-   "retraction_mm": 3,
+   "retraction_mm": 9,
    "z_from_mm": 8.2,
    "z_to_mm": 15.2
   },
   {
-   "retraction_mm": 4,
+   "retraction_mm": 10,
    "z_from_mm": 15.2,
    "z_to_mm": 22.2
   },
   {
-   "retraction_mm": 5,
+   "retraction_mm": 11,
    "z_from_mm": 22.2,
    "z_to_mm": 29.2
   },
   {
-   "retraction_mm": 6,
+   "retraction_mm": 12,
    "z_from_mm": 29.2,
    "z_to_mm": 36.2
   },
   {
-   "retraction_mm": 7,
+   "retraction_mm": 13,
    "z_from_mm": 36.2,
    "z_to_mm": 43.2
   },
   {
-   "retraction_mm": 8,
+   "retraction_mm": 14,
    "z_from_mm": 43.2,
    "z_to_mm": 50.2
   }

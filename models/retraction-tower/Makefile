@@ -20,8 +20,9 @@ SPEED    ?= 40
 SETTINGS := print/$(PRINTER).json
 # slicer overrides; the G-code lint checks the file against SETTINGS + SET
 SET       = support_enable=False retraction_amount=$(FIRST) retraction_extrusion_window=$(FIRST) retraction_speed=$(SPEED) retraction_retract_speed=$(SPEED) retraction_prime_speed=$(SPEED)
-LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) $(SET)
+LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) --max-retract $(LAST) $(SET)
 FIRST    := $(shell sed -n 's/^VALUES = "\([0-9]*\).*/\1/p' generate.py)
+LAST     := $(shell sed -n 's/^VALUES = ".*[^0-9]\([0-9]*\)".*/\1/p' generate.py)
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,5.1,12.1,33.1,47.1
 
@@ -51,7 +52,7 @@ $(GCODE): $(STL) $(SETTINGS) $(TOOLS)/gcode-retract.py
 	$(LINT) $@
 $(TXT): $(GCODE) print/notes.txt $(TOOLS)/print-settings.py
 	python3 -I $(TOOLS)/print-settings.py $(SETTINGS) $(GCODE) print/notes.txt $@ \
-	  retraction_amount="2 to 8 mm by level (see levels.json)" retraction_speed=$(SPEED)
+	  retraction_amount="$(FIRST) to $(LAST) mm by level (see levels.json)" retraction_speed=$(SPEED)
 
 check: $(STL)
 	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(STL) export/.support-check.gcode support_enable=True support_type=everywhere

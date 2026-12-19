@@ -13,4 +13,5 @@
 - [Label test prints](label-test-prints.md) — every test print has a raised label on its foot: test name + parameters (TEMP 220-190C)
 - [Parameters in file names](parameters-in-file-names.md) — test towers/parametrized prints: range in the name, e.g. retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode
 - [Flatpak build per feature](flatpak-build-per-feature.md) — wizard: build + install the flatpak in the background after each new feature; desktop app is the main product
+- [Sloppack badge](sloppack-badge.md) — Child Time Keeper and the filament app show the download-from-sloppack badge in README + download page
 - [Printer USB: do not interrupt](printer-usb-no-interrupt.md) — never open the Vyper's serial port (/dev/ttyUSB0) unasked: it resets the printer mid-print

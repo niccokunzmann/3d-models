@@ -73,6 +73,7 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items
+- **Filament calibration wizard** (~/filament-calibration-wizard, 2026-12-19): Docker image with tollbooth bot protection; Flatpak (window fixed, signed with the key shared with child-time-keeper, C04C B052 … A158 FD2E). Waiting for the user to create the GitHub repos filament-calibration-wizard and gcode-audit, the secret FLATPAK_GPG_PRIVATE_KEY and Pages; then push and tag v0.1.0. Steps in its README.
 - **Packages outside this repo** (each its own git repo on main, not on GitHub yet; the user creates the
   GitHub repos):
   - `~/gcode-audit`: tools/gcode-lint.py as a package (audit(), `gcode-audit` command). This repo still

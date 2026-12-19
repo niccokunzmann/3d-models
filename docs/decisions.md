@@ -9,6 +9,13 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-19
 
+- **Wizard: desktop first** (user): the Flatpak is the product; the Docker/web version stays but gets no new
+  work. USB printing only in the desktop app.
+- **Wizard: smaller test prints** (user: printing time is the real cost): overhang, bridge, shrinkage and
+  tolerance models smaller and lighter; per-layer tests (temperature, retraction, fan, flow) cannot share a
+  plate, fixed-setting tests measured the same way can (planned: size-and-fit plate, overhang-and-bridge plate).
+- **gcode-audit on PyPI, the wizard only as Flatpak** (user); gcode-audit uses the user's usual tests.yml flow.
+
 - **Filament calibration as its own web app** (user: "have this as a website that makes it really easy to perform each step", "Use the existing filament calibrator package as a base"): `~/filament-calibration-wizard` on top of filament-calibrator (PyPI, GPL-3.0); the guide's text is CC BY-NC-SA, so only its order and ideas are used. Docker image on Debian, not Alpine (cadquery-ocp has no musl builds). Details in its docs/decisions.md.
 - **gcode-audit stays a separate package** after comparing printlint and orca_gcode_validator (none replays temperatures, Z into the print or filament over nothing): `~/gcode-audit`, own repo.
 - **Lamp v3: closed bottom edge** (user: "remove the holes at the bottom"): `--notches 0`; the plate is no longer dented. Lamp v3 also prints with 8 mm retraction at 40 mm/s (filament calibration) and lints with `--max-retract 8`. On the SD card for a test print; still a draft (renders not committed) until approved.

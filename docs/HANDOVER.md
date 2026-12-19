@@ -73,15 +73,22 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items
-- **Filament calibration wizard** (~/filament-calibration-wizard, 2026-12-19): Docker image with tollbooth bot protection; Flatpak (window fixed, signed with the key shared with child-time-keeper, C04C B052 … A158 FD2E). Waiting for the user to create the GitHub repos filament-calibration-wizard and gcode-audit, the secret FLATPAK_GPG_PRIVATE_KEY and Pages; then push and tag v0.1.0. Steps in its README.
-- **Packages outside this repo** (each its own git repo on main, not on GitHub yet; the user creates the
-  GitHub repos):
-  - `~/gcode-audit`: tools/gcode-lint.py as a package (audit(), `gcode-audit` command). This repo still
-    uses its own tools/gcode-lint.py; switch to the package once it is published.
-  - `~/filament-calibration-wizard`: web app for calibrating a new filament (guide steps, test prints via
-    filament-calibrator, every G-code through gcode-audit), Docker Compose. `make up` -> http://127.0.0.1:8000.
-  - Open: GitHub repos, PyPI (ask first), a flatpak/installable package from GitHub Pages (which earlier
-    flatpak setup the user means is not known yet).
+- **Filament calibration wizard** (~/filament-calibration-wizard, GitHub niccokunzmann/filament-calibration-wizard,
+  public, pushed 2026-12-19). Desktop app (Flatpak) is the main product; Docker/web version secondary.
+  Done: step guides (3D preview, rendered measuring pictures with numbered places, `make guides`), "what this
+  finds" per step, estimated time/grams per test (`make estimates`), printer on USB (only audited prints and
+  checked actions, no console; FCW_FAKE_PRINTER=only for tests), smaller overhang/bridge/shrinkage/tolerance
+  tests (19.5 h -> about 11 h for all). After each feature: `make flatpak` in the background.
+  Open: temperature tower still 4 h (own small tower); combine shrinkage + holes/pegs + press-fit wedge into a
+  "size and fit" plate and overhangs + bridges into one plate; MCP server option (fixed tools only, no shell,
+  no paths, no printer commands); About page with a Licenses tab (REUSE + pip-licenses); user access to
+  /dev/ttyUSB0 (group dialout; Qubes: persist via /rw/config); tag v0.1.0 after Pages is on and the secret
+  FLATPAK_GPG_PRIVATE_KEY is set.
+- **The Vyper is on USB (/dev/ttyUSB0, CH340)**: never open the port unasked, it resets the printer mid-print.
+- **gcode-audit** (~/gcode-audit, GitHub niccokunzmann/gcode-audit, public): CI tests.yml (lint, tests on
+  3.9 and 3.14, wheel; tag v* -> PyPI trusted publishing, environment pypi -> GitHub release). The user needs
+  a PyPI pending publisher (project gcode-audit, workflow tests.yml, environment pypi) before tagging v0.1.0.
+  This repo still uses its own tools/gcode-lint.py; switch to the package once it is on PyPI.
 
 - Asked the user: should the lamp's bottom ring be printed solid or with some infill instead of hollow
   (lint "bridge" warning)? It adds filament (a solid ring roughly +10 %).

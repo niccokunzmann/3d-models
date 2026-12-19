@@ -10,4 +10,5 @@
 - [Use Makefiles](use-makefiles.md) — repeated tasks are make targets (make help); renders/builds run in the background
 - [Pling when ready](pling-when-ready.md) — play a sound when a print is on the SD card and it can be detached
 - [Calibration per printer and filament](calibration-per-printer-filament.md) — test prints per printer+filament, measured results as YAML in calibration/results/
+- [Label test prints](label-test-prints.md) — every test print has a raised label on its foot: test name + parameters (TEMP 220-190C)
 - [Parameters in file names](parameters-in-file-names.md) — test towers/parametrized prints: range in the name, e.g. retraction-tower-v2-8-14mm-40mms-anycubic-vyper.gcode

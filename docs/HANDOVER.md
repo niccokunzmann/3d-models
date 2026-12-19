@@ -73,6 +73,14 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items
+- **Packages outside this repo** (each its own git repo on main, not on GitHub yet; the user creates the
+  GitHub repos):
+  - `~/gcode-audit`: tools/gcode-lint.py as a package (audit(), `gcode-audit` command). This repo still
+    uses its own tools/gcode-lint.py; switch to the package once it is published.
+  - `~/filament-calibration-wizard`: web app for calibrating a new filament (guide steps, test prints via
+    filament-calibrator, every G-code through gcode-audit), Docker Compose. `make up` -> http://127.0.0.1:8000.
+  - Open: GitHub repos, PyPI (ask first), a flatpak/installable package from GitHub Pages (which earlier
+    flatpak setup the user means is not known yet).
 
 - Asked the user: should the lamp's bottom ring be printed solid or with some infill instead of hollow
   (lint "bridge" warning)? It adds filament (a solid ring roughly +10 %).

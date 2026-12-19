@@ -40,17 +40,15 @@ they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory
 
 ## State
 
-- **Ivy log lamp shade** (`models/ivy-log-lampshade`): v1 and v2 printed, tagged and released
-  on GitHub (STL, 3MF, GLB, G-code, settings). v2 is the current version.
+- **Ivy log lamp shade** (`models/ivy-log-lampshade`): v1 and v2 printed; v1 to v4 tagged and released
+  on GitHub (STL, 3MF, GLB, G-code, settings). v4 is the current version (leaf stalks of one
+  thickness to the leaf); v3 and v4 have Sketchfab drafts (print/sketchfab-v3.json, -v4.json) the user
+  has not published yet. v4's G-code is not on the SD card yet (`make sd` when the card is attached).
   - Sketchfab: v2 uploaded (`print/sketchfab-v2.json`) and published by the user; description with
     3 pictures from GitHub and the `createdwithai` tag (`make sketchfab-update` after text changes).
     Sketchfab's own AI checkbox (if any) can't be set by the API: the user sets it in the editor.
   - Cura's GUI profile "Ivy lampshade" still has v1 settings (0.2 mm, 1 wall); `make gcode` uses
     `print/anycubic-vyper.json` (0.1 mm, 2 walls, 195 °C) instead.
-  - **v3 draft, waiting for the user's approval**: ivy twice as big and winding up (`--spiral`),
-    every leaf joined to a stem, straight top; renders in renders/ and the G-code are built but
-    NOT committed (they would replace the v2 pictures). On approval: README + VERSIONS, commit,
-    tag ivy-log-lampshade-v3, `make formats release`, Sketchfab draft; SD card only if asked.
   - v2 print showed blobs/strings where the two-line fissures start and stop (about 8-10 paths per
     layer). Ideas not done yet: retraction/wipe/seam tuning, fan about 70 %, "pleats".
 - **Temperature tower** (`models/temperature-tower`): v1 printed; best layer strength at 195 °C,

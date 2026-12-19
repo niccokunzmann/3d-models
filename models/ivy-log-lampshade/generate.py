@@ -16,7 +16,7 @@ import bpy, bmesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-VERSION = 3   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
+VERSION = 4   # bump for a new version: outputs get a new name, older versions stay (README "Versions")
 NAME = f"ivy-log-lampshade-v{VERSION}"
 
 ap = argparse.ArgumentParser()
@@ -237,13 +237,17 @@ def leaf_heightfield(N=480):
     fade = sstep((hf - 0.35) / 0.4)                    # veins fade out toward the margin
     hf = hf - 0.15 * veins * fade
     report["leaf_lobes"] = len(tips)
-    # keep only the last part of the petiole so the blade dominates
-    start = max(xb - 0.16, 0.0)
+    # cut the leaf where the blade starts: the stalk is drawn separately, with one thickness from the
+    # stem to the blade (v1-v3 kept the outline's own petiole stub here, which was thicker)
+    start = xb
     hf[gx < start] = 0
     report["leaf_blade_start"] = round(float(xb), 3)
     return np.clip(hf, 0, None), start
 
 leaf_hf, leaf_start = leaf_heightfield()
+# the blade as a part of the visible length of v1-v3 (blade + 0.16 of the outline's petiole): blades keep
+# their size, and the drawn stalk gets the stub's length
+BLADE = (1 - leaf_start) / (1 - max(leaf_start - 0.16, 0.0))
 if a.leaf_debug:
     im = bpy.data.images.new("leaf", leaf_hf.shape[1], leaf_hf.shape[0])
     v = np.clip(leaf_hf / leaf_hf.max(), 0, 1)
@@ -370,9 +374,10 @@ for pts, is_main in stems:
             pet = float(np.clip(ang + side * rng_ivy.uniform(0.55, 1.15), -1.35, 1.35))
             L = rng_ivy.uniform(20, 28) * IS * size
             P = rng_ivy.uniform(0.25, 0.6) * L * (1 + 0.15 * _try)
+            P += L * (1 - BLADE)                      # the stalk reaches the blade itself
             bu, bz = u + P * math.sin(pet), zz + P * math.cos(pet)
             bl = pet * rng_ivy.uniform(0.35, 0.75)   # the blade turns up toward the light
-            lf = dict(th=bu / R0, z=bz, alpha=math.atan2(math.cos(bl), math.sin(bl)), L=L,
+            lf = dict(th=bu / R0, z=bz, alpha=math.atan2(math.cos(bl), math.sin(bl)), L=L * BLADE,
                       flip=rng_ivy.choice([-1, 1]), A=rng_ivy.uniform(2.2, 2.6) * amp_k, node=(u, zz), pet=pet, P=P)
             got = place_leaf(lf)
             if got is None:

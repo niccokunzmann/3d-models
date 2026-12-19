@@ -23,6 +23,6 @@ make check gcode    # Cura support check, then G-code + settings .txt (settings:
 ## Printing
 
 - Only the `.gcode` goes onto the printer's SD card (`make sd`: to the top of the card, the Vyper does not read folders); the settings `.txt` stays here.
-- v3: nozzle 195 °C (first layer 200 °C), retraction 8 mm at 40 mm/s, bed 60 °C, 0.1 mm layers, no supports, skirt (no brim), vase mode off: details in the `.txt`.
+- v3 and v4: nozzle 195 °C (first layer 200 °C), retraction 8 mm at 40 mm/s, bed 60 °C, 0.1 mm layers, no supports, skirt (no brim), vase mode off: details in the `.txt`.
 
 Licence: same as the model, `CC-BY-SA-4.0 AND CC0-1.0 AND CC-BY-4.0` (see `../REUSE.toml`).

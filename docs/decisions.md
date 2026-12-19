@@ -9,6 +9,7 @@ an assumption, a rule from the user). The user's own words are quoted where they
 
 ## 2026-12-19
 
+- **Lamp v4: leaf stalks of one thickness** (user: "the connection from leaf to stem must be of same thickness until it reaches the leaf"). The leaf outline from the Sketchfab model is now cut where the blade starts; the stalk drawn from the vine is lengthened by the stub's length, so blades keep their size and the stalk has one width all the way.
 - **Wizard website with Hugo, like child-time-keeper**: same structure (prepare_site.py + Hugo 0.172.2 + flatpakref/flatpakrepo output formats), so both projects can later share one Flatpak repository and one way of publishing. The printers page reads the app's own printer profiles, so the site can never list a printer the app does not have.
 - **Ten Marlin printers listed as "supported, not tested"**: they use their makers' usual start/end G-code and limits; tested printers come first and "tested" is only set after real prints.
 - **Measuring pictures follow the model**: render.py measures the test print instead of assuming sizes, so shrinking a test does not break the pictures again.

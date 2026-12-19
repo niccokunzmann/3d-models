@@ -1,9 +1,9 @@
 # Ivy log lamp shade
 
-**Version 3** (latest, 2026-12-19) · [version history](VERSIONS.md)
+**Version 4** (latest, 2026-12-19) · [version history](VERSIONS.md)
 
 A lamp shade for a standing lamp: an oak log with deep bark fissures and ivy winding up around it
-(39 big leaves, twice the size of v2, each on a stalk joined to a vine). The top is cut straight and
+(38 big leaves, twice the size of v2, each on a stalk of one thickness from the vine to the leaf). The top is cut straight and
 no leaf or fissure is cut off there; the bottom edge is closed all round. Wide enough to get a hand inside to fix it to the lamp. Designed for
 **wood PLA**: a wall one printed line thin, two lines in the deepest fissures so they show dark
 when the lamp is on; no supports, open at the top.
@@ -25,7 +25,7 @@ Shape from three sides (`renders/views.jpg`):
 ![Front, back and top view](renders/views.jpg)
 
 Seen from below; faces steeper than 45° (which would need support) would show in red.
-Only 0.005 % of the surface is, in specks too small to show (`renders/overhangs.jpg`).
+Only 0.003 % of the surface is, in specks too small to show (`renders/overhangs.jpg`).
 `make check` slices it with Cura's automatic support switched on: Cura generates none.
 
 ![Overhang check from below](renders/overhangs.jpg)
@@ -48,7 +48,8 @@ the wall (two lines where the fissures are deepest) and the straight top
   light through and show as dark streaks when the lamp is on (+7.5 % filament)
 - Every surface leans at most **35°** from vertical (40° in v1, stricter so that Cura adds no
   support anywhere); the wall is one connected piece, nothing starts in mid-air
-- Leaf veins start where the stalk joins the blade; no leaf is cut off at the bottom
+- Leaf stalks keep one thickness from the vine until they reach the leaf; leaf veins start where the
+  stalk joins the blade; no leaf is cut off at the bottom
 - Bottom plate 1.6 mm with a **29.5 mm hole for a standard UK B22 (bayonet) lampholder**:
   slide it over the lampholder skirt and screw the shade ring down on it
   (`--hole 42` for a European E27 lamp)
@@ -59,12 +60,12 @@ the wall (two lines where the fissures are deepest) and the straight top
 - Filament: **[Geeetech Wood PLA, colour "Black Walnut"](https://www.aliexpress.com/item/1005005940139442.html)** (1.75 mm, AliExpress), nozzle **195 °C** (first layer 200 °C; the best level of the [temperature tower](../temperature-tower/)), bed 60 °C
 - Printer: Anycubic Vyper (0.4 mm nozzle, 245 × 245 × 260 mm)
 - Download the STL or 3MF (to print) and the GLB (to view, with the wood colour) from the
-  [GitHub release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v3)
-- `export/ivy-log-lampshade-v3-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
+  [GitHub release](https://github.com/niccokunzmann/3d-models/releases/tag/ivy-log-lampshade-v4)
+- `export/ivy-log-lampshade-v4-anycubic-vyper.gcode` (`make gcode`): **0.1 mm layers**,
   wall line count 2 with 0.5 mm lines (Cura prints one line where the wall is 0.5 mm and two where
   it is 1.0 mm), 0 % infill, 0.8 mm top/bottom, skirt (no brim), no supports, vase mode off;
   retraction 8 mm at 40 mm/s (the [retraction tower](../retraction-tower/)'s maximum without holes);
-  11 h 15 min, 19.5 m (about 58 g) filament. All settings: `export/ivy-log-lampshade-v3-anycubic-vyper.txt`
+  11 h 16 min, 19.5 m (about 58 g) filament. All settings: `export/ivy-log-lampshade-v4-anycubic-vyper.txt`
   and `print/anycubic-vyper.json`
 - In the Cura window set the same: layer height 0.1 mm and wall line count 2
 - Wood PLA can clog a 0.4 mm nozzle: print it hot enough and don't let it sit in the hot nozzle
@@ -100,7 +101,8 @@ Third-party parts:
   CC0-1.0. Displacement map used as the bark relief (smoothed along the grain, plates flattened, scaled).
 - "Ivy Leaf" by JonathanCGI (https://sketchfab.com/3d-models/ivy-leaf-1d368a5519a3410c94d962c3e5028ce6),
   licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: the leaf
-  outline is extracted, shortened at the stalk, scaled and embossed into the shade.
+  outline is extracted, cut where the blade starts (the stalk is drawn on its own), scaled and
+  embossed into the shade.
 - "Bark Brown 02" by Rob Tuytel, Poly Haven (https://polyhaven.com/a/bark_brown_02), CC0-1.0:
   the bark of v1, still in `sources/` (`--bark bark_brown_02_disp_2k.png`).
 

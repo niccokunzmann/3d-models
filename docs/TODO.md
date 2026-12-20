@@ -18,6 +18,9 @@ tasks once they are in docs/HANDOVER.md or the git log. Newest first within each
       its black parts have no texture. Needs a new video with masking tape on the handlebar, or the
       caliper measurements alone.
 
+- [ ] Teapot: real height in mm from the user, then `make scan-turned OUT=scans/teapot HEIGHT=…` and, if it
+      should be kept, a model folder (tools/new-model.sh) with the scan as its source.
+
 ## Waiting
 
 - [ ] Scooter phone holder: needs caliper measurements (handlebar diameter twice, free length,

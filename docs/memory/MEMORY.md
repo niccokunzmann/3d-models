@@ -17,4 +17,5 @@
 - [Setup from repo docs](setup-from-repo-docs.md) — every install/build reproducible from the repo: pins, install.sh, setup/patches/, SETUP.md
 - [Printer USB: do not interrupt](printer-usb-no-interrupt.md) — never open the Vyper's serial port (/dev/ttyUSB0) unasked: it resets the printer mid-print
 - [Experiment log](experiment-log.md) — test runs (settings, timings, lessons) in docs/experiments.md; tasks in docs/TODO.md
+- [Update static pictures](update-static-pictures.md) — wizard: after a model change regenerate guides, estimates, screenshots in the background, rebuild, restart
 - [Minimal test prints](minimal-test-prints.md) — test models: no infill unless needed, base only joins the parts, short levels; compare print time

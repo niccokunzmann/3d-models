@@ -11,6 +11,24 @@ Machine for all timings: Qubes AppVM "work", Debian 13, 13 CPU cores, 21 GB RAM,
 (the Intel Iris Xe stays in dom0). /tmp is a 1 GB tmpfs: put large scratch files under
 ~/.cache/claude-scratch, not into /tmp.
 
+## 2026-12-20: teapot from a phone video, cleaned up as a turned object
+
+Input: `~/QubesIncoming/personal/` teapot video (light-grey ceramic teapot on a table, good texture around it).
+`make scan FPS=8`: 178 frames, 89 kept (sharpest of 2), **89/89 placed**, 17 min in total while other jobs ran.
+`tools/scan-ground.py` cut the table and closed the pot (Poisson depth 9): 621 k faces, a clean outline, but
+lumpy handle and spout and a dented hidden side.
+
+Clean-up (`make scan-turned`):
+- **scan-revolve.py** (30 Taubin steps, round body, mirror averaging): 30 s. Body and lid perfect; handle and spout
+  stay lumpy (the scan's own surface).
+- **turned-model.py**: rebuilt from the measurements (profile in 120 heights, handle centre line in 36 angle
+  steps, spout fitted as a 2nd-order curve with a linear taper). The first try joined the tubes with an EXACT
+  boolean: the self-touching handle tube made it drop the body. A voxel remesh (H/320) joins them reliably:
+  495 k faces, 20 s.
+- Lesson: for a known kind of object, measuring it and rebuilding it gives a far cleaner model than smoothing the
+  scan; the scan supplies the sizes and positions. Shapes that are not turned or tube-like (a decorated knob,
+  a lid with a hinge) need more by-hand or AI help.
+
 ## 2026-12-20: 3D scan of the scooter handlebar from a phone video
 
 Input: `~/QubesIncoming/personal/20261220_130943.mp4`, 22.7 s, 1088 x 1088, 30 fps, hand-held, swings

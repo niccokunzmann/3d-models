@@ -59,6 +59,20 @@ parts with masking tape or draw on it, or put textured paper behind them; parts 
 their sizes from a caliper.
 4. **tools/scan-clean.py** (PyMeshLab) keeps the largest part, closes small holes and writes `scan.stl`.
 
+After the scan:
+
+- `make scan-object OUT=<dir> [HEIGHT=mm]` (`tools/scan-ground.py`): finds the table (RANSAC plane), stands the
+  object on z = 0, cuts the table away and closes the object (Poisson) into `object.stl`.
+- `make scan-turned OUT=<dir> [HEIGHT=mm]` for turned objects (teapot, vase, cup, bowl):
+  - `tools/scan-revolve.py` smooths the scan (Taubin), finds the axis and the profile (median radius over all
+    directions, so handle and spout do not count), makes the body exactly round and averages what sticks out with
+    its mirror image (plane through the axis and handle/spout): the sides the camera missed copy the seen side.
+    Writes `object-smooth.stl` (still the scan's surface) and the measurements `fit.json`.
+  - `tools/turned-model.py` (Blender) rebuilds a clean model from `fit.json`: the body turned from the profile,
+    the handle as a tube along its measured centre line, the spout as a tapered tube, joined by a voxel remesh
+    into one closed mesh: `object-clean.stl`.
+  - Give HEIGHT (the real height in mm): a scan has no scale.
+
 Everything runs on the CPU (no graphics card is needed or used: Qubes AppVMs have none); 100-200 frames
 take 20-90 minutes. The mesh has no real scale: film a ruler or coin and scale it in Blender, or use
 `tools/scan-clean.py --scale` with a factor from one caliper measurement. A phone scan is off by about

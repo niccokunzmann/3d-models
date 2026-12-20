@@ -8,6 +8,7 @@ under `models/` with pictures, a README, the sources it uses and its licenses
 
 | | Printed | Model | |
 |---|---|---|---|
+| <img src="models/rose-lampshade/renders/preview.jpg" width="180"> | | [Rose lamp shade](models/rose-lampshade/) | Lamp shade for a UK B22 lampholder: a rose bud of 13 petals in a golden-angle spiral, 150 mm tall, printed upside down in black/red silk PLA with a one-line wall and no supports; the light reaches every petal tip |
 | <img src="models/ivy-log-lampshade/renders/preview.jpg" width="180"> | <img src="models/ivy-log-lampshade/photos/v2-lit.jpg" width="110"> | [Ivy log lamp shade](models/ivy-log-lampshade/) | Lamp shade for a UK B22 lampholder: an oak log with climbing ivy, 110 mm wide, printed in wood PLA with a one-line wall and no supports; the deepest bark fissures show dark when lit |
 | <img src="models/temperature-tower/renders/preview.jpg" width="180"> | | [Temperature tower](models/temperature-tower/) | Calibration: the best nozzle temperature for thin single-line walls (220 to 190 °C in 5 °C steps), with strings and blobs |
 | <img src="models/retraction-tower/renders/preview.jpg" width="180"> | | [Retraction tower](models/retraction-tower/) | Calibration: the retraction length that strings least (8 to 14 mm) |

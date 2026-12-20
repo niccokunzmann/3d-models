@@ -7,6 +7,21 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-20: rose lamp shade
+- **Petals in a golden-angle spiral, all the same shape** (user: "the petals can be uniform and look the same").
+  Flowers start their organs one after the other at about 137.5°; each petal is a bit further inside and
+  starts a bit higher, which gives a rose's overlap. Sources found online only cover phyllotaxis in
+  general (rose petals: no reliable data), so the golden angle is the usual model, not a measured rose.
+- **Upside down, all petals reach the rim on the bed** (user). The mount is a cone at the top of the print.
+- **58° overhang limit** although 70° printed fine (user hopes another filament works too): margin.
+  Cura's support check uses a 60° support angle for this model (`SUPPORT_ANGLE` in its Makefile).
+- **Wall offset sideways in each layer**, not along the surface normal: on steep surfaces a normal offset
+  of 0.5 mm becomes a thinner line in the slicer. Petal edges are rounded over 0.8 mm: sharp steps made
+  Cura draw thin tongues that the G-code lint found hanging in the air.
+- **Light**: the bulb's glowing part is a 4 cm sphere (user). Every point of the inside wall must see some
+  point of it directly; generate.py stops otherwise. Room for an 80 mm bulb stays (first request).
+- **Filament: dual-colour black/red silk PLA** (user's AliExpress link); 210 °C until it is calibrated.
+
 ## 2026-12-20: 3D scanning with COLMAP + OpenMVS on the CPU
 For the scooter phone holder the user wants to scan parts from a phone video. The work qube has no
 graphics card (Qubes; the Intel Iris Xe stays with dom0), so CUDA tools (Meshroom depth maps, COLMAP

@@ -9,6 +9,13 @@ tasks once they are in docs/HANDOVER.md or the git log. Newest first within each
 
 ## In progress
 
+- [ ] Rose lamp shade v1 (models/rose-lampshade): generated, checked (no supports at 60°, G-code lint OK,
+      light reaches the whole wall); waiting for the user's review. Then: calibrate the silk black/red
+      filament (temperature tower) and set its temperature in print/anycubic-vyper.json; price of the spool
+      in filament/spools.csv.
+- [ ] Wizard bug: restart_app (MCP and the app's button) closed the old window but the new version did not
+      start (2026-12-20 21:08, from build 81405ed2's predecessor). Started by hand with `make open`.
+      Check the host spawn in desktop.py (flatpak-spawn --host flatpak run, sg dialout).
 - [ ] Wizard: faster test prints (committed 56ef066): retraction tests as one D-tower with numbers
       and a pin, no infill where it does not matter, small bases. Background: flatpak build, then new
       time estimates and measuring pictures (`make estimates guides`), then commit them.
@@ -25,8 +32,7 @@ tasks once they are in docs/HANDOVER.md or the git log. Newest first within each
 
 - [ ] Scooter phone holder: needs caliper measurements (handlebar diameter twice, free length,
       phone size with case, position) and the scan.
-- [ ] Wizard: restart the open app when the USB print is done (new build installed; the open
-      window's AI-agent socket was taken by a test, so MCP cannot reach it until then).
+
 - [ ] Lamp v4 G-code onto the SD card when it is attached.
 - [ ] gcode-audit on PyPI: the user adds the pending publisher (project gcode-audit, workflow
       tests.yml, environment pypi).

@@ -11,6 +11,21 @@ Machine for all timings: Qubes AppVM "work", Debian 13, 13 CPU cores, 21 GB RAM,
 (the Intel Iris Xe stays in dom0). /tmp is a 1 GB tmpfs: put large scratch files under
 ~/.cache/claude-scratch, not into /tmp.
 
+## 2026-12-20: rose lamp shade v1 (generator tries)
+- First try: 13 petals of 56° half width: looked like a tulip (5 broad outer petals cover the rest).
+  42° / 38° and a 1.4-1.8 mm step between petals, cupping 3 mm, petal margins rolled out 7 mm toward the
+  tip and a bud-like waist: pointed petal tips, reads as a rose bud.
+- A deep hip (13 x step) left boxy ledges at the petal bases; a hip 3 steps deep and petals that grow out
+  over 30 % of their length fixed it.
+- Cura support check: with its default 50° support angle it adds support everywhere (design limit 58°);
+  checked at 60°: none.
+- G-code lint: "2 mm of line with nothing below" at sharp petal steps (Cura's thin-wall tongues end at a
+  different place in each layer). Rounding the edges over 0.8 mm (and normals from a 1.2 mm smoothed
+  outline for the inner wall) fixed it: lint OK, inner outline folds 0, max overhang 52°.
+- Light check: exaggerated waist (40 mm) + flare (14 mm) puts the petal tips above 135 mm in shadow; the
+  chosen shape is lit everywhere from the 4 cm sphere.
+- Print: 6 h 21 min, 11.2 m, 1498 layers of 0.1 mm; STL 54 MB (1.08 M triangles).
+
 ## 2026-12-20: teapot from a phone video, cleaned up as a turned object
 
 Input: `~/QubesIncoming/personal/` teapot video (light-grey ceramic teapot on a table, good texture around it).

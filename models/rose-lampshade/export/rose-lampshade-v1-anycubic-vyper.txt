@@ -1,0 +1,58 @@
+Rose lamp shade - print settings
+================================
+G-code:    rose-lampshade-v1-anycubic-vyper.gcode
+Printer:   Anycubic Vyper, 0.4 mm nozzle
+Slicer:    UltiMaker Cura 5.14 engine (make gcode), settings in print/anycubic-vyper.json
+Filament:  Silk PLA, dual colour black/red (coextrusion), 1.75 mm, 250 g
+           https://www.aliexpress.com/item/1005012487133139.html
+           Not calibrated yet: 210 C (first layer 215 C) is the usual silk PLA value; run the
+           temperature tower (filament calibration wizard) and set the result in print/anycubic-vyper.json
+Estimate:  6 h 21 min, 11.2 m filament, 150.0 mm tall, 1498 layers
+
+Temperature
+  Nozzle                 210 C (first layer 215 C)
+  Bed                    60 C
+  Fan                    100 %
+
+Layers
+  Layer height           0.1 mm
+  First layer height     0.3 mm
+
+Walls
+  Wall line count        2
+  Wall line width        0.5 mm
+  Print thin walls       on
+  Spiralize / vase mode  OFF
+
+Top / bottom / infill
+  Top/bottom thickness   0.8 mm
+  Infill                 0 %
+
+Speed
+  Print                  60 mm/s
+  Outer wall             30 mm/s
+  Inner wall             35 mm/s
+  Top/bottom             30 mm/s
+  First layer            30.0 mm/s
+  Travel                 120 mm/s
+
+Retraction
+  Enabled                yes, 8 mm at 40 mm/s, Z hop off
+
+Support and adhesion
+  Support                OFF (make check: Cura generates none even with support switched on)
+  Adhesion               skirt
+
+Orientation
+  Upside down: the petal tips (the rim) on the bed, the lampholder mount at the top. No supports.
+  Overhangs at most 58 deg from vertical (70 deg printed fine in the overhang test).
+
+Walls
+  One line; two lines along the petal edges (dark outlines with the light on), at the foot on the bed
+  and around the mount
+
+Fitting and use
+  Mounting hole          29.5 mm, for a UK B22 bayonet lampholder (shade ring clamps the cone)
+  Bulb                   LED only; room for an 80 mm globe (G80), the light is drawn as a 40 mm sphere;
+                         PLA softens at ~55-60 C
+  Light                  every point of the inside wall sees the glowing sphere directly, up to the petal tips

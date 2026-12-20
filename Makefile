@@ -15,6 +15,7 @@ help:
 	@echo "make check-all        build every model and check it prints without support"
 	@echo "make gcode-lint       check each model's current G-code against a model of the printer (tools/gcode-lint.py)"
 	@echo "make test             self-tests of the G-code lint: hand cases, mutations of a realistic print, fuzzing"
+	@echo "make scan VIDEO=<file> OUT=<dir>  phone video -> 3D mesh (COLMAP + OpenMVS, CPU; ./install.sh scan)"
 	@echo "models: $(MODELS)  ->  make -C models/<name> help"
 
 lint:
@@ -26,6 +27,10 @@ new:
 
 install:
 	./install.sh
+
+scan:
+	@test -n "$(VIDEO)" -a -n "$(OUT)" || { echo "usage: make scan VIDEO=<video file> OUT=<dir> [FPS=2]"; exit 2; }
+	tools/scan.sh "$(VIDEO)" "$(OUT)" $(FPS)
 
 check-all:
 	for m in $(MODELS); do $(MAKE) -C models/$$m model check || exit 1; done

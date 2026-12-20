@@ -38,3 +38,10 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 path = "filament/*.csv"
 SPDX-FileCopyrightText = "2026 Nicco Kunzmann"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# A change to OpenMVS's libs/Common/Types.inl, which is under the Boost Software License 1.0
+[[annotations]]
+path = "setup/patches/openmvs-*.patch"
+precedence = "override"
+SPDX-FileCopyrightText = ["2007 cDc@seacave", "2026 Nicco Kunzmann"]
+SPDX-License-Identifier = "BSL-1.0"

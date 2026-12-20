@@ -23,6 +23,8 @@ retopoflow            https://github.com/CGCookie/retopoflow.git               a
 material-maker        https://github.com/RodZill4/material-maker.git           8ab66fa760e241a125cfcacf54a204778d349f51
 armorpaint            https://github.com/armory3d/armorpaint.git               b10de73907a785c2be8b8a2d41bad5abe4b8666e
 meshoptimizer         https://github.com/zeux/meshoptimizer.git                67a14bf4845963b35b67f857234ab3baf62260d9
+openMVS               https://github.com/cdcseacave/openMVS.git                58117204c86bbb11a0b25b26a8987676cf11274d
+VCG                   https://github.com/cdcseacave/VCG.git                    658ba36d0a5666650da6e066b4794efc5a463407
 "
 
 # Release downloads into apps/dl/: file  url  sha256
@@ -43,3 +45,7 @@ BLENDER_SKILLS_PLUGIN=blender-agent-skills@blender-agent-skills
 
 # Debian/Ubuntu packages needed to build ArmorPaint and run the tools
 APT_PACKAGES="git curl unzip flatpak make clang libvulkan-dev libssl-dev libxi-dev libxrandr-dev libxcursor-dev libasound2-dev"
+
+# 3D scanning from a phone video (make scan): ffmpeg + COLMAP (Debian package, CPU) + OpenMVS v2.4.0
+# (vendor/openMVS, built by ./install.sh scan with setup/patches/openmvs-2.4.0-opencv-4.10.patch)
+SCAN_APT_PACKAGES="ffmpeg colmap cmake ninja-build g++ pkg-config libeigen3-dev libboost-iostreams-dev libboost-program-options-dev libboost-system-dev libboost-serialization-dev libopencv-dev libcgal-dev libnanoflann-dev libjxl-dev libwebp-dev libzstd-dev libjpeg-dev libpng-dev libtiff-dev libglu1-mesa-dev libglew-dev libglfw3-dev"

@@ -16,6 +16,8 @@ the Claude Code MCP server and plugin) is rebuilt by **`./install.sh`** from pin
 | Blender add-ons: Building Tools, RetopoFlow, Tripo | release zips | SHA-256 |
 | Blender MCP (Rust) server + Blender extension | release binary + bridge | SHA-256 |
 | Blender Agent Skills | Claude Code plugin marketplace `EL4CTEO/blender-skills` | not pinnable (was 2.1.1) |
+| 3D scanning: ffmpeg, COLMAP 3.10 (CPU) | Debian packages (`SCAN_APT_PACKAGES`) | Debian 13 version |
+| 3D scanning: OpenMVS 2.4.0 + VCG | built from `vendor/openMVS` (CPU only) by `./install.sh scan` | commits in `setup/pins.sh`, patch in `setup/patches/` |
 
 ## Requirements
 
@@ -34,7 +36,31 @@ cp .secrets.env.example .secrets.env   # optional: Poly Pizza / Sketchfab keys, 
 ```
 
 Then restart Claude Code, open Blender (`blender`) and ask Claude to build something.
-Single steps: `./install.sh system blender vendor downloads apps python node armorpaint addons mcp plugin hooks check`.
+Single steps: `./install.sh system blender vendor downloads apps python node armorpaint scan addons mcp plugin hooks check`.
+
+## 3D scanning from a phone video
+
+`make scan VIDEO=<video> OUT=<dir> [FPS=2]` (`tools/scan.sh`) turns a short phone video into a mesh:
+
+1. **ffmpeg** takes FPS frames per second (at most 1600 px wide) from the video.
+2. **COLMAP** finds features in each frame, matches neighbouring frames (video order) and works out
+   where the camera was (`sparse/0`), then undistorts the frames (`dense/`).
+3. **OpenMVS** builds a dense point cloud (`DensifyPointCloud`) and a closed mesh (`ReconstructMesh`).
+4. **tools/scan-clean.py** (PyMeshLab) keeps the largest part, closes small holes and writes `scan.stl`.
+
+Everything runs on the CPU (no graphics card is needed or used: Qubes AppVMs have none); 100-200 frames
+take 20-90 minutes. The mesh has no real scale: film a ruler or coin and scale it in Blender, or use
+`tools/scan-clean.py --scale` with a factor from one caliper measurement. A phone scan is off by about
+1-2 mm, so parts that must fit (clamps) take their key sizes from caliper measurements, not the scan.
+
+Filming: matte, textured surfaces (tape or pencil marks on black or shiny parts), even light, slow
+circles at two or three heights, 20-40 cm away, no zoom.
+
+Setup: `./install.sh scan` installs `SCAN_APT_PACKAGES` (ffmpeg, COLMAP and the OpenMVS build
+dependencies), applies `setup/patches/openmvs-2.4.0-opencv-4.10.patch` (Debian 13 has OpenCV 4.10,
+which lacks the JPEG XL writer flag that OpenMVS 2.4 uses) and builds OpenMVS into
+`vendor/openMVS/build/bin`. `./install.sh check` tests colmap, ffmpeg and OpenMVS. OpenMVS is
+AGPL-3.0 and COLMAP BSD-3-Clause; they are only used as tools, so scans are not affected by their licenses.
 
 ## Commands installed in `~/.local/bin`
 

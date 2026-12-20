@@ -128,6 +128,24 @@ step_armorpaint() {
   echo "$head" > "$stamp"
 }
 
+step_scan() {
+  say "3D scanning: COLMAP + ffmpeg (apt), OpenMVS (build from vendor/openMVS, CPU only)"
+  local missing=()
+  for p in $SCAN_APT_PACKAGES; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
+  [ ${#missing[@]} -gt 0 ] && sudo apt-get install -y "${missing[@]}"
+  local src="$VENDOR/openMVS" patch="$REPO/setup/patches/openmvs-2.4.0-opencv-4.10.patch"
+  # Debian 13 ships OpenCV 4.10, which has no JPEG XL writer flag (OpenMVS 2.4 expects 4.11+)
+  if ! git -C "$src" apply -R --check "$patch" 2>/dev/null; then git -C "$src" apply "$patch"; fi
+  local stamp="$src/build/.built-from" head; head=$(git -C "$src" rev-parse HEAD)
+  if [ -x "$src/build/bin/DensifyPointCloud" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$head" ]; then
+    echo "up to date"; return
+  fi
+  cmake -S "$src" -B "$src/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DVCG_ROOT="$VENDOR/VCG" \
+    -DOpenMVS_USE_CUDA=OFF -DOpenMVS_USE_PYTHON=OFF
+  cmake --build "$src/build" -j "$(nproc)"
+  echo "$head" > "$stamp"
+}
+
 step_python() {
   say "Python venv (.venv) from setup/requirements.txt"
   uv venv --allow-existing --python "$PYTHON_VERSION" .venv
@@ -189,11 +207,14 @@ step_check() {
   t "rust-blender-mcp doctor"    "'$BIN/rust-blender-mcp' doctor --blender '$BIN/blender' | grep -q 'extension: installed'"
   t "claude mcp blender"         "claude mcp get blender | grep -q Connected"
   t "blender-skills plugin"      "claude plugin list | grep -q blender-agent-skills"
+  t "colmap (scan)"              "colmap help | grep -q COLMAP"
+  t "ffmpeg (scan)"              "ffmpeg -version"
+  t "openmvs (scan)"             "test -x '$VENDOR/openMVS/build/bin/DensifyPointCloud'"
   t "REUSE compliant"            "reuse lint --quiet"
   return $bad
 }
 
-ALL=(system blender cura vendor downloads apps python node armorpaint addons mcp plugin hooks check)
+ALL=(system blender cura vendor downloads apps python node armorpaint scan addons mcp plugin hooks check)
 steps=("$@"); [ ${#steps[@]} -eq 0 ] && steps=("${ALL[@]}")
 for s in "${steps[@]}"; do
   declare -F "step_$s" >/dev/null || { echo "unknown step: $s (steps: ${ALL[*]})" >&2; exit 2; }

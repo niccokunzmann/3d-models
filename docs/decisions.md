@@ -7,6 +7,14 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-20: 3D scanning with COLMAP + OpenMVS on the CPU
+For the scooter phone holder the user wants to scan parts from a phone video. The work qube has no
+graphics card (Qubes; the Intel Iris Xe stays with dom0), so CUDA tools (Meshroom depth maps, COLMAP
+dense, RealityScan) are out. COLMAP (Debian package, CPU) gives the camera poses and OpenMVS 2.4.0
+(built from source, CPU) the dense cloud and mesh. OpenMVS needs a one-line patch for Debian's OpenCV
+4.10 (setup/patches/). Cloud apps (KIRI Engine, Polycam) stay an option when a scan must be fast.
+Clamp sizes still come from caliper measurements: a phone scan is off by 1-2 mm.
+
 ## 2026-12-19
 
 - **Lamp v4: leaf stalks of one thickness** (user: "the connection from leaf to stem must be of same thickness until it reaches the leaf"). The leaf outline from the Sketchfab model is now cut where the blade starts; the stalk drawn from the vine is lengthened by the stub's length, so blades keep their size and the stalk has one width all the way.

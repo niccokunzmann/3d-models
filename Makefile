@@ -29,7 +29,7 @@ install:
 	./install.sh
 
 scan:
-	@test -n "$(VIDEO)" -a -n "$(OUT)" || { echo "usage: make scan VIDEO=<video file> OUT=<dir> [FPS=2]"; exit 2; }
+	@test -n "$(VIDEO)" -a -n "$(OUT)" || { echo "usage: make scan VIDEO=<video file> OUT=<dir> [FPS=5]"; exit 2; }
 	tools/scan.sh "$(VIDEO)" "$(OUT)" $(FPS)
 
 check-all:

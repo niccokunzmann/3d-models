@@ -42,10 +42,21 @@ Single steps: `./install.sh system blender vendor downloads apps python node arm
 
 `make scan VIDEO=<video> OUT=<dir> [FPS=2]` (`tools/scan.sh`) turns a short phone video into a mesh:
 
-1. **ffmpeg** takes FPS frames per second (at most 1600 px wide) from the video.
-2. **COLMAP** finds features in each frame, matches neighbouring frames (video order) and works out
-   where the camera was (`sparse/0`), then undistorts the frames (`dense/`).
-3. **OpenMVS** builds a dense point cloud (`DensifyPointCloud`) and a closed mesh (`ReconstructMesh`).
+1. **ffmpeg** takes 2×FPS frames per second (at most 1600 px wide); `tools/scan-frames.py` keeps the
+   sharpest of every 2 (default FPS=5, so about 110 frames for a 22 s video). Fewer frames lose camera
+   positions (68 frames: 29 placed, 136 frames: 121 placed in a test); more frames cost time, because
+   matching grows with the square of the number of frames.
+2. **COLMAP** finds 4096 features in each frame, matches every frame with every other one (a hand-held
+   video swings back and forth, so frames far apart in time show the same side; matching only the 20
+   nearest frames placed 50 of 136) and works out where the camera was; of several partial models it
+   takes the largest. Then it undistorts every second placed frame for the dense step.
+3. **OpenMVS** builds a dense point cloud (`DensifyPointCloud`, half resolution, one geometric pass)
+   and a closed mesh (`ReconstructMesh`). This is the slow part: about 15-20 s per frame on 13 cores.
+
+Black, shiny or plain surfaces (a scooter's handlebar, rubber grips) give COLMAP and OpenMVS almost
+nothing to match: the first scooter video rebuilt the brick wall behind it, not the scooter. Cover such
+parts with masking tape or draw on it, or put textured paper behind them; parts that must fit still take
+their sizes from a caliper.
 4. **tools/scan-clean.py** (PyMeshLab) keeps the largest part, closes small holes and writes `scan.stl`.
 
 Everything runs on the CPU (no graphics card is needed or used: Qubes AppVMs have none); 100-200 frames

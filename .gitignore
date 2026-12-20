@@ -23,3 +23,6 @@ __pycache__/
 /models/ivy-log-lampshade/ivy-log-lampshade-v*.blend
 # OpenMVS writes a log file per run into the working directory
 *-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.log
+# raw scans (video frames, COLMAP/OpenMVS work files): large; keep the result in a model's sources/
+/scans/
+/scans/*.log

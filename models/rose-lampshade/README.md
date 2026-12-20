@@ -41,8 +41,8 @@ so the bulb goes in through the open top.
 
 ## Dimensions (v1)
 
-Height 150 mm (the corolla), widest 146 mm at the petal tips, 111 mm inside the open top, 7 h 53 min,
-14.8 m of filament (about 44 g). Hanger ring: 136 mm across, 6 mm high, 45 min, 3.1 m. Print: 0.1 mm
+Height 150 mm (the corolla), widest 146 mm at the petal tips, 111 mm inside the open top, 7 h 26 min,
+11.5 m of filament (about 34 g). Hanger ring: 135 mm across, 6 mm high, 45 min, 3.1 m. Print: 0.1 mm
 layers (ring 0.2 mm, three walls, 40 % infill), 210 °C (silk PLA, not calibrated yet: run the temperature
 tower first), settings in [print/anycubic-vyper.json](print/anycubic-vyper.json) and
 [print/notes.txt](print/notes.txt).

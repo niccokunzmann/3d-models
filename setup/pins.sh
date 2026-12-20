@@ -8,6 +8,7 @@ BLENDER_FLATPAK_COMMIT=3e510e35073011eaf3266b8eb7f88363df9e7630807c6d442b4cdfa2b
 
 CURA_FLATPAK_ID=com.ultimaker.cura
 F3D_FLATPAK_ID=io.github.f3d_app.f3d        # 3D viewer (STL, 3MF, GLB, ...)
+ORCA_FLATPAK_ID=com.orcaslicer.OrcaSlicer     # slicer (AGPL-3.0), to compare its profiles with Cura's and PrusaSlicer's
 
 PYTHON_VERSION=3.12
 

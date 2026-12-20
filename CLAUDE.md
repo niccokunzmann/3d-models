@@ -54,6 +54,8 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
 ## Agents: handover, decisions, prompts, commits (MUST follow)
 - Start with docs/HANDOVER.md (state, machine, open items). Keep it current when the state changes.
 - Log every decision that isn't obvious from the code in docs/decisions.md (newest first, with the reason).
+- Log every experiment (test runs, timings, what worked and what did not) in docs/experiments.md, and
+  keep docs/TODO.md current with tasks in progress, so another session can pick them up.
 - **Commit and push automatically** on main after each finished change: `make handover` (memory copy), `make lint`, commit, `git push`.
   The pre-commit hook refuses API keys (tools/check-secrets.sh) and REUSE errors.
 

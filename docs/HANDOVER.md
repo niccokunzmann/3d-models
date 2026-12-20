@@ -3,8 +3,10 @@
 
 # Handover for the next agent
 
-Read this, then [CLAUDE.md](../CLAUDE.md) (rules), [decisions.md](decisions.md) (why things are as
-they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory`). Last updated 2026-12-17.
+Read this, then [CLAUDE.md](../CLAUDE.md) (rules), [TODO.md](TODO.md) (tasks in progress),
+[experiments.md](experiments.md) (what test runs showed, with timings), [decisions.md](decisions.md)
+(why things are as they are) and [memory/](memory/) (Claude Code's memory, copied with `make memory`).
+Last updated 2026-12-20.
 
 ## Working rules (from the user)
 

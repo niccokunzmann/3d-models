@@ -16,6 +16,12 @@ BLEND    := $(NAME).blend
 GCODE    := export/$(NAME)-$(PRINTER).gcode
 TXT      := export/$(NAME)-$(PRINTER).txt
 GLB      := export/$(NAME).glb
+STRINGS  := export/$(NAME)-strings.json
+HANGER   := export/$(NAME)-hanger.stl
+HANGER_GCODE := export/$(NAME)-hanger-$(PRINTER).gcode
+# the hanger ring carries the shade: three walls, solid enough, 0.2 mm layers
+# (infill_line_distance too: the profile stores it as 0, and Cura takes it over the density)
+HANGER_SET = support_enable=False layer_height=0.2 layer_height_0=0.2 wall_line_count=3 infill_sparse_density=40 infill_line_distance=2.0 top_layers=4 bottom_layers=4
 TMF      := export/$(NAME).3mf
 COLOR    ?= \#7A0A0F
 SPOOL    ?= silk-pla-black-red-1
@@ -28,10 +34,12 @@ LINT      = python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) --max-retra
 RUN      := $(BLENDER) --background --python-exit-code 1 --python
 LAYERS   ?= 0.3,1.4,40.1,120.1,149.5
 
-.PHONY: help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab sketchfab-update printed gcode-lint
+.PHONY: hanger hanger-gcode help all model renders pictures gcode check sd view lint glb 3mf formats release sketchfab sketchfab-update printed gcode-lint
 help:
 	@echo "make model     STL only (fast, ~1 min): $(STL)"
-	@echo "make renders   STL, .blend and renders/day,night,detail,top,preview.jpg (~10 min)"
+	@echo "make renders   STL, .blend and renders/day,night,detail,below,preview.jpg (~10 min), with the hanger ring"
+	@echo "make hanger    $(HANGER): the ring on the lampholder that the shade hangs from (strings)"
+	@echo "make hanger-gcode  its G-code ($(HANGER_GCODE))"
 	@echo "make gcode     slice for the $(PRINTER) (supports off) + settings .txt"
 	@echo "make check     slice with Cura's automatic support ON (support angle $(SUPPORT_ANGLE) deg); fails if any support is generated"
 	@echo "make pictures  renders/views.jpg, overhangs.jpg, layers.jpg"
@@ -48,14 +56,24 @@ help:
 	@echo "make sketchfab-update  update title, description, pictures and tags of the uploaded v$(VERSION)"
 	@echo "version $(VERSION): $(NAME)"
 
-all: model check gcode pictures
+all: model hanger check gcode hanger-gcode pictures
 
 model: $(STL)
-$(STL): generate.py $(wildcard sources/*)
+$(STL) $(STRINGS) &: generate.py $(wildcard sources/*)
 	$(RUN) $(CURDIR)/generate.py -- --render none --no-save
 
-renders:
-	$(RUN) $(CURDIR)/generate.py -- --render day,night,detail,top
+hanger: $(HANGER)
+$(HANGER): hanger.py $(STRINGS)
+	$(PY) hanger.py $(STRINGS) $@
+
+hanger-gcode: $(HANGER_GCODE)
+$(HANGER_GCODE): $(HANGER) $(SETTINGS)
+	python3 -I $(TOOLS)/cura-slice.py $(SETTINGS) $(HANGER) $@ $(HANGER_SET)
+	python3 -I $(TOOLS)/gcode-check.py $@
+	python3 -I $(TOOLS)/gcode-lint.py --settings $(SETTINGS) --max-retract 8 $(HANGER_SET) $@
+
+renders: $(HANGER)
+	$(RUN) $(CURDIR)/generate.py -- --render day,night,detail,below
 
 gcode: $(GCODE) $(TXT)
 $(GCODE): $(STL) $(SETTINGS)
@@ -79,16 +97,17 @@ pictures: $(GCODE)
 gcode-lint: $(GCODE)
 	$(LINT) $(GCODE)
 
-sd: $(GCODE)
+sd: $(GCODE) $(HANGER_GCODE)
 	@test -d $(SD) || { echo "SD card not mounted at $(SD)"; exit 1; }
 	$(LINT) $(GCODE)
-	cp $(GCODE) $(SD)/
+	cp $(GCODE) $(HANGER_GCODE) $(SD)/
 	sync
 	cmp $(GCODE) $(SD)/$(notdir $(GCODE))
+	cmp $(HANGER_GCODE) $(SD)/$(notdir $(HANGER_GCODE))
 	ls -la $(SD)/$(MODEL)-*
 
 view:
-	firefox renders/day.jpg renders/night.jpg renders/detail.jpg renders/top.jpg renders/views.jpg renders/overhangs.jpg renders/layers.jpg &
+	firefox renders/day.jpg renders/night.jpg renders/detail.jpg renders/below.jpg renders/views.jpg renders/overhangs.jpg renders/layers.jpg &
 	f3d $(STL) &
 
 lint:
@@ -105,7 +124,7 @@ $(GLB): $(BLEND) $(TOOLS)/export-glb.py
 $(TMF): $(STL) $(TOOLS)/stl-to-3mf.py
 	$(PY) $(TOOLS)/stl-to-3mf.py $(STL) $@ "Rose lamp shade v$(VERSION)"
 
-release: $(STL) $(TMF) $(GLB) $(GCODE) $(TXT)
+release: $(STL) $(TMF) $(GLB) $(GCODE) $(TXT) $(HANGER) $(HANGER_GCODE)
 	gh release upload $(NAME) $^ --clobber -R niccokunzmann/3d-models
 
 sketchfab: $(GLB)

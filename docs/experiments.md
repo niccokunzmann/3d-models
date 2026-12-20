@@ -11,6 +11,32 @@ Machine for all timings: Qubes AppVM "work", Debian 13, 13 CPU cores, 21 GB RAM,
 (the Intel Iris Xe stays in dom0). /tmp is a 1 GB tmpfs: put large scratch files under
 ~/.cache/claude-scratch, not into /tmp.
 
+## 2026-12-20: Flatpak build timings (filament calibration wizard)
+- Full `make flatpak` 167 s, of which Python (pip install of the app and gcode-audit) about 5 s. The rest is
+  ostree: each cache stage (module, cleanup, finish) about 15 s, the export to the repo about 75 s for
+  11 700 files (9 900 of them Python packages, 600 PrusaSlicer profiles), the Debug export 8 s, install 1-9 s.
+- An export of an unchanged build still took 112-137 s (with --disable-fsync 112 s): per-file overhead in
+  ostree on this disk, not data (reading and hashing all files takes 4 s).
+- Changes: gcode-audit in the app's module (one stage fewer), the 200 MB build/ folder no longer copied in,
+  tests and build side by side (make -j2; install only when both pass): about 2 min 40 s for tests, build
+  and install, was about 4 min 10 s one after the other. `make dev-open`: Python changes without a build.
+- Not tried yet: fewer files in the Flatpak (tests folders of numpy and others, .pyc), a separate module or
+  extension for PrusaSlicer.
+
+## 2026-12-20: rose lamp shade, hanging (closed bottom, string holes)
+- Closed point: an inner wall that jumped to the axis made a flat ceiling: Cura added a support column
+  (x, y 120-130, z 0.3-148). An inner cone of at most 50° fixed it.
+- G-code lint at the first try: 18 errors. 17 were Cura lowering the nozzle to cool_min_temperature (200 °C) on
+  the short last layers at the point; 1 was a 4 mm slit in the outer wall at a petal edge flank (wall 0.40 mm,
+  one line). Fixed with cool_min_temperature 210 and two lines on steep flanks; 0 errors.
+- Result: 7 h 53 min, 14.8 m (was 6 h 45 min, 14.1 m with one line on the flanks), 7.7 % two lines,
+  overhang 58°, light 100 %. Hanger ring 45 min, 3.1 m.
+- String holes cut on the 0.5 mm grid: Cura's support check wanted supports under two of them (their round
+  roof is a staircase of small ceilings). Cut exactly with a Blender boolean (EXACT, teardrop prisms): 65 s
+  for the 1 M triangle shell, no support.
+- The hanger ring had no infill although SET said 40 %: print/anycubic-vyper.json stores
+  infill_line_distance 0 in the extruder, and Cura takes it over the density. Set infill_line_distance too.
+
 ## 2026-12-20: rose lamp shade v1 (generator tries)
 - First try: 13 petals of 56° half width: looked like a tulip (5 broad outer petals cover the rest).
   42° / 38° and a 1.4-1.8 mm step between petals, cupping 3 mm, petal margins rolled out 7 mm toward the

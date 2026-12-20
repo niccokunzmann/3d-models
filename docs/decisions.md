@@ -7,7 +7,26 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
-## 2026-12-20: rose lamp shade, bottom made of petals
+## 2026-12-20: rose lamp shade for a hanging lamp
+
+- The user: "This is supposed to be for a hanging lamp", "so it needs to be closed at the bottom. I said the
+  rose prints upside down", "so that it stands on the petal tips". Earlier versions were a standing lamp with
+  the lampholder mount at the bottom of the bloom (a misunderstanding); not tagged, so the hanging rose is v1.
+- Attachment as the user described it: a separate ring with the UK B22 hole on the lampholder, arms with holes
+  for strings, holes for the strings in the shade; the shade hangs apart from the holder, so the bulb goes in
+  through the 9 cm opening. Ring arms end above the string holes (radius from export/*-strings.json) so the
+  strings hang straight; 3 strings, 3 mm teardrop holes 7 mm below the petal tips.
+- String holes in the middle of a petal tip (smoothest rim within +-25° of evenly spaced directions): next to
+  a petal edge the wall stands out sideways and the slicer dropped a thin piece of it.
+- Steep flanks sideways (more than 0.8 mm out per mm around) get two lines: one line came out 0.4 mm there
+  (the wall is offset square to a smoothed outline) and Cura left a 4 mm slit (lint: line with nothing below).
+  Filament +7.7 % (limit 5-10 %).
+- The inside of the closed point is its own cone (at most 50°, closed 1 mm below the point): a solid tip with a
+  flat ceiling made Cura add a support column.
+- cool_min_temperature 210 (was 200 in one place): Cura lowered the nozzle on the short last layers, which the
+  lint rejects.
+
+## 2026-12-20: rose lamp shade, bottom made of petals (superseded by the hanging rose)
 
 - The user: "the bottom is closed. it is made of petals". The petals now start at the lampholder ring
   (petal-start 12 mm = the two-line mount, each next one 1 mm higher instead of 20 mm + 2.5 mm), rise out of

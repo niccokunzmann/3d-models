@@ -9,8 +9,8 @@ tasks once they are in docs/HANDOVER.md or the git log. Newest first within each
 
 ## In progress
 
-- [ ] Rose lamp shade v1 (models/rose-lampshade): generated, checked (no supports at 60°, G-code lint OK,
-      light reaches the whole wall); waiting for the user's review. Then: calibrate the silk black/red
+- [ ] Rose lamp shade v1 (models/rose-lampshade), now for a hanging lamp: closed bottom, three string holes,
+      hanger ring (hanger.py); checked (G-code lint OK for both); waiting for the user's review. Then: calibrate the silk black/red
       filament (temperature tower) and set its temperature in print/anycubic-vyper.json; price of the spool
       in filament/spools.csv.
 - [ ] Wizard bug: restart_app (MCP and the app's button) closed the old window but the new version did not

@@ -7,15 +7,18 @@ Filament:  Silk PLA, dual colour black/red (coextrusion), 1.75 mm, 250 g
            temperature tower (filament calibration wizard) and set the result in print/anycubic-vyper.json
 
 Orientation
-  Upside down: the petal tips (the rim) on the bed, the lampholder mount at the top. No supports.
+  Upside down: the petal tips (the rim) on the bed, the closed point of the bloom at the top. No supports.
   Overhangs at most 58 deg from vertical (70 deg printed fine in the overhang test).
+  The hanger ring (rose-lampshade-v1-hanger-anycubic-vyper.gcode) prints flat: 0.2 mm layers, 3 walls, 40 % infill.
 
 Walls
-  One line; two lines along the petal edges (dark outlines with the light on), at the foot on the bed
-  and around the mount
+  One line; two lines along the petal edges and steep edge flanks (dark outlines with the light on),
+  at the foot on the bed, at the closed point and around the string holes
 
 Fitting and use
-  Mounting hole          29.5 mm, for a UK B22 bayonet lampholder (shade ring clamps the cone)
+  Hanging                on three strings from the hanger ring; the ring's 29.5 mm hole fits a UK B22
+                         bayonet lampholder (its shade ring clamps the ring); string holes 3 mm, 7 mm
+                         below the petal tips; the bulb goes in through the open top (111 mm inside)
   Bulb                   LED only; room for an 80 mm globe (G80), the light is drawn as a 40 mm sphere;
                          PLA softens at ~55-60 C
   Light                  every point of the inside wall sees the glowing sphere directly, up to the petal tips

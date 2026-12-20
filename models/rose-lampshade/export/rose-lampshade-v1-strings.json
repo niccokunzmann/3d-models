@@ -1,0 +1,21 @@
+{
+ "model": "rose-lampshade-v1",
+ "height_mm": 150.0,
+ "string_depth_mm": 7.0,
+ "string_hole_mm": 3.0,
+ "arm_radius_mm": 68.1,
+ "holes": [
+  {
+   "angle_deg": 353.0,
+   "hole_radius_mm": 64.7
+  },
+  {
+   "angle_deg": 214.0,
+   "hole_radius_mm": 63.3
+  },
+  {
+   "angle_deg": 85.0,
+   "hole_radius_mm": 62.1
+  }
+ ]
+}

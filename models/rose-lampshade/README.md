@@ -2,7 +2,7 @@
 
 **Version 1** (latest) · [version history](VERSIONS.md)
 
-A lamp shade for a standing lamp: a tall rose bud with 13 petals and 5 sepals, printed in a black/red
+A lamp shade for a standing lamp: a tall rose bud made only of petals, 13 of them, printed in a black/red
 dual-colour silk PLA upside down (the petal tips on the bed) with a one-line wall and **no supports**.
 
 ![Rose lamp shade](renders/day.jpg)
@@ -17,9 +17,9 @@ dual-colour silk PLA upside down (the petal tips on the bed) with a one-line wal
   start one after the other, each turned by the golden angle (137.5°) from the one before, a little
   further inside and a little higher up. This makes the spiral overlap of a rose. Each petal is narrow at
   its base, widest at about three quarters, cupped across, and its margins roll outward toward the tip,
-  which gives the pointed petal tips of a rose bud. The five sepals on the hip follow a 2/5 spiral.
+  which gives the pointed petal tips of a rose bud. The bottom is petals too: each one starts at the lampholder ring, and they overlap like scales around it.
 - **Printable without supports:** printed upside down, every petal reaches the rim on the bed and grows
-  up from there to where it starts on the hip; the lampholder mount is a cone at the top of the print.
+  up from there to where it starts at the lampholder ring; the lampholder mount is a cone at the top of the print.
   No surface leans more than 58° from vertical (70° printed cleanly in the overhang test, so there is
   room for other filaments).
 - **One line thin:** the wall is one printed line (0.5 mm), measured sideways in each layer, so it stays

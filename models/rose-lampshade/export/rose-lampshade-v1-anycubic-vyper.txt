@@ -7,7 +7,7 @@ Filament:  Silk PLA, dual colour black/red (coextrusion), 1.75 mm, 250 g
            https://www.aliexpress.com/item/1005012487133139.html
            Not calibrated yet: 210 C (first layer 215 C) is the usual silk PLA value; run the
            temperature tower (filament calibration wizard) and set the result in print/anycubic-vyper.json
-Estimate:  6 h 21 min, 11.2 m filament, 150.0 mm tall, 1498 layers
+Estimate:  6 h 37 min, 11.4 m filament, 150.0 mm tall, 1498 layers
 
 Temperature
   Nozzle                 210 C (first layer 215 C)

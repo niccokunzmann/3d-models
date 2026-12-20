@@ -47,13 +47,15 @@ ap.add_argument("--petals", type=int, default=13, help="number of petals")
 ap.add_argument("--divergence", type=float, default=137.508, help="angle between one petal and the next (golden angle), degrees")
 ap.add_argument("--petal-width", type=float, default=38.0, help="half angle of a petal where it is widest, degrees")
 ap.add_argument("--petal-step", type=float, default=1.4, help="each petal lies this far inside the one before, mm")
-ap.add_argument("--petal-start", type=float, default=20.0, help="height above the mount where the outermost petal starts, mm")
-ap.add_argument("--petal-rise", type=float, default=2.5, help="each inner petal starts this much higher, mm")
+ap.add_argument("--petal-start", type=float, default=12.0, help="height above the mount where the outermost petal starts, mm")
+ap.add_argument("--petal-emerge", type=float, default=0.035, help="part of a petal's length in which it rises out of the mount")
+ap.add_argument("--petal-claw", type=float, default=0.55, help="width of a petal at its base, part of its widest width")
+ap.add_argument("--petal-rise", type=float, default=1.0, help="each inner petal starts this much higher, mm")
 ap.add_argument("--cupping", type=float, default=3.0, help="how much a petal bulges out across its width, mm")
 ap.add_argument("--flare", type=float, default=6.0, help="petal tips roll outward at the rim (edges more than the middle), mm")
 ap.add_argument("--edge-curl", type=float, default=7.0, help="petal margins roll outward (more toward the tip), mm")
 ap.add_argument("--veins", type=float, default=0.12, help="depth of the fine grooves fanning out on each petal, mm")
-ap.add_argument("--sepals", type=int, default=5)
+ap.add_argument("--sepals", type=int, default=0, help="sepals on the outside of the bloom (0: the bottom is petals only)")
 ap.add_argument("--sepal-length", type=float, default=64.0, help="mm along the bloom from the mount")
 ap.add_argument("--sepal-width", type=float, default=11.0, help="half angle of a sepal at its widest, degrees")
 ap.add_argument("--wall", type=float, default=0.5, help="one printed line (0.4 mm nozzle), mm")
@@ -105,7 +107,8 @@ def body(uu, Rb):
 def petals(Rb):
     """Radius field and, per cell, which petal (or -1 hip, -2 sepal) makes the outside."""
     R = body(U, Rb)
-    hip = R - (3 * a.petal_step + 0.8) * sst((U - 4.0) / 26.0)     # inner petals below it stay hidden
+    # under the petals: the innermost layer, so every petal shows down to the mount
+    hip = R - (3 * a.petal_step + 0.8) * sst((U - a.mount) / 12.0)
     r = hip.copy()
     owner = np.full(U.shape, -1)
     for k in range(a.petals):                 # outermost first
@@ -114,17 +117,17 @@ def petals(Rb):
         s = (U - u0) / (H - u0)                # 0 where the petal starts, 1 at the rim
         sc = np.clip(s, 0, 1)
         # obovate: a narrow claw at the base, widest at about 3/4, a little narrower at the tip
-        half = math.radians(a.petal_width) * (0.16 + 0.84 * np.sin(np.pi / 2 * np.clip(sc / 0.74, 0, 1)) ** 0.8)
+        half = math.radians(a.petal_width) * (a.petal_claw + (1 - a.petal_claw) * np.sin(np.pi / 2 * np.clip(sc / 0.74, 0, 1)) ** 0.8)
         half = half * (1 - 0.2 * sst((sc - 0.82) / 0.18))
         q = wrap(TH - phi) / half
         inside = (s >= 0) & (np.abs(q) < 1)
         tip = sst((sc - 0.6) / 0.4)
         p = (R - k * a.petal_step
-             + a.cupping * (1 - q ** 2) * np.minimum(1, sc * 5)
+             + a.cupping * (1 - q ** 2) * np.minimum(1, sc * 12)
              + a.flare * tip * (0.3 + 0.7 * q ** 4)
              + a.edge_curl * np.abs(q) ** 4 * sst((sc - 0.5) / 0.5) ** 1.5
              - a.veins * (0.5 + 0.5 * np.cos(q * np.pi * 9)) * (1 - q ** 2) * np.minimum(1, sc * 3))
-        p = hip + (p - hip) * sst(s / 0.3)    # each petal grows smoothly out of the hip
+        p = hip + (p - hip) * sst(s / a.petal_emerge)   # each petal grows out of the mount
         win = inside & (p > r)
         r = np.where(win, p, r)
         owner = np.where(win, k, owner)

@@ -7,6 +7,15 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-20: rose lamp shade, bottom made of petals
+
+- The user: "the bottom is closed. it is made of petals". The petals now start at the lampholder ring
+  (petal-start 12 mm = the two-line mount, each next one 1 mm higher instead of 20 mm + 2.5 mm), rise out of
+  it within 3.5 % of their length, and are wider at their base (claw 55 %), so they overlap like scales down to
+  the ring. No sepals (they covered the bottom). The smooth layer under the petals is only 3 steps deep: 13 steps
+  deep it put the wall just above the ring into shadow (light check 98 %, dark at 14-19 mm).
+- Result: steepest overhang 57.2° (limit 58°), light reaches 100 %, 6.5 % of the wall two lines.
+
 ## 2026-12-20: rose lamp shade
 - **Petals in a golden-angle spiral, all the same shape** (user: "the petals can be uniform and look the same").
   Flowers start their organs one after the other at about 137.5°; each petal is a bit further inside and

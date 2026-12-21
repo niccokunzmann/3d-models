@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Nicco Kunzmann
-# Shared rules of the calibration prints (models/*-test, models/*-tower). A test's Makefile sets
+# Shared rules of the calibration prints (models/*-test, models/*-tower; since 2026-12-21 only in git tags). A test's Makefile sets
 #   MODEL     the model name
 #   SPARAMS   parameters in the STL name (optional), PARAMS: in the G-code name (optional)
 #   TESTSET   the test's own slicer settings (key=value; they win over the filament's)

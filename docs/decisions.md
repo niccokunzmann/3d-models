@@ -7,6 +7,18 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-21: test prints only in the app
+
+- The user: "only the ivy log and the rose model should be in the models directory - the others are now in the app".
+  The six test-print folders (temperature and retraction tower, overhang, wall, size, fit test) were removed from
+  `models/`; the Filament Calibration Wizard makes these prints now.
+- Every version stays reachable as its git tag (the rule "never overwrite an older version"); calibration/README.md
+  lists the last tag of each and how to check one out. Their built STL/G-code (not in git) were moved to
+  `~/3D-test-prints-archive/` instead of being deleted.
+- Kept: `calibration/` (printers, filaments, measured results, `make new/report/check`) and the shared tools
+  (calibration.mk, test-tower.py, calib_parts.py, gcode-temps/retract/keepout), which the tagged versions use.
+  Old decision entries that name the folders stay as written (history).
+
 ## 2026-12-20: rose lamp shade for a hanging lamp
 
 - The user: "This is supposed to be for a hanging lamp", "so it needs to be closed at the bottom. I said the

@@ -53,10 +53,10 @@ Last updated 2026-12-20.
     `print/anycubic-vyper.json` (0.1 mm, 2 walls, 195 °C) instead.
   - v2 print showed blobs/strings where the two-line fissures start and stop (about 8-10 paths per
     layer). Ideas not done yet: retraction/wipe/seam tuning, fan about 70 %, "pleats".
-- **Temperature tower** (`models/temperature-tower`): v1 printed; best layer strength at 195 °C,
-  now the lamp's temperature (first layer 200 °C). Photos in its README: digits clean only at
-  190–195 °C; strings at every level although the filament is dry, so retraction needs a test next
-  (current: 6.5 mm at 25 mm/s, travel 120 mm/s, combing all, no coasting, no z-hop). Overhangs clean only at 195 °C.
+- **Test prints moved to the app** (2026-12-21, user: "only the ivy log and the rose model should be in the models
+  directory - the others are now in the app"): the six test-print folders are gone from `models/`; their versions are
+  git tags (calibration/README.md), their built STL/G-code moved to `~/3D-test-prints-archive/` (outside the repo).
+  Earlier findings: temperature tower v1 best at 195 °C (the lamp's temperature); retraction v1 (2–8 mm) still strung at 8 mm.
 - **G-code lint**: `make gcode-lint` (each model's current G-code, checked against the model's
   `print/<printer>.json` + the Makefile's `SET` overrides), `make test` (16 hand-written cases, 22 mutations of a
   realistic print, 150 fuzzed files). Runs automatically after slicing and in `make sd`. Warnings that are
@@ -64,12 +64,9 @@ Last updated 2026-12-20.
   towers' bases are hollow (0 % infill), so their solid top is a bridge over the hollow (13.5 / 18.5 mm from
   where it is held). Moves outside the bed after the print are only a warning (the user: the printer's end
   switches handle it; known upstream as Cura issue #16621, closed without a fix).
-- **Calibration** (`calibration/`, 2026-12-19): six test prints per printer + filament (temperature tower v2, retraction
-  tower v3, overhang, wall, size, fit test), all sliced for anycubic-vyper + geeetech-wood-walnut and lint-clean; results file
-  `calibration/results/anycubic-vyper/geeetech-wood-walnut.yaml` is empty, waiting for prints and measurements. Not on the SD card
-  yet (`make -C calibration sd`). The card still has retraction tower v2 (8–14 mm, big tube) under the old name
-  `retraction-tower-v2-anycubic-vyper.gcode`. Retraction v1 (2–8 mm) printed: residue still at 8 mm. When results come in:
-  `make -C calibration report`, put temperature/retraction into `calibration/filaments/geeetech-wood-walnut.yaml` and the lamp's print json, re-slice lamp v3.
+- **Calibration** (`calibration/`): printers, filaments and measured results
+  (`calibration/results/anycubic-vyper/geeetech-wood-walnut.yaml`); `make -C calibration report`. The test prints
+  themselves come from the Filament Calibration Wizard app now.
 - **Filament log**: 96 g used of the Black Walnut roll (904 g left); `make filament` for costs.
 
 ## Open items

@@ -1,7 +1,0 @@
-Wall test
-Printer: Anycubic Vyper (0.4 mm nozzle)
-Slicer: Cura 5 (CuraEngine), headless; calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml + the test's own settings
-
-How to read it
-  Measure each L at half height, on both legs, with a caliper.
-  Write the result into calibration/results/<printer>/<filament>.yaml.

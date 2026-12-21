@@ -5,7 +5,7 @@
     .venv/bin/python tools/test-tower.py --values 8,9,10,11,12,13,14 --key retraction_mm \
         --out models/<m>/export/<m>-v3-8-14mm.stl --levels models/<m>/export/levels.json --title "retraction tower v3"
 
-Used by models/retraction-tower (v3 on) and models/temperature-tower (v2 on); older versions used a
+Used by models/retraction-tower (v3 on) and models/temperature-tower (v2 on), now git tags only (the app makes the test prints); older versions used a
 bigger tube with overhang bumps (see their git tags). Two towers, nothing else:
   tube  20 mm across, one 0.5 mm line thick, the level's value in raised 7-segment digits on the
         front (two lines thick: blobs where a line starts again show there)

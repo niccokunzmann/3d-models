@@ -39,13 +39,13 @@ Repeated tasks are Makefile targets; add a target instead of running steps by ha
   run it; a model Makefile needs `SET`, `LINT` and a `gcode-lint` target. Self-test `make test` (hand cases,
   mutations of a realistic print, fuzzing): when you add a check, add a mutation that it must catch.
 - Long steps (renders, model builds) run in the background.
-- Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py; test towers use tools/test-tower.py
+- Shared geometry code (trunk, bark, slope limit, wall thickness) is in tools/treelib.py; the old test towers (git tags) used tools/test-tower.py
   (+ tools/gcode-temps.py / gcode-retract.py to change a setting per level).
-- **Calibration** (calibration/README.md): six test prints (temperature/retraction tower, overhang, wall, size, fit test) for
-  each printer and filament: `calibration/printers/<printer>.json` + `calibration/filaments/<filament>.yaml` (+ the test's
-  own settings) via the shared `tools/calibration.mk`; G-code `<test>-v<N>[-<params>]-<filament>-<printer>.gcode`.
-  Results go into `calibration/results/<printer>/<filament>.yaml` (`make -C calibration new` / `report`). Flat test parts
-  are built with build123d (tools/calib_parts.py). The fit test's G-code must pass tools/gcode-keepout.py (no travel over the slot).
+- **Calibration**: the test prints are made by the Filament Calibration Wizard app (~/filament-calibration-wizard);
+  `models/` holds only real models (ivy log and rose lamp shades). The old test-print folders are git tags
+  (calibration/README.md). Measured results stay in `calibration/results/<printer>/<filament>.yaml`
+  (`make -C calibration new` / `report`); printers/filaments in calibration/. Shared tools remain: tools/calibration.mk,
+  calib_parts.py, gcode-keepout.py.
 - **Plants: every leaf hangs on a stalk joined to a stem**, back to where the plant starts. Generators check it
   with `treelib.unattached_parts` and stop if a leaf is loose.
 - **Don't open windows unasked** (Firefox, F3D, Blender, Cura): in Qubes they catch the user's typing focus.

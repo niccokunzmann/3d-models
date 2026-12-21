@@ -1,9 +1,0 @@
-Temperature tower - print settings
-Printer:   Anycubic Vyper, 0.4 mm nozzle
-Slicer:    UltiMaker Cura 5.14 engine (make gcode): calibration/printers/<printer>.json + calibration/filaments/<filament>.yaml
-Levels:    220 C at the bottom, 5 C cooler every 6 mm: 220 215 210 205 200 195 190 C (number on the front)
-
-How to read it
-  Strength     try to break the tube a little at each level: layers that split easily are too cold
-  Strings      between the pin at the back and the tube: fewer = better
-  Surface      blobs and a rough or shiny surface: too hot; dull and weak: too cold

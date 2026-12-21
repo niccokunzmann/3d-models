@@ -1,6 +1,6 @@
 - [REUSE licensing per model](reuse-licensing-per-model.md) — 3D repo: one dir per model, REUSE-compliant, CC-BY-SA-4.0/GPL-3.0+, never NC/ND
 - [No focus stealing](no-focus-stealing.md) — don't open windows unasked (they catch typing focus); show pictures inline, Firefox tabs load in background
-- [No Google Chrome](no-google-chrome.md) — open images/pages with firefox, 3D files in an STL viewer/Blender; never xdg-open (defaults to Chrome)
+- [No Google Chrome](no-google-chrome.md) — never Chrome or xdg-open for images; Firefox ESR is the default browser for links since 2026-12-21
 - [G-code printer suffix](gcode-printer-suffix.md) — G-code file names end with the printer model, e.g. -anycubic-vyper.gcode
 - [SD card: G-code only](sd-card-gcode-only.md) — only .gcode goes onto the Vyper SD card; settings .txt/STL stay in export/
 - [Work on main](work-on-main.md) — 3D repo: commit directly on main, no feature branches; remote is ssh git@github.com:niccokunzmann/3d-models.git

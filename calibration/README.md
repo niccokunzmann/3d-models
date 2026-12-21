@@ -5,38 +5,38 @@ printer and every filament gets its own numbers.
 
 ## The tests
 
-| Test | Measures | Time, filament (Vyper, wood PLA) |
-|---|---|---|
-| [Temperature tower](../models/temperature-tower/) | nozzle temperature: strength, blobs, strings (220 to 190 °C) | about 45 min, 1.1 m (about 3 g) of filament |
-| [Retraction tower](../models/retraction-tower/) | retraction length against strings (8 to 14 mm at 40 mm/s) | about 39 min, 1.0 m (about 3 g) of filament |
-| [Overhang test](../models/overhang-test/) | steepest overhang without support, for 1-line and 4-line walls (30 to 70°) | about 36 min, 0.8 m (about 2 g) of filament |
-| [Wall test](../models/wall-test/) | real thickness of walls of 1, 2, 3, 4 lines, in X and Y | about 23 min, 0.7 m (about 2 g) of filament |
-| [Size test](../models/size-test/) | 5, 10, 15, 20 mm in X, Y and Z: scale and offset | about 16 min, 0.5 m (about 2 g) of filament |
-| [Fit test](../models/fit-test/) | the gap two parts need to slide together (wedge in a tapered slot, scale −1 to +1 mm) | about 29 min, 1.1 m (about 3 g) of filament |
+The test prints are now made by the [Filament Calibration Wizard](https://filament-calibration-wizard.quelltext.eu) app (its own repository:
+[niccokunzmann/filament-calibration-wizard](https://github.com/niccokunzmann/filament-calibration-wizard)), which
+slices, checks and prints them and keeps the results per printer and filament. The six test-print folders that were
+in `models/` were removed on 2026-12-21; each version is kept in git as a tag:
 
-All six: about 3 h 10 min and 5.2 m (about 15 g) of filament.
+| Test | Measured | Last version (git tag) |
+|---|---|---|
+| Temperature tower | nozzle temperature: strength, blobs, strings | `temperature-tower-v2` |
+| Retraction tower | retraction length against strings | `retraction-tower-v3` |
+| Overhang test | steepest overhang without support | `overhang-test-v1` |
+| Wall test | real thickness of walls of 1 to 4 lines | `wall-test-v1` |
+| Size test | scale and offset in X, Y and Z | `size-test-v1` |
+| Fit test | the gap two parts need to slide together | `fit-test-v1` |
+
+To print one again from here: `git worktree add ../3d-<tag> <tag>`, then `make -C ../3d-<tag>/models/<test> help`.
+The shared tools they used stay in `tools/` (calibration.mk, test-tower.py, calib_parts.py, gcode-temps.py,
+gcode-retract.py, gcode-keepout.py).
 
 ## Printers and filaments
 
 - `printers/<printer>.json`: the printer's Cura settings (machine, speeds, layer height 0.1 mm, …).
 - `filaments/<filament>.yaml`: what the filament is, its default spool (`filament/spools.csv`) and the slicer
   settings that suit it (`cura:`: temperatures, retraction, fan). Update them from the results.
-- Each test adds its own settings (walls, infill) in its `Makefile`; see `tools/calibration.mk`.
 
 ## Use
 
 ```sh
 cd calibration
-make gcode PRINTER=anycubic-vyper FILAMENT=geeetech-wood-walnut   # slice all six (each checked by tools/gcode-lint.py)
-make sd                                                           # copy their G-code to the SD card
-make new                                                          # start results/<printer>/<filament>.yaml
-# print, measure, fill in the YAML
-make report                                                       # what it means, suggested settings
-make -C ../models/<test> printed                                  # log the filament use
+make new      # start results/<printer>/<filament>.yaml
+make report   # what the measurements mean, suggested settings
+make check    # every results and filament file is valid YAML
 ```
-
-The G-code names say test, version, parameters, filament and printer, e.g.
-`retraction-tower-v3-8-14mm-40mms-geeetech-wood-walnut-anycubic-vyper.gcode`.
 
 ## Results
 

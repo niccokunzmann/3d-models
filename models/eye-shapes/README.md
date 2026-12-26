@@ -25,6 +25,7 @@ the back, on a barbed peg for a click-on washer. The peg is 12 mm long and 4 mm 
 ![The eyes from behind, as they lie on the printer](renders/pegs-print.jpg)
 
 - `make model` writes one STL per shape and size (a left and a right eye) and one with all of them.
+  `make plate SIZES=5,8,10` lays out one pair of every shape in these sizes on one bed.
 - They print without support: the peg lies on the bed and the eye stands up at its end. So the peg has a flat
   side and sits at the edge of the eye, not in its middle.
 - The half closed and slanted eyes stand on their lid; the eye with lashes is turned so the lashes point up.

@@ -12,10 +12,16 @@ ALL     := export/$(NAME)-all.stl
 CHECK_SETTINGS := ../rose-lampshade/print/anycubic-vyper.json
 SUPPORT_ANGLE  ?= 70
 
-.PHONY: help svg model renders check gcode-lint
+# one pair of every shape in these sizes on one bed
+SIZES   ?= 5,8,10
+comma   := ,
+PLATE   := export/$(NAME)-plate-$(subst $(comma),-,$(SIZES))mm.stl
+
+.PHONY: help svg model plate renders check gcode-lint
 help:
 	@echo "make svg      export/$(NAME).svg: the flat table"
 	@echo "make model    STL per shape and size (a pair), and $(ALL) with all of them (~20 s)"
+	@echo "make plate SIZES=5,8,10  $(PLATE): a pair of every shape in these sizes"
 	@echo "make renders  renders/pegs-front.jpg and pegs-print.jpg (~2 min, 6 threads)"
 	@echo "make check    slice every pair with Cura's automatic support ON; fails if any support is generated"
 
@@ -26,13 +32,17 @@ model: $(ALL)
 $(ALL): pegs.py generate.py
 	$(RUN) --stl
 
+plate: $(PLATE)
+$(PLATE): pegs.py generate.py
+	$(RUN) --plate $(SIZES)
+
 renders:
 	$(RUN) --render $(CURDIR)/renders
 	$(PY) -c "from PIL import Image; [Image.open(f'renders/{n}.png').convert('RGB').resize((800, 378)).save(f'renders/{n}.jpg', quality=85) for n in ('pegs-front', 'pegs-print')]"
 	rm renders/pegs-front.png renders/pegs-print.png
 
 check: $(ALL)
-	set -e; for f in export/$(NAME)-*mm.stl; do \
+	set -e; for f in export/$(NAME)-[a-z]*[0-9]mm.stl; do case $$f in *-plate-*) continue;; esac; \
 	  python3 -I $(TOOLS)/cura-slice.py $(CHECK_SETTINGS) $$f export/.support-check.gcode support_enable=True support_type=everywhere support_angle=$(SUPPORT_ANGLE) layer_height=0.1 wall_line_count=3; \
 	  python3 -I $(TOOLS)/gcode-check.py --no-support export/.support-check.gcode; done; rm export/.support-check.gcode
 

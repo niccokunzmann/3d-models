@@ -6,7 +6,7 @@ on a barbed peg (12 mm long, 4 mm at the widest place) for a click-on washer.
 Printed with the peg lying on the bed and the eye standing up at its end. x: across, y: along the
 peg (eye front at -y), z: up from the bed; mm.
 
-    blender --background --python-exit-code 1 --python pegs.py -- [--stl] [--render DIR [VIEW ...]]
+    blender --background --python-exit-code 1 --python pegs.py -- [--stl] [--plate 5,8,10] [--render DIR [VIEW ...]]
 """
 import math
 import sys
@@ -280,6 +280,22 @@ def export(eyes):
     save_stl(HERE / f"export/eye-shapes-v{VERSION}-all.stl", plate)
 
 
+def export_plate(eyes, sizes, gap=6):
+    """One pair of every shape in these sizes on one bed, with room for a brim around each eye."""
+    placed, y = [], 0
+    for name in NAMES:
+        x = 0
+        for size in sizes:
+            for ob in eyes[name, size][:2]:
+                xs = [v.co.x for v in ob.data.vertices]
+                placed.append((ob, x - min(xs), y))
+                x += max(xs) - min(xs) + gap
+        y += 17 + gap
+    path = HERE / f"export/eye-shapes-v{VERSION}-plate-{'-'.join(map(str, sizes))}mm.stl"
+    save_stl(path, placed)
+    print(path)
+
+
 def material(name, color, rough):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -370,6 +386,8 @@ if __name__ == "__main__":
     eyes = build()
     if "--stl" in args:
         export(eyes)
+    if "--plate" in args:
+        export_plate(eyes, [int(s) for s in args[args.index("--plate") + 1].split(",")])
     if "--render" in args:
         at = args.index("--render")
         render(eyes, args[at + 1], args[at + 2:] or list(VIEWS))

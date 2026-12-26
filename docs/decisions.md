@@ -7,6 +7,15 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-26: eyes on pegs: peg lying on the bed, at the edge of the eye
+
+- The user: "the leg is 12mm long, 4mm at the widest place. the legs need to be printed lying down, so they attach
+  to a side of the eve and the eye is standing up", "the eyes should be round and not flat but flat on the side of
+  their peck". The layers then run along the peg, so it does not snap between layers.
+- The peg's underside is cut flat (3.35 mm high, 4 mm wide) so the shank lies on the bed between the rings.
+- Each shape is turned to stand well: lids down, lashes up, cross on two feet (a rib joins its middle to the peg).
+- Domes are a Poisson "blow-up" of the outline (half a ball for a circle), so one method fits every shape.
+
 ## 2026-12-26: eye shapes: a table of mirrored pairs, 5 to 10 mm
 
 - The user: "Pair them and make them an SVG for eye shapes. Each of these eye shapes should also be mirrored",

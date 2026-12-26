@@ -16,6 +16,23 @@ Ten eye shapes for facial expressions, redrawn from a pencil sketch. Each is a p
 
 Other sizes: change `SIZES` in [generate.py](generate.py), then `python3 generate.py <output.svg>`.
 
+## Eyes on pegs (safety eyes for crochet toys)
+
+Six of the shapes (round, lashes, half closed, slanted, closed, cross) as 3D models: domed in front, flat at
+the back, on a barbed peg for a click-on washer. The peg is 12 mm long and 4 mm at its widest place.
+
+![The eyes from the front, as worn](renders/pegs-front.jpg)
+![The eyes from behind, as they lie on the printer](renders/pegs-print.jpg)
+
+- `make model` writes one STL per shape and size (a left and a right eye) and one with all of them.
+- They print without support: the peg lies on the bed and the eye stands up at its end. So the peg has a flat
+  side and sits at the edge of the eye, not in its middle.
+- The half closed and slanted eyes stand on their lid; the eye with lashes is turned so the lashes point up.
+- Closed eye and cross are at least 1.6 mm thick, lashes 0.9 mm. A larger cross has a small rib to the peg.
+- Not test-printed yet: the fit of the washer and the strength of the peg are untested.
+
+**Not for toys for small children** until the pegs are tested: a small eye that breaks off can be swallowed.
+
 ## Credits
 
-Own work: © 2026 Nicco Kunzmann, CC-BY-SA-4.0; `generate.py`: GPL-3.0-or-later.
+Own work: © 2026 Nicco Kunzmann, CC-BY-SA-4.0; `generate.py`, `pegs.py`: GPL-3.0-or-later.

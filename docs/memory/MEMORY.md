@@ -19,3 +19,4 @@
 - [Experiment log](experiment-log.md) — test runs (settings, timings, lessons) in docs/experiments.md; tasks in docs/TODO.md
 - [Update static pictures](update-static-pictures.md) — wizard: after a model change regenerate guides, estimates, screenshots in the background, rebuild, restart
 - [Minimal test prints](minimal-test-prints.md) — test models: no infill unless needed, base only joins the parts, short levels; compare print time
+- [Show pictures in the viewer](show-pictures-in-viewer.md) — always open sketches/renders I show in ristretto too (not xdg-open)

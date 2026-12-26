@@ -7,6 +7,15 @@ Decisions made while building this repository with Claude Code, newest first, wi
 Agents add an entry for every decision that is not obvious from the code (a choice between options,
 an assumption, a rule from the user). The user's own words are quoted where they set a rule.
 
+## 2026-12-26: eye shapes: a table of mirrored pairs, 5 to 10 mm
+
+- The user: "Pair them and make them an SVG for eye shapes. Each of these eye shapes should also be mirrored",
+  "a table - it varies in size from 5mm to 1cm". So: rows are shapes, columns are sizes in 1 mm steps.
+- The sketch was scanned sideways; turned 90 deg clockwise (assumed: then the closed eye lies flat and the
+  lashes point up). The faint half moon in the sketch is left out as a draft of the filled one.
+- Redrawn as clean outlines instead of traced: a trace keeps the pencil's gaps and loose strokes.
+- The eye as drawn is the right one of the pair, so the lashes point outwards.
+
 ## 2026-12-21: test prints only in the app
 
 - The user: "only the ivy log and the rose model should be in the models directory - the others are now in the app".
